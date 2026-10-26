@@ -57,7 +57,7 @@ export default function CameraCapture({
   return (
     <div className="flex flex-col items-center w-full">
       {/* Viewfinder Container */}
-      <div className="relative w-full aspect-[4/3] sm:aspect-[4/3] max-h-[460px] bg-stone-950 rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 shadow-xl flex items-center justify-center">
+      <div className="relative w-full aspect-[4/3] sm:aspect-[4/3] max-h-[460px] bg-stone-950 rounded-xl overflow-hidden border border-[#cccccc]/20 shadow-none flex items-center justify-center">
         {/* If photo is already captured, show preview */}
         {capturedPhoto ? (
           <div className="relative w-full h-full">
@@ -69,8 +69,8 @@ export default function CameraCapture({
               unoptimized
             />
             {/* Captured overlay badge */}
-            <div className="absolute top-3.5 left-3.5 bg-[#76b900] text-black text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-2 shadow-lg">
-              <span className="w-2 h-2 rounded-full bg-black animate-pulse" />
+            <div className="absolute top-3.5 left-3.5 bg-[#76b900] text-[#000000] text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-2 shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-[#000000] animate-pulse" />
               Foto Selfie Siap
             </div>
           </div>
@@ -92,7 +92,7 @@ export default function CameraCapture({
               <button
                 type="button"
                 onClick={toggleCameraFacing}
-                className="absolute top-3.5 right-3.5 z-20 p-2.5 sm:p-3 rounded-full bg-stone-900/60 hover:bg-stone-900/85 active:scale-90 text-white backdrop-blur-md border border-white/20 transition-all shadow-lg flex items-center justify-center group"
+                className="absolute top-3.5 right-3.5 z-20 p-2.5 sm:p-3 rounded-full bg-stone-900/60 hover:bg-stone-900/85 active:scale-90 text-white backdrop-blur-md border border-white/20 transition-all flex items-center justify-center group"
                 title="Putar Kamera Depan/Belakang"
                 aria-label="Putar Kamera"
               >
@@ -117,7 +117,7 @@ export default function CameraCapture({
             {/* Loading Spinner */}
             {isLoading && (
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-stone-950/85 text-white gap-3 z-10 p-4">
-                <div className="w-10 h-10 border-3 border-[#5EDA39] border-t-transparent rounded-full animate-spin" />
+                <div className="w-10 h-10 border-3 border-[#76b900] border-t-transparent rounded-full animate-spin" />
                 <span className="text-xs sm:text-sm font-medium text-stone-300">Menyiapkan kamera...</span>
               </div>
             )}
@@ -125,7 +125,7 @@ export default function CameraCapture({
             {/* Error or Permission Block */}
             {cameraError && !isLoading && (
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-stone-950 p-6 text-center z-10">
-                <div className="w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center mb-3">
+                <div className="w-12 h-12 rounded-full bg-[#fff1f2] text-[#e52020] border border-[#fecaca] flex items-center justify-center mb-3">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <circle cx="12" cy="12" r="10" />
                     <line x1="12" y1="8" x2="12" y2="12" />
@@ -138,7 +138,7 @@ export default function CameraCapture({
                   <button
                     type="button"
                     onClick={() => startCamera()}
-                    className="px-4 py-2 bg-[#5EDA39] text-[#161D15] rounded-xl text-xs font-bold hover:brightness-95 transition-all shadow-sm"
+                    className="px-4 py-2 bg-[#76b900] text-[#000000] rounded-lg text-xs font-bold hover:bg-[#5a8d00] transition-all shadow-sm"
                   >
                     Coba Lagi
                   </button>
@@ -152,7 +152,7 @@ export default function CameraCapture({
                 <button
                   type="button"
                   onClick={() => startCamera()}
-                  className="px-5 py-2.5 bg-[#5EDA39] text-[#161D15] rounded-xl text-sm font-bold flex items-center gap-2 shadow-lg hover:scale-105 active:scale-95 transition-all"
+                  className="px-5 py-2.5 bg-[#76b900] text-[#000000] rounded-lg text-sm font-bold flex items-center gap-2 shadow-sm hover:bg-[#5a8d00] active:scale-95 transition-all"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />

@@ -495,7 +495,7 @@ export default function FasilitatorDashboardPage() {
                     badgeClass = "bg-[#f4f9eb] text-[#000000] border-[#b8e667]";
                   } else if (startTime && now < startTime) {
                     badgeText = "On Going";
-                    badgeClass = "bg-sky-50 text-[#000000] border-sky-200";
+                    badgeClass = "bg-[#f7f7f7] text-[#1a1a1a] border-[#cccccc]";
                   } else if (rawStatus === "aktif") {
                     badgeText = "Aktif";
                     badgeClass = "bg-[#f4f9eb] text-[#000000] border-[#b8e667]";
