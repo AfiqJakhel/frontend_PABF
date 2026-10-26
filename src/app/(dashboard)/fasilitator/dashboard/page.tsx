@@ -657,7 +657,11 @@ export default function FasilitatorDashboardPage() {
                                     <span
                                       key={idx}
                                       className={`w-1.5 h-1.5 rounded-full ${
-                                        idx < terisi ? (isFull ? "bg-[#fff1f2]0" : "bg-[#f4f9eb]0") : "bg-[#cccccc]"
+                                        idx < terisi
+                                          ? isFull
+                                            ? "bg-[#e52020]"
+                                            : "bg-[#76b900]"
+                                          : "bg-[#cccccc]"
                                       }`}
                                     />
                                   ))}
