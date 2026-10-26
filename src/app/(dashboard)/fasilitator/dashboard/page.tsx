@@ -246,10 +246,6 @@ export default function FasilitatorDashboardPage() {
             <span className="text-xs sm:text-sm font-bold text-[#000000] uppercase tracking-wide">
               Mahasiswa Binaan
             </span>
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#f4f9eb] text-[#000000] border border-[#b8e667] flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#f4f9eb]0" />
-              Penghuni Aktif
-            </span>
           </div>
 
           <div className="text-[64px] sm:text-[72px] lg:text-[76px] font-bold text-[#000000] leading-none tabular-nums my-4">

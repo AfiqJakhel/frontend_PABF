@@ -355,8 +355,8 @@ export default function FasilitatorRekapPage() {
               <option value="default">Default</option>
               <option value="mhs-asc">Mahasiswa (A — Z)</option>
               <option value="mhs-desc">Mahasiswa (Z — A)</option>
-              <option value="kamar-asc">Kamar (Kecil — Besar)</option>
-              <option value="kamar-desc">Kamar (Besar — Kecil)</option>
+              <option value="kamar-asc">Kamar (0 — 3)</option>
+              <option value="kamar-desc">Kamar (3 — 0)</option>
             </select>
           </div>
         </div>
@@ -469,21 +469,21 @@ export default function FasilitatorRekapPage() {
                       onClick={toggleSortKamar}
                       title={
                         sortOption === "kamar-asc"
-                          ? "Sedang diurutkan Kecil — Besar. Klik untuk Besar — Kecil"
+                          ? "Sedang diurutkan 1 — 3. Klik untuk 3 — 1"
                           : sortOption === "kamar-desc"
-                          ? "Sedang diurutkan Besar — Kecil. Klik untuk Kecil — Besar"
-                          : "Klik untuk mengurutkan Nomor Kamar (Kecil — Besar)"
+                          ? "Sedang diurutkan 3 — 1. Klik untuk 1 — 3"
+                          : "Klik untuk mengurutkan Nomor Kamar"
                       }
                     >
                       <div className="flex items-center gap-1.5">
                         <span>Kamar</span>
                         {sortOption === "kamar-asc" ? (
                           <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-[#f4f9eb] text-[#000000] border border-[#b8e667] rounded-md text-[10px] font-bold">
-                            Kecil-Besar ↑
+                            1-3 ↑
                           </span>
                         ) : sortOption === "kamar-desc" ? (
                           <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-[#f4f9eb] text-[#000000] border border-[#b8e667] rounded-md text-[10px] font-bold">
-                            Besar-Kecil ↓
+                            3-1 ↓
                           </span>
                         ) : (
                           <svg className="w-3.5 h-3.5 text-[#757575] opacity-40 group-hover:opacity-100 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
