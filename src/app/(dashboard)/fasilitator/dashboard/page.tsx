@@ -103,7 +103,6 @@ export default function FasilitatorDashboardPage() {
         setData(res.data);
       }
     } catch (err: unknown) {
-      console.error("Gagal memuat dashboard summary:", err);
       setErrorMsg(err instanceof Error ? err.message : "Gagal memuat ringkasan dashboard.");
     } finally {
       setLoading(false);
@@ -111,30 +110,8 @@ export default function FasilitatorDashboardPage() {
   }, []);
 
   useEffect(() => {
-    let ignore = false;
-    const fetchSummary = async () => {
-      try {
-        setErrorMsg(null);
-        const res = await api.get<{ success: boolean; data: DashboardSummaryResponse }>("/api/fasil/dashboard/summary");
-        if (!ignore && res?.data) {
-          setData(res.data);
-        }
-      } catch (err: unknown) {
-        if (!ignore) {
-          console.error("Gagal memuat dashboard summary:", err);
-          setErrorMsg(err instanceof Error ? err.message : "Gagal memuat ringkasan dashboard.");
-        }
-      } finally {
-        if (!ignore) {
-          setLoading(false);
-        }
-      }
-    };
-    fetchSummary();
-    return () => {
-      ignore = true;
-    };
-  }, []);
+    loadSummary();
+  }, [loadSummary]);
 
   // Live Clock: "Sen, 26 Okt 2026 · 23.35 WIB" updated every minute
   useEffect(() => {
