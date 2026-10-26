@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import "@/app/izin.css";
 import { izinService } from "@/services/izinService";
 import { getSesiHariIni, SesiDetail } from "@/services/attendanceService";
@@ -112,8 +112,8 @@ export default function MahasiswaIzinPage() {
           setSesiId((prev) => (prev ? prev : masterList[0].id));
         }
       })
-      .catch((err) => {
-        console.error("Gagal memuat informasi sesi:", err);
+      .catch(() => {
+        // Gagal memuat sesi, biarkan state sesi kosong
       })
       .finally(() => {
         setIsLoadingSesi(false);
