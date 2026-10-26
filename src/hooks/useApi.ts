@@ -82,7 +82,6 @@ export function useApi<T = unknown>(
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [endpoint, fetchCount]);
 
   return { ...state, refetch };

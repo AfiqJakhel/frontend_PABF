@@ -73,7 +73,7 @@ export function useGeolocation(maxAllowedAccuracy: number = DEFAULT_MAX_ACCURACY
         );
       });
     },
-    [isSupported, maxAllowedAccuracy]
+    [isSupported]
   );
 
   const isAccuracySufficient = location ? location.accuracy <= maxAllowedAccuracy : false;

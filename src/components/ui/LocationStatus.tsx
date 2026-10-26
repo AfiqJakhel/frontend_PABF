@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { DEFAULT_MAX_ACCURACY_METERS } from "@/hooks/useGeolocation";
 
 interface LocationStatusProps {
