@@ -40,7 +40,6 @@ export default function MahasiswaDashboardPage() {
   const [currentDate, setCurrentDate] = useState<Date>(new Date());
   const [selectedMonth, setSelectedMonth] = useState<number>(new Date().getMonth());
   const [selectedYear, setSelectedYear] = useState<number>(new Date().getFullYear());
-  const [mounted, setMounted] = useState<boolean>(false);
 
   const { data: todayResponse } = useApi<ApiResponse<AttendanceRecord[]>>("/api/mahasiswa/presensi/hari-ini");
   const { data: historyResponse } = useApi<ApiResponse<AttendanceHistoryData>>("/api/mahasiswa/presensi/riwayat?per_page=100");
@@ -65,7 +64,6 @@ export default function MahasiswaDashboardPage() {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       const now = new Date();
-      setMounted(true);
       setCurrentDate(now);
       setSelectedMonth(now.getMonth());
       setSelectedYear(now.getFullYear());
