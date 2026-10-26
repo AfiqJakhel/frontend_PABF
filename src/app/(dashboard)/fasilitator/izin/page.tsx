@@ -155,14 +155,14 @@ export default function FasilitatorIzinPage() {
   return (
     <div className="izin-root flex flex-col gap-6 w-full pb-16">
       {/* ── Page Header (1 Halaman Penuh, Modern & Rounded) ── */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#e2e8f0]">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#cccccc]">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0f172a]">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#000000]">
               Peninjauan Perizinan Asrama
             </h1>
           </div>
-          <p className="text-xs sm:text-sm text-[#64748b] mt-1">
+          <p className="text-xs sm:text-sm text-[#5e5e5e] mt-1">
             {isAdmin
               ? "Mode Administrator: Peninjauan seluruh pengajuan izin gedung asrama (Read-Only)."
               : "Verifikasi, telaah berkas lampiran, dan berikan persetujuan perizinan mahasiswa binaan Anda."}
@@ -171,7 +171,7 @@ export default function FasilitatorIzinPage() {
 
         <div className="flex flex-wrap items-center gap-2.5">
           {isAdmin && (
-            <span className="px-3 py-1 text-xs font-semibold uppercase tracking-wider bg-[#f1f5f9] border border-[#cbd5e1] rounded-full text-[#475569]">
+            <span className="px-3 py-1 text-xs font-semibold uppercase tracking-wider bg-[#f7f7f7] border border-[#cccccc] rounded-full text-[#5e5e5e]">
               Mode Read-Only (Admin)
             </span>
           )}
@@ -198,7 +198,7 @@ export default function FasilitatorIzinPage() {
       </div>
 
       {/* ── Status Tabs Bar ── */}
-      <div className="bg-white border border-[#e2e8f0] rounded-xl p-2.5 shadow-xs flex items-center justify-between gap-2 overflow-x-auto">
+      <div className="bg-white border border-[#cccccc] rounded-xl p-2.5 shadow-xs flex items-center justify-between gap-2 overflow-x-auto">
         <div className="flex items-center gap-1.5">
           {[
             { key: "pending", label: "Perlu Review" },
@@ -220,14 +220,14 @@ export default function FasilitatorIzinPage() {
         </div>
 
         {/* View mode switcher */}
-        <div className="hidden sm:flex items-center gap-1 border-l border-[#e2e8f0] pl-2.5">
+        <div className="hidden sm:flex items-center gap-1 border-l border-[#cccccc] pl-2.5">
           <button
             type="button"
             onClick={() => setViewMode("table")}
             className={`p-1.5 px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors ${
               viewMode === "table"
-                ? "bg-[#0f172a] text-white shadow-xs"
-                : "text-[#64748b] hover:bg-[#f1f5f9]"
+                ? "bg-[#000000] text-white shadow-xs"
+                : "text-[#5e5e5e] hover:bg-[#f7f7f7]"
             }`}
             title="Tampilan Tabel (Rekomendasi untuk banyak data)"
           >
@@ -241,8 +241,8 @@ export default function FasilitatorIzinPage() {
             onClick={() => setViewMode("grid")}
             className={`p-1.5 px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors ${
               viewMode === "grid"
-                ? "bg-[#0f172a] text-white shadow-xs"
-                : "text-[#64748b] hover:bg-[#f1f5f9]"
+                ? "bg-[#000000] text-white shadow-xs"
+                : "text-[#5e5e5e] hover:bg-[#f7f7f7]"
             }`}
             title="Tampilan Kartu"
           >
@@ -265,14 +265,14 @@ export default function FasilitatorIzinPage() {
           <ErrorState message={error} onRetry={fetchDaftarIzin} />
         ) : izinList.length === 0 ? (
           /* Jika tidak ada data sama sekali di status ini: hapus tabel & tampilkan pesan ringkas */
-          <div className="py-16 text-center text-sm text-[#64748b]">
+          <div className="py-16 text-center text-sm text-[#5e5e5e]">
             Tidak ada pengajuan izin dengan status &apos;{statusTab}&apos; di gedung tanggung jawab Anda.
           </div>
         ) : (
           /* Jika ada data: berikan toolbar filter dan tabel perizinan */
           <div className="flex flex-col gap-4">
             {/* ── Search & Filter Controls (Toolbar) ── */}
-            <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-white border border-[#e2e8f0] rounded-xl p-3.5 shadow-xs">
+            <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-white border border-[#cccccc] rounded-xl p-3.5 shadow-xs">
               {/* Search bar */}
               <div className="relative flex-1">
                 <input
@@ -282,7 +282,7 @@ export default function FasilitatorIzinPage() {
                   placeholder="Cari nama mahasiswa, NIM, kamar, atau alasan..."
                   className="izin-input pl-9 text-xs sm:text-sm h-10 rounded-lg"
                 />
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#94a3b8]">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#757575]">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <circle cx="11" cy="11" r="8" />
                     <line x1="21" y1="21" x2="16.65" y2="16.65" />
@@ -292,7 +292,7 @@ export default function FasilitatorIzinPage() {
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#94a3b8] hover:text-[#0f172a] text-xs"
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#757575] hover:text-[#000000] text-xs"
                   >
                     ✕
                   </button>
@@ -303,7 +303,7 @@ export default function FasilitatorIzinPage() {
               <div className="flex flex-wrap items-center gap-2.5">
                 {/* Filter Jenis */}
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs text-[#64748b] whitespace-nowrap">Jenis:</span>
+                  <span className="text-xs text-[#5e5e5e] whitespace-nowrap">Jenis:</span>
                   <select
                     value={filterJenis}
                     onChange={(e) => setFilterJenis(e.target.value)}
@@ -317,7 +317,7 @@ export default function FasilitatorIzinPage() {
 
                 {/* Filter Lampiran */}
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs text-[#64748b] whitespace-nowrap">Lampiran:</span>
+                  <span className="text-xs text-[#5e5e5e] whitespace-nowrap">Lampiran:</span>
                   <select
                     value={filterLampiran}
                     onChange={(e) => setFilterLampiran(e.target.value)}
@@ -330,7 +330,7 @@ export default function FasilitatorIzinPage() {
                 </div>
 
                 {/* Results count pill */}
-                <div className="text-xs text-[#64748b] px-3 py-1.5 bg-[#f8fafc] border border-[#e2e8f0] rounded-full whitespace-nowrap font-medium">
+                <div className="text-xs text-[#5e5e5e] px-3 py-1.5 bg-[#f7f7f7] border border-[#cccccc] rounded-full whitespace-nowrap font-medium">
                   Total: <strong>{filteredList.length}</strong> data
                 </div>
               </div>
@@ -338,7 +338,7 @@ export default function FasilitatorIzinPage() {
 
             {/* Jika hasil filter kosong */}
             {filteredList.length === 0 ? (
-              <div className="py-12 text-center text-sm text-[#64748b]">
+              <div className="py-12 text-center text-sm text-[#5e5e5e]">
                 Tidak ditemukan pengajuan izin yang cocok dengan kata kunci &quot;{searchQuery}&quot;.
                 <button
                   type="button"
@@ -347,17 +347,17 @@ export default function FasilitatorIzinPage() {
                     setFilterJenis("all");
                     setFilterLampiran("all");
                   }}
-                  className="block mx-auto mt-2 text-xs text-[#166534] font-semibold underline cursor-pointer"
+                  className="block mx-auto mt-2 text-xs text-[#000000] font-semibold underline cursor-pointer"
                 >
                   Reset Pencarian & Filter
                 </button>
               </div>
             ) : viewMode === "table" ? (
               /* ── Table View: 1 Halaman Full, Dense, Rounded & Clean ── */
-              <div className="bg-white border border-[#e2e8f0] rounded-xl overflow-hidden shadow-xs">
+              <div className="bg-white border border-[#cccccc] rounded-xl overflow-hidden shadow-xs">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#f8fafc] text-[#0f172a] border-b border-[#e2e8f0] font-semibold text-xs tracking-wide">
+                <thead className="bg-[#f7f7f7] text-[#000000] border-b border-[#cccccc] font-semibold text-xs tracking-wide">
                   <tr>
                     <th className="px-5 py-3.5">Mahasiswa</th>
                     <th className="px-5 py-3.5">Gedung / Kamar</th>
@@ -365,11 +365,10 @@ export default function FasilitatorIzinPage() {
                     <th className="px-5 py-3.5">Periode Tanggal</th>
                     <th className="px-5 py-3.5">Alasan / Keterangan</th>
                     <th className="px-5 py-3.5 text-center">Lampiran</th>
-                    <th className="px-5 py-3.5">Status</th>
-                    <th className="px-5 py-3.5 text-right">Aksi</th>
+                    <th className="px-5 py-3.5 text-right">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#f1f5f9] bg-white">
+                <tbody className="divide-y divide-[#f7f7f7] bg-white">
                   {filteredList.map((item) => {
                     const durasi = hitungDurasiHari(item.tanggal_mulai, item.tanggal_selesai);
                     const isPending = item.status === "pending";
@@ -378,32 +377,32 @@ export default function FasilitatorIzinPage() {
                     return (
                       <tr
                         key={item.id}
-                        className="hover:bg-[#f8fafc] transition-colors group cursor-pointer"
+                        className="hover:bg-[#f7f7f7] transition-colors group cursor-pointer"
                         onClick={() => setDetailItem(item)}
                       >
                         {/* Mahasiswa Info */}
                         <td className="px-5 py-3.5">
-                          <span className="font-semibold text-[#0f172a] group-hover:text-[#166534] block">
+                          <span className="font-semibold text-[#000000] group-hover:text-[#000000] block">
                             {item.nama_pemohon || "Mahasiswa"}
                           </span>
-                          <span className="font-mono text-[#64748b] text-[11px]">
+                          <span className="font-mono text-[#5e5e5e] text-[11px]">
                             {item.nim_pemohon || "-"}
                           </span>
                         </td>
 
                         {/* Gedung & Kamar */}
                         <td className="px-5 py-3.5">
-                          <span className="font-medium text-[#0f172a] block">
+                          <span className="font-medium text-[#000000] block">
                             {item.nama_gedung || "Gedung Asrama"}
                           </span>
-                          <span className="text-[#64748b] text-[11px]">
+                          <span className="text-[#5e5e5e] text-[11px]">
                             Kamar {item.nomor_kamar || "-"}
                           </span>
                         </td>
 
                         {/* Jenis Izin */}
                         <td className="px-5 py-3.5">
-                          <span className="inline-block px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-[#f1f5f9] border border-[#e2e8f0] text-[#334155]">
+                          <span className="inline-block px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-[#f7f7f7] border border-[#cccccc] text-[#1a1a1a]">
                             {item.jenis === "half"
                               ? `Half Day (${item.sesi?.nama || "Sesi"})`
                               : "Full Day"}
@@ -412,11 +411,11 @@ export default function FasilitatorIzinPage() {
 
                         {/* Periode Tanggal */}
                         <td className="px-5 py-3.5">
-                          <span className="font-medium text-[#0f172a] block">
+                          <span className="font-medium text-[#000000] block">
                             {formatTanggalIndo(item.tanggal_mulai)}
                           </span>
                           {item.tanggal_selesai && item.tanggal_selesai !== item.tanggal_mulai && (
-                            <span className="text-[#64748b] block text-[11px]">
+                            <span className="text-[#5e5e5e] block text-[11px]">
                               s.d. {formatTanggalIndo(item.tanggal_selesai)} ({durasi})
                             </span>
                           )}
@@ -425,7 +424,7 @@ export default function FasilitatorIzinPage() {
                         {/* Alasan (Truncated for clean density) */}
                         <td className="px-5 py-3.5 max-w-xs">
                           <p
-                            className="text-[#475569] truncate line-clamp-1"
+                            className="text-[#5e5e5e] truncate line-clamp-1"
                             title={item.keterangan || item.alasan}
                           >
                             {item.keterangan || item.alasan}
@@ -438,7 +437,7 @@ export default function FasilitatorIzinPage() {
                             <button
                               type="button"
                               onClick={() => setDetailItem(item)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-[#166534] bg-[#ecfdf5] border border-[#a7f3d0] rounded-full hover:bg-[#dcfce7] transition-colors"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-[#000000] bg-[#f4f9eb] border border-[#b8e667] rounded-full hover:bg-[#eaf4dc] transition-colors"
                               title="Ada dokumen bukti - Klik untuk melihat"
                             >
                               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -448,57 +447,15 @@ export default function FasilitatorIzinPage() {
                               Ada ({item.dokumen?.length || 1})
                             </button>
                           ) : (
-                            <span className="text-[#cbd5e1] text-xs">-</span>
+                            <span className="text-[#cccccc] text-xs">-</span>
                           )}
                         </td>
 
                         {/* Status Badge */}
-                        <td className="px-5 py-3.5">
+                        <td className="px-5 py-3.5 text-right">
                           <IzinStatusBadge status={item.status} />
                         </td>
 
-                        {/* Aksi Peninjauan */}
-                        <td className="px-5 py-3.5 text-right" onClick={(e) => e.stopPropagation()}>
-                          <div className="inline-flex items-center gap-1.5">
-                            {/* Tombol Utama: Lihat Detail */}
-                            <button
-                              type="button"
-                              onClick={() => setDetailItem(item)}
-                              className="px-3 py-1.5 text-xs font-semibold border border-[#d0d7de] hover:border-[#0f172a] hover:bg-[#f8fafc] text-[#0f172a] bg-white rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
-                              title="Lihat seluruh detail perizinan"
-                            >
-                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                                <circle cx="12" cy="12" r="3" />
-                              </svg>
-                              Detail
-                            </button>
-
-                            {/* Quick Review Buttons jika pending dan bukan admin */}
-                            {!isAdmin && isPending && (
-                              <>
-                                <button
-                                  type="button"
-                                  disabled={isActionLoading}
-                                  onClick={() => handleOpenRejectDialog(item)}
-                                  className="px-2.5 py-1.5 text-xs font-semibold border border-[#fecdd3] hover:bg-[#fff1f2] text-[#be123c] bg-white rounded-lg transition-colors cursor-pointer"
-                                  title="Tolak izin ini"
-                                >
-                                  Tolak
-                                </button>
-                                <button
-                                  type="button"
-                                  disabled={isActionLoading}
-                                  onClick={() => handleApprove(item.id)}
-                                  className="px-3 py-1.5 text-xs font-semibold bg-[#76b900] hover:bg-[#68a500] text-black rounded-lg transition-colors cursor-pointer shadow-xs"
-                                  title="Setujui izin ini"
-                                >
-                                  {isActionLoading ? "..." : "Setujui"}
-                                </button>
-                              </>
-                            )}
-                          </div>
-                        </td>
                       </tr>
                     );
                   })}
@@ -507,11 +464,11 @@ export default function FasilitatorIzinPage() {
             </div>
 
             {/* Table Footer info */}
-            <div className="p-3.5 border-t border-[#e2e8f0] bg-[#f8fafc] flex flex-wrap items-center justify-between text-xs text-[#64748b] gap-2">
+            <div className="p-3.5 border-t border-[#cccccc] bg-[#f7f7f7] flex flex-wrap items-center justify-between text-xs text-[#5e5e5e] gap-2">
               <div>
                 Menampilkan <strong>{filteredList.length}</strong> dari <strong>{totalItems}</strong> pengajuan izin
               </div>
-              <div className="text-[11px] text-[#94a3b8]">
+              <div className="text-[11px] text-[#757575]">
                 💡 Tip: Klik pada baris mana pun untuk membuka jendela detail perizinan.
               </div>
             </div>
@@ -527,17 +484,17 @@ export default function FasilitatorIzinPage() {
               return (
                 <div
                   key={item.id}
-                  className="bg-white border border-[#e2e8f0] rounded-xl p-5 flex flex-col justify-between gap-3.5 shadow-xs hover:border-[#76b900] hover:shadow-md transition-all cursor-pointer"
+                  className="bg-white border border-[#cccccc] rounded-xl p-5 flex flex-col justify-between gap-3.5 shadow-xs hover:border-[#76b900] hover:shadow-md transition-all cursor-pointer"
                   onClick={() => setDetailItem(item)}
                 >
                   {/* Card Header */}
                   <div>
-                    <div className="flex items-start justify-between gap-2 border-b border-[#f1f5f9] pb-3">
+                    <div className="flex items-start justify-between gap-2 border-b border-[#f7f7f7] pb-3">
                       <div>
-                        <h3 className="font-semibold text-[#0f172a] text-sm hover:text-[#166534]">
+                        <h3 className="font-semibold text-[#000000] text-sm hover:text-[#000000]">
                           {item.nama_pemohon || "Mahasiswa"}
                         </h3>
-                        <p className="text-xs text-[#64748b] mt-0.5">
+                        <p className="text-xs text-[#5e5e5e] mt-0.5">
                           {item.nim_pemohon || "-"} • {item.nama_gedung || "Gedung"} ({item.nomor_kamar || "-"})
                         </p>
                       </div>
@@ -547,28 +504,28 @@ export default function FasilitatorIzinPage() {
                     {/* Metadata */}
                     <div className="mt-3 space-y-2 text-xs">
                       <div className="flex items-center justify-between">
-                        <span className="text-[#64748b]">Jenis Izin:</span>
-                        <span className="font-semibold text-[#0f172a]">
+                        <span className="text-[#5e5e5e]">Jenis Izin:</span>
+                        <span className="font-semibold text-[#000000]">
                           {item.jenis === "half" ? `Half Day (${item.sesi?.nama || ""})` : "Full Day"}
                         </span>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="text-[#64748b]">Rentang Tanggal:</span>
-                        <span className="font-medium text-[#0f172a]">
+                        <span className="text-[#5e5e5e]">Rentang Tanggal:</span>
+                        <span className="font-medium text-[#000000]">
                           {formatTanggalIndo(item.tanggal_mulai)}
                           {item.tanggal_selesai !== item.tanggal_mulai && ` s.d. ${formatTanggalIndo(item.tanggal_selesai)}`}
                         </span>
                       </div>
                       {durasi && (
                         <div className="flex items-center justify-between">
-                          <span className="text-[#64748b]">Durasi:</span>
-                          <span className="font-semibold text-[#166534]">{durasi}</span>
+                          <span className="text-[#5e5e5e]">Durasi:</span>
+                          <span className="font-semibold text-[#000000]">{durasi}</span>
                         </div>
                       )}
 
                       <div className="mt-2.5">
-                        <span className="text-[#64748b] block mb-1">Alasan:</span>
-                        <p className="p-2.5 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg text-xs text-[#334155] line-clamp-2 leading-relaxed">
+                        <span className="text-[#5e5e5e] block mb-1">Alasan:</span>
+                        <p className="p-2.5 bg-[#f7f7f7] border border-[#cccccc] rounded-lg text-xs text-[#1a1a1a] line-clamp-2 leading-relaxed">
                           {item.keterangan || item.alasan}
                         </p>
                       </div>
@@ -577,12 +534,12 @@ export default function FasilitatorIzinPage() {
 
                   {/* Card Actions */}
                   <div
-                    className="pt-3 border-t border-[#f1f5f9] flex items-center justify-between gap-2"
+                    className="pt-3 border-t border-[#f7f7f7] flex items-center justify-between gap-2"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <div>
                       {item.has_dokumen ? (
-                        <span className="text-[11px] font-semibold text-[#166534] bg-[#ecfdf5] px-2 py-0.5 rounded-full border border-[#a7f3d0] flex items-center gap-1">
+                        <span className="text-[11px] font-semibold text-[#000000] bg-[#f4f9eb] px-2 py-0.5 rounded-full border border-[#b8e667] flex items-center gap-1">
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                             <polyline points="14 2 14 8 20 8" />
@@ -590,7 +547,7 @@ export default function FasilitatorIzinPage() {
                           Ada Lampiran
                         </span>
                       ) : (
-                        <span className="text-[11px] text-[#94a3b8]">Tanpa lampiran</span>
+                        <span className="text-[11px] text-[#757575]">Tanpa lampiran</span>
                       )}
                     </div>
 
@@ -598,7 +555,7 @@ export default function FasilitatorIzinPage() {
                       <button
                         type="button"
                         onClick={() => setDetailItem(item)}
-                        className="px-3 py-1.5 text-xs font-semibold border border-[#d0d7de] hover:border-[#0f172a] bg-white rounded-lg"
+                        className="px-3 py-1.5 text-xs font-semibold border border-[#cccccc] hover:border-[#000000] bg-white rounded-lg"
                       >
                         Detail
                       </button>
@@ -609,7 +566,7 @@ export default function FasilitatorIzinPage() {
                             type="button"
                             disabled={isActionLoading}
                             onClick={() => handleOpenRejectDialog(item)}
-                            className="px-2.5 py-1.5 text-xs font-semibold border border-[#fecdd3] hover:bg-[#fff1f2] text-[#be123c] rounded-lg"
+                            className="px-2.5 py-1.5 text-xs font-semibold border border-[#fecaca] hover:bg-[#fff1f2] text-[#e52020] rounded-lg"
                           >
                             Tolak
                           </button>
@@ -617,7 +574,7 @@ export default function FasilitatorIzinPage() {
                             type="button"
                             disabled={isActionLoading}
                             onClick={() => handleApprove(item.id)}
-                            className="px-3 py-1.5 text-xs font-semibold bg-[#76b900] hover:bg-[#68a500] text-black rounded-lg shadow-xs"
+                            className="px-3 py-1.5 text-xs font-semibold bg-[#76b900] hover:bg-[#5a8d00] text-black rounded-lg shadow-xs"
                           >
                             Setujui
                           </button>

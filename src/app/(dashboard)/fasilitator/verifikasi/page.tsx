@@ -56,12 +56,12 @@ interface ApiResponseVerifikasi {
 }
 
 const STATUS_STYLES: Record<string, string> = {
-  hadir: "bg-[#ecfdf5] text-[#15803d] border-[#a7f3d0]",
-  terlambat: "bg-[#fffbeb] text-[#b45309] border-[#fde68a]",
-  alfa: "bg-[#fff1f2] text-[#be123c] border-[#fecdd3]",
-  izin: "bg-[#eff6ff] text-[#1d4ed8] border-[#bfdbfe]",
-  sakit: "bg-[#eff6ff] text-[#1d4ed8] border-[#bfdbfe]",
-  belum_absen: "bg-[#f8fafc] text-[#64748b] border-[#cbd5e1]",
+  hadir: "bg-[#f4f9eb] text-[#000000] border-[#b8e667]",
+  terlambat: "bg-[#fffbeb] text-[#df6500] border-[#fde68a]",
+  alfa: "bg-[#fff1f2] text-[#e52020] border-[#fecaca]",
+  izin: "bg-[#fffbeb] text-[#df6500] border-[#fde68a]",
+  sakit: "bg-[#fffbeb] text-[#df6500] border-[#fde68a]",
+  belum_absen: "bg-[#f7f7f7] text-[#757575] border-[#cccccc]",
 };
 
 function StatusBadge({ status }: { status: string }) {
@@ -77,8 +77,8 @@ function StatusBadge({ status }: { status: string }) {
   const label = labelMap[key] || key;
   return (
     <span
-      className={`inline-block px-2.5 py-0.5 text-xs font-semibold rounded-md border ${
-        STATUS_STYLES[key] ?? "bg-[#f1f5f9] text-[#475569] border-[#cbd5e1]"
+      className={`inline-block px-2.5 py-0.5 text-xs font-semibold rounded-full border ${
+        STATUS_STYLES[key] ?? "bg-[#f7f7f7] text-[#757575] border-[#cccccc]"
       }`}
     >
       {label}
@@ -372,16 +372,16 @@ export default function FasilitatorVerifikasiPage() {
               {namaGedung ? `${namaGedung} · ` : ""}{formatLongDate(activeDate)}
             </p>
             {sessionMeta.waktu_mulai && sessionMeta.waktu_selesai && (
-              <span className="text-xs px-2 py-0.5 rounded bg-[#f1f5f9] text-[#475569] font-mono">
+              <span className="text-xs px-2 py-0.5 rounded bg-[#f7f7f7] text-[#5e5e5e] font-mono">
                 {formatClockOnly(sessionMeta.waktu_mulai)} - {formatClockOnly(sessionMeta.waktu_selesai)} WIB
                 {sessionMeta.is_active && (
-                  <span className="ml-1.5 text-[#15803d] font-bold">● Aktif</span>
+                  <span className="ml-1.5 text-[#000000] font-bold">● Aktif</span>
                 )}
                 {sessionMeta.is_ended && (
-                  <span className="ml-1.5 text-[#64748b] font-medium">● Selesai</span>
+                  <span className="ml-1.5 text-[#5e5e5e] font-medium">● Selesai</span>
                 )}
                 {!sessionMeta.is_active && !sessionMeta.is_ended && (
-                  <span className="ml-1.5 text-[#64748b] font-medium">● Belum Dimulai</span>
+                  <span className="ml-1.5 text-[#5e5e5e] font-medium">● Belum Dimulai</span>
                 )}
               </span>
             )}
@@ -395,8 +395,8 @@ export default function FasilitatorVerifikasiPage() {
           role="status"
           className={`p-4 border rounded-lg text-sm font-medium flex items-center justify-between gap-3 shadow-xs ${
             notification.type === "success"
-              ? "bg-[#ecfdf5] border-[#a7f3d0] text-[#15803d]"
-              : "bg-[#fff1f2] border-[#fecdd3] text-[#be123c]"
+              ? "bg-[#f4f9eb] border-[#b8e667] text-[#000000]"
+              : "bg-[#fff1f2] border-[#fecaca] text-[#e52020]"
           }`}
         >
           <div className="flex items-center gap-2">
@@ -415,7 +415,7 @@ export default function FasilitatorVerifikasiPage() {
       )}
 
       {/* ── SUB-NAV TABS (STATUS FILTER TABS) ── */}
-      <div className="border-b border-[#e2e8f0] -mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+      <div className="border-b border-[#cccccc] -mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
         <nav className="flex items-center gap-6 sm:gap-8 min-w-max -mb-[1px]">
           {[
             { key: "all", label: "Semua Mahasiswa", badge: counts?.all },
@@ -433,8 +433,8 @@ export default function FasilitatorVerifikasiPage() {
                 onClick={() => setFilterStatus(tab.key)}
                 className={`h-11 border-b-2 text-sm font-semibold transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap bg-transparent px-1 ${
                   isActive
-                    ? "border-[#00652c] text-[#00652c]"
-                    : "border-transparent text-[#6f7a6e] hover:text-[#131b2e]"
+                    ? "border-[#76b900] text-[#76b900]"
+                    : "border-transparent text-[#5e5e5e] hover:text-[#000000]"
                 }`}
               >
                 <span>{tab.label}</span>
@@ -442,8 +442,8 @@ export default function FasilitatorVerifikasiPage() {
                   <span
                     className={`text-xs px-2 py-0.5 rounded-full font-semibold leading-none ${
                       isActive
-                        ? "bg-[#00652c] text-white"
-                        : "bg-[#f1f5f9] text-[#64748b]"
+                        ? "bg-[#76b900] text-white"
+                        : "bg-[#f7f7f7] text-[#5e5e5e]"
                     }`}
                   >
                     {tab.badge}
@@ -545,11 +545,11 @@ export default function FasilitatorVerifikasiPage() {
         </div>
       ) : (
         /* ── EXPLORER-STYLE LIST ── */
-        <div className="bg-white rounded-xl border border-[#e2e8f0]" role="table" aria-label="Daftar presensi untuk diverifikasi">
+        <div className="bg-white rounded-xl border border-[#cccccc]" role="table" aria-label="Daftar presensi untuk diverifikasi">
           {/* Column header (desktop only) */}
           <div
             role="row"
-            className="hidden lg:grid grid-cols-[48px_minmax(0,2.2fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,1.2fr)_minmax(0,1.5fr)_minmax(0,1fr)] gap-4 px-5 py-3 border-b border-[#e2e8f0] bg-[#f8fafc] rounded-t-xl text-xs font-semibold text-[#6f7a6e]"
+            className="hidden lg:grid grid-cols-[48px_minmax(0,2.2fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,1.2fr)_minmax(0,1.5fr)_minmax(0,1fr)] gap-4 px-5 py-3 border-b border-[#cccccc] bg-[#f7f7f7] rounded-t-xl text-xs font-semibold text-[#5e5e5e]"
           >
             <span role="columnheader">Foto</span>
             <span role="columnheader">Mahasiswa</span>
@@ -560,7 +560,7 @@ export default function FasilitatorVerifikasiPage() {
             <span role="columnheader">Status</span>
           </div>
 
-          <div className="divide-y divide-[#f1f5f9]">
+          <div className="divide-y divide-[#f7f7f7]">
           {attendances.map((item) => {
             const isOutsideZone = item.has_record && !item.location_valid;
             const thumbUrl = getPhotoUrl(item);
@@ -575,11 +575,11 @@ export default function FasilitatorVerifikasiPage() {
                   if (e.key === "Enter") setDetailItem(item);
                 }}
                 title="Klik untuk melihat detail presensi"
-                className="relative grid grid-cols-[48px_1fr] lg:grid-cols-[48px_minmax(0,2.2fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,1.2fr)_minmax(0,1.5fr)_minmax(0,1fr)] items-center gap-x-4 gap-y-1 px-4 sm:px-5 py-3.5 cursor-pointer transition-colors hover:bg-[#f8fafc] last:rounded-b-xl focus:outline-none focus-visible:bg-[#f1f5f9]"
+                className="relative grid grid-cols-[48px_1fr] lg:grid-cols-[48px_minmax(0,2.2fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,1.2fr)_minmax(0,1.5fr)_minmax(0,1fr)] items-center gap-x-4 gap-y-1 px-4 sm:px-5 py-3.5 cursor-pointer transition-colors hover:bg-[#f7f7f7] last:rounded-b-xl focus:outline-none focus-visible:bg-[#f7f7f7]"
               >
                 {/* Thumbnail / Avatar */}
                 <div role="cell" className="self-start lg:self-center">
-                  <div className="relative h-12 w-12 overflow-hidden rounded-md bg-[#e2e8f0] flex items-center justify-center">
+                  <div className="relative h-12 w-12 overflow-hidden rounded-md bg-[#cccccc] flex items-center justify-center">
                     {thumbUrl ? (
                       <Image
                         src={thumbUrl}
@@ -590,7 +590,7 @@ export default function FasilitatorVerifikasiPage() {
                         unoptimized
                       />
                     ) : (
-                      <span className="font-bold text-xs text-[#64748b]">
+                      <span className="font-bold text-xs text-[#5e5e5e]">
                         {item.nama_mahasiswa ? item.nama_mahasiswa.charAt(0).toUpperCase() : "-"}
                       </span>
                     )}
@@ -599,39 +599,39 @@ export default function FasilitatorVerifikasiPage() {
 
                 {/* Mahasiswa */}
                 <div role="cell" className="min-w-0">
-                  <div className="text-[15px] font-semibold text-[#131b2e] truncate">{item.nama_mahasiswa}</div>
-                  <div className="text-xs font-mono text-[#6f7a6e]">NIM {item.nim}</div>
+                  <div className="text-[15px] font-semibold text-[#000000] truncate">{item.nama_mahasiswa}</div>
+                  <div className="text-xs font-mono text-[#5e5e5e]">NIM {item.nim}</div>
                   {/* Compact meta line for mobile/tablet */}
-                  <div className="lg:hidden mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#3f493f]">
+                  <div className="lg:hidden mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#1a1a1a]">
                     <span>Kamar {item.kamar}</span>
-                    <span className="text-[#94a3b8]">·</span>
+                    <span className="text-[#757575]">·</span>
                     <span className="capitalize">{item.sesi}</span>
-                    <span className="text-[#94a3b8]">·</span>
+                    <span className="text-[#757575]">·</span>
                     <span>{formatTime(item.waktu)}</span>
-                    <span className="text-[#94a3b8]">·</span>
+                    <span className="text-[#757575]">·</span>
                     <StatusBadge status={item.status} />
                   </div>
                 </div>
 
                 {/* Desktop columns */}
-                <div role="cell" className="hidden lg:block text-sm text-[#3f493f] truncate">{item.kamar}</div>
-                <div role="cell" className="hidden lg:block text-sm text-[#3f493f] capitalize">{item.sesi}</div>
+                <div role="cell" className="hidden lg:block text-sm text-[#1a1a1a] truncate">{item.kamar}</div>
+                <div role="cell" className="hidden lg:block text-sm text-[#1a1a1a] capitalize">{item.sesi}</div>
                 <div role="cell" className="hidden lg:block">
-                  <div className="text-sm text-[#131b2e]">{formatTime(item.waktu)}</div>
-                  <div className="text-xs text-[#6f7a6e]">{formatDate(item.tanggal)}</div>
+                  <div className="text-sm text-[#000000]">{formatTime(item.waktu)}</div>
+                  <div className="text-xs text-[#5e5e5e]">{formatDate(item.tanggal)}</div>
                 </div>
                 <div role="cell" className="hidden lg:block min-w-0">
                   {item.has_record ? (
                     <>
-                      <div className={`text-sm font-medium truncate ${isOutsideZone ? "text-[#b45309]" : "text-[#15803d]"}`}>
+                      <div className={`text-sm font-medium truncate ${isOutsideZone ? "text-[#df6500]" : "text-[#000000]"}`}>
                         {isOutsideZone ? "Di luar area" : item.area_nama || "Dalam area"}
                       </div>
-                      <div className="text-xs text-[#6f7a6e]">
+                      <div className="text-xs text-[#5e5e5e]">
                         {item.accuracy ? `Akurasi ±${Math.round(item.accuracy)} m` : "Akurasi tidak tercatat"}
                       </div>
                     </>
                   ) : (
-                    <div className="text-sm text-[#94a3b8] italic">Belum absen</div>
+                    <div className="text-sm text-[#757575] italic">Belum absen</div>
                   )}
                 </div>
                 <div role="cell" className="hidden lg:block">
@@ -662,24 +662,24 @@ export default function FasilitatorVerifikasiPage() {
               className="w-full sm:max-w-3xl max-h-[92vh] overflow-y-auto bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-[#e2e8f0]">
+              <div className="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-[#cccccc]">
                 <div className="min-w-0">
-                  <h2 id="detail-title" className="text-lg sm:text-xl font-semibold text-[#131b2e] truncate">
+                  <h2 id="detail-title" className="text-lg sm:text-xl font-semibold text-[#000000] truncate">
                     {detailItem.nama_mahasiswa}
                   </h2>
-                  <p className="text-sm font-mono text-[#6f7a6e]">NIM {detailItem.nim}</p>
+                  <p className="text-sm font-mono text-[#5e5e5e]">NIM {detailItem.nim}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setDetailItem(null)}
-                  className="h-10 px-3 text-sm font-medium text-[#475569] hover:bg-[#f1f5f9] rounded-lg cursor-pointer"
+                  className="h-10 px-3 text-sm font-medium text-[#5e5e5e] hover:bg-[#f7f7f7] rounded-lg cursor-pointer"
                 >
                   Tutup
                 </button>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-5 sm:p-6">
-                <div className="relative aspect-4/3 w-full overflow-hidden rounded-lg bg-[#131b2e] flex flex-col items-center justify-center text-center p-4">
+                <div className="relative aspect-4/3 w-full overflow-hidden rounded-lg bg-[#000000] flex flex-col items-center justify-center text-center p-4">
                   {photoUrl ? (
                     <Image
                       src={photoUrl}
@@ -704,52 +704,52 @@ export default function FasilitatorVerifikasiPage() {
                 </div>
 
                 <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm content-start">
-                  <dt className="text-[#6f7a6e]">Status</dt>
+                  <dt className="text-[#5e5e5e]">Status</dt>
                   <dd><StatusBadge status={detailItem.status} /></dd>
-                  <dt className="text-[#6f7a6e]">Gedung</dt>
-                  <dd className="text-[#131b2e]">{detailItem.gedung}</dd>
-                  <dt className="text-[#6f7a6e]">Kamar</dt>
-                  <dd className="text-[#131b2e]">{detailItem.kamar}</dd>
-                  <dt className="text-[#6f7a6e]">Sesi</dt>
-                  <dd className="text-[#131b2e] capitalize">{detailItem.sesi}</dd>
-                  <dt className="text-[#6f7a6e]">Waktu</dt>
-                  <dd className="text-[#131b2e]">
+                  <dt className="text-[#5e5e5e]">Gedung</dt>
+                  <dd className="text-[#000000]">{detailItem.gedung}</dd>
+                  <dt className="text-[#5e5e5e]">Kamar</dt>
+                  <dd className="text-[#000000]">{detailItem.kamar}</dd>
+                  <dt className="text-[#5e5e5e]">Sesi</dt>
+                  <dd className="text-[#000000] capitalize">{detailItem.sesi}</dd>
+                  <dt className="text-[#5e5e5e]">Waktu</dt>
+                  <dd className="text-[#000000]">
                     {detailItem.waktu
                       ? `${formatDate(detailItem.tanggal)} · ${formatTime(detailItem.waktu)}`
                       : "Belum melakukan presensi"}
                   </dd>
-                  <dt className="text-[#6f7a6e]">Lokasi</dt>
-                  <dd className={detailItem.has_record ? (isOutsideZone ? "text-[#b45309] font-medium" : "text-[#15803d] font-medium") : "text-[#64748b]"}>
+                  <dt className="text-[#5e5e5e]">Lokasi</dt>
+                  <dd className={detailItem.has_record ? (isOutsideZone ? "text-[#df6500] font-medium" : "text-[#000000] font-medium") : "text-[#5e5e5e]"}>
                     {detailItem.has_record
                       ? (isOutsideZone ? "Di luar area presensi" : detailItem.area_nama || "Dalam area presensi")
                       : "Belum ada catatan lokasi"}
                   </dd>
-                  <dt className="text-[#6f7a6e]">Akurasi</dt>
-                  <dd className="text-[#131b2e]">
+                  <dt className="text-[#5e5e5e]">Akurasi</dt>
+                  <dd className="text-[#000000]">
                     {detailItem.accuracy ? `±${Math.round(detailItem.accuracy)} meter` : "Tidak tercatat"}
                   </dd>
                   {detailItem.latitude != null && detailItem.longitude != null && (
                     <>
-                      <dt className="text-[#6f7a6e]">Koordinat</dt>
-                      <dd className="text-[#131b2e] font-mono text-xs break-all">
+                      <dt className="text-[#5e5e5e]">Koordinat</dt>
+                      <dd className="text-[#000000] font-mono text-xs break-all">
                         {detailItem.latitude}, {detailItem.longitude}
                       </dd>
                     </>
                   )}
                   {cleanNote && (
                     <>
-                      <dt className="text-[#6f7a6e]">Catatan</dt>
-                      <dd className="text-[#131b2e]">{cleanNote}</dd>
+                      <dt className="text-[#5e5e5e]">Catatan</dt>
+                      <dd className="text-[#000000]">{cleanNote}</dd>
                     </>
                   )}
                 </dl>
               </div>
 
-              <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 px-5 sm:px-6 py-4 border-t border-[#e2e8f0] bg-[#f8fafc] sm:rounded-b-2xl">
+              <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 px-5 sm:px-6 py-4 border-t border-[#cccccc] bg-[#f7f7f7] sm:rounded-b-2xl">
                 <button
                   type="button"
                   onClick={() => setDetailItem(null)}
-                  className="h-11 px-5 bg-white hover:bg-[#f1f5f9] text-[#475569] border border-[#d0d7de] rounded-lg text-sm font-semibold transition-colors cursor-pointer"
+                  className="h-11 px-5 bg-white hover:bg-[#f7f7f7] text-[#5e5e5e] border border-[#cccccc] rounded-lg text-sm font-semibold transition-colors cursor-pointer"
                 >
                   Tutup
                 </button>
@@ -758,7 +758,7 @@ export default function FasilitatorVerifikasiPage() {
                   onClick={() => openRejectModal(detailItem)}
                   disabled={isBusy || !canReject(detailItem)}
                   title={!detailItem.has_record ? "Mahasiswa belum melakukan presensi" : undefined}
-                  className="h-11 px-5 bg-white hover:bg-[#fff1f2] text-[#be123c] border border-[#fecdd3] rounded-lg text-sm font-semibold transition-colors disabled:opacity-40 disabled:border-[#e2e8f0] disabled:text-[#94a3b8] disabled:hover:bg-white disabled:cursor-not-allowed cursor-pointer"
+                  className="h-11 px-5 bg-white hover:bg-[#fff1f2] text-[#e52020] border border-[#fecaca] rounded-lg text-sm font-semibold transition-colors disabled:opacity-40 disabled:border-[#cccccc] disabled:text-[#757575] disabled:hover:bg-white disabled:cursor-not-allowed cursor-pointer"
                 >
                   Tolak
                 </button>
@@ -767,7 +767,7 @@ export default function FasilitatorVerifikasiPage() {
                   onClick={() => handleApprove(detailItem)}
                   disabled={isBusy || !canApprove(detailItem)}
                   title={!detailItem.has_record ? "Mahasiswa belum melakukan presensi" : undefined}
-                  className="h-11 px-5 bg-[#00652c] hover:bg-[#004d22] text-white rounded-lg text-sm font-semibold transition-colors disabled:opacity-40 disabled:bg-[#94a3b8] disabled:cursor-not-allowed cursor-pointer"
+                  className="h-11 px-5 bg-[#76b900] hover:bg-[#5a8d00] text-white rounded-lg text-sm font-semibold transition-colors disabled:opacity-40 disabled:bg-[#757575] disabled:cursor-not-allowed cursor-pointer"
                 >
                   {isBusy ? "Memproses..." : "Setujui"}
                 </button>
@@ -780,11 +780,11 @@ export default function FasilitatorVerifikasiPage() {
       {/* ── Rejection Modal ── */}
       {rejectItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="relative w-full max-w-sm bg-white border border-[#e2e8f0] rounded-xl p-5 shadow-xl">
-            <h3 className="text-base font-bold text-[#131b2e] tracking-tight">
+          <div className="relative w-full max-w-sm bg-white border border-[#cccccc] rounded-xl p-5 shadow-xl">
+            <h3 className="text-base font-bold text-[#000000] tracking-tight">
               Tolak Presensi {rejectItem.nama_mahasiswa}?
             </h3>
-            <p className="text-xs text-[#6f7a6e] mt-1">
+            <p className="text-xs text-[#5e5e5e] mt-1">
               Status presensi akan diubah menjadi <strong>ALFA</strong>.
             </p>
 
@@ -794,10 +794,10 @@ export default function FasilitatorVerifikasiPage() {
                 value={rejectReason}
                 onChange={(e) => setRejectReason(e.target.value)}
                 placeholder="Alasan penolakan (opsional)..."
-                className="w-full h-10 px-3.5 bg-white border border-[#d0d7de] focus:border-[#be123c] rounded-lg text-xs sm:text-sm text-[#131b2e] outline-none"
+                className="w-full h-10 px-3.5 bg-white border border-[#cccccc] focus:border-[#e52020] rounded-lg text-xs sm:text-sm text-[#000000] outline-none"
               />
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#e2e8f0]">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#cccccc]">
                 <button
                   type="button"
                   onClick={() => setRejectItem(null)}

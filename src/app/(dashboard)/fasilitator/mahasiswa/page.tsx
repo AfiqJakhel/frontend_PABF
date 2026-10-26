@@ -76,13 +76,13 @@ function RoomPicker({
   const selectedRoomObj = daftarKamar.find((k) => String(k.id) === selectedKamarId);
 
   return (
-    <div className="flex flex-col gap-2.5 p-3.5 bg-[#f8fafc] border border-[#d0d7de] rounded-xl">
+    <div className="flex flex-col gap-2.5 p-3.5 bg-[#f7f7f7] border border-[#cccccc] rounded-xl">
       <div className="flex items-center justify-between flex-wrap gap-2">
-        <label className="text-xs font-bold text-[#131b2e] flex items-center gap-1.5">
+        <label className="text-xs font-bold text-[#000000] flex items-center gap-1.5">
           <span>Pindah Kamar (Maksimal 4 Mahasiswa per Kamar)</span>
         </label>
         {selectedRoomObj && (
-          <span className="text-[11px] font-semibold text-[#00652c] bg-[#ecfdf5] border border-[#a7f3d0] px-2.5 py-0.5 rounded-full">
+          <span className="text-[11px] font-semibold text-[#76b900] bg-[#f4f9eb] border border-[#b8e667] px-2.5 py-0.5 rounded-full">
             Kamar {selectedRoomObj.nomor_kamar} (Lt. {selectedRoomObj.lantai}) • {selectedRoomObj.total_penghuni}/4 Terisi
           </span>
         )}
@@ -94,8 +94,8 @@ function RoomPicker({
           onClick={() => onSelectKamar("", "", 1)}
           className={`w-full py-2 px-3 text-xs font-semibold rounded-lg border text-left transition-all flex items-center justify-between cursor-pointer ${
             selectedKamarId === ""
-              ? "bg-[#ecfdf5] border-[#00652c] text-[#00652c] ring-1 ring-[#00652c]"
-              : "bg-white border-[#d0d7de] text-[#3f493f] hover:border-[#00652c]"
+              ? "bg-[#f4f9eb] border-[#76b900] text-[#76b900] ring-1 ring-[#76b900]"
+              : "bg-white border-[#cccccc] text-[#1a1a1a] hover:border-[#76b900]"
           }`}
         >
           <span className="flex items-center gap-2">
@@ -103,7 +103,7 @@ function RoomPicker({
             <span>Atur Otomatis / Acak oleh Sistem (Disarankan)</span>
           </span>
           {selectedKamarId === "" && (
-            <span className="text-[11px] font-bold text-[#00652c]">Aktif ✓</span>
+            <span className="text-[11px] font-bold text-[#76b900]">Aktif ✓</span>
           )}
         </button>
       )}
@@ -125,8 +125,8 @@ function RoomPicker({
                 }}
                 className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                   isActive
-                    ? "bg-[#00652c] text-white shadow-xs"
-                    : "bg-white border border-[#d0d7de] text-[#3f493f] hover:bg-gray-50"
+                    ? "bg-[#76b900] text-black hover:bg-[#5a8d00] active:bg-[#3f8500] shadow-xs"
+                    : "bg-white border border-[#cccccc] text-[#1a1a1a] hover:bg-[#f7f7f7]"
                 }`}
               >
                 Lantai {fl} ({availableFloor}/16)
@@ -140,7 +140,7 @@ function RoomPicker({
             placeholder="Cari no. kamar..."
             value={searchRoom}
             onChange={(e) => setSearchRoom(e.target.value)}
-            className="w-full h-8 px-2.5 bg-white border border-[#d0d7de] focus:border-[#00652c] rounded-lg text-xs text-[#131b2e] outline-none"
+            className="w-full h-8 px-2.5 bg-white border border-[#cccccc] focus:border-[#76b900] rounded-lg text-xs text-[#000000] outline-none"
           />
         </div>
       </div>
@@ -161,34 +161,34 @@ function RoomPicker({
               title={isFull ? `Kamar ${k.nomor_kamar} sudah penuh (maksimal 4 orang)` : `Kamar ${k.nomor_kamar}`}
               className={`relative p-2.5 rounded-lg border text-left transition-all flex flex-col justify-between ${
                 isFull
-                  ? "bg-[#f1f5f9] border-[#e2e8f0] text-[#94a3b8] cursor-not-allowed opacity-60"
+                  ? "bg-[#f7f7f7] border-[#cccccc] text-[#757575] cursor-not-allowed opacity-60"
                   : isSelected
-                  ? "bg-[#ecfdf5] border-[#00652c] text-[#00652c] ring-2 ring-[#00652c] shadow-xs cursor-pointer"
-                  : "bg-white border-[#d0d7de] text-[#131b2e] hover:border-[#00652c] hover:bg-[#f0fdf4] cursor-pointer"
+                  ? "bg-[#f4f9eb] border-[#76b900] text-[#76b900] ring-2 ring-[#76b900] shadow-xs cursor-pointer"
+                  : "bg-white border-[#cccccc] text-[#000000] hover:border-[#76b900] hover:bg-[#f4f9eb] cursor-pointer"
               }`}
             >
               <div className="flex items-center justify-between w-full">
-                <span className={`text-xs font-bold font-mono ${isFull ? "line-through text-[#94a3b8]" : ""}`}>
+                <span className={`text-xs font-bold font-mono ${isFull ? "line-through text-[#757575]" : ""}`}>
                   Kamar {k.nomor_kamar}
                 </span>
                 {isCurrent ? (
-                  <span className="text-[9px] font-bold px-1.5 py-0.5 bg-[#dbeafe] text-[#1e40af] rounded">
+                  <span className="text-[9px] font-bold px-1.5 py-0.5 bg-[#f4f9eb] text-[#000000] border border-[#b8e667] rounded">
                     Saat Ini
                   </span>
                 ) : isFull ? (
-                  <span className="text-[9px] font-bold px-1.5 py-0.5 bg-[#fee2e2] text-[#991b1b] rounded">
+                  <span className="text-[9px] font-bold px-1.5 py-0.5 bg-[#fff1f2] text-[#e52020] border border-[#fecaca] rounded">
                     PENUH
                   </span>
                 ) : (
-                  <span className="text-[9px] font-medium text-[#166534]">
+                  <span className="text-[9px] font-medium text-[#000000]">
                     {4 - k.total_penghuni} slot
                   </span>
                 )}
               </div>
 
-              <div className="flex items-center justify-between mt-2 pt-1 border-t border-gray-100 text-[10px]">
-                <span className="text-[#64748b]">Lt. {k.lantai}</span>
-                <span className={`font-semibold ${isFull ? "text-[#991b1b]" : "text-[#334155]"}`}>
+              <div className="flex items-center justify-between mt-2 pt-1 border-t border-[#cccccc] text-[10px]">
+                <span className="text-[#5e5e5e]">Lt. {k.lantai}</span>
+                <span className={`font-semibold ${isFull ? "text-[#e52020]" : "text-[#1a1a1a]"}`}>
                   {k.total_penghuni}/4 org
                 </span>
               </div>
@@ -197,7 +197,7 @@ function RoomPicker({
         })}
       </div>
       {filteredRooms.length === 0 && (
-        <div className="text-center py-6 text-xs text-[#64748b]">
+        <div className="text-center py-6 text-xs text-[#5e5e5e]">
           Tidak ada kamar yang sesuai pencarian.
         </div>
       )}
@@ -493,8 +493,8 @@ export default function FasilitatorMahasiswaPage() {
           role="status"
           className={`fixed top-4 right-4 z-50 px-4 py-3 border text-xs sm:text-sm font-semibold rounded-lg shadow-sm transition-all ${
             notification.type === "success"
-              ? "bg-[#ecfdf5] text-[#15803d] border-[#a7f3d0]"
-              : "bg-[#fff1f2] text-[#be123c] border-[#fecdd3]"
+              ? "bg-[#f4f9eb] text-[#000000] border-[#b8e667]"
+              : "bg-[#fff1f2] text-[#e52020] border-[#fecaca]"
           }`}
         >
           {notification.message}
@@ -502,7 +502,7 @@ export default function FasilitatorMahasiswaPage() {
       )}
 
       {/* Header: Title, Building & Count */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#e2e8f0]">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#cccccc]">
         <div>
           <div className="flex items-center gap-2.5 flex-wrap">
             <h1 className="ui-page-title">
@@ -512,24 +512,24 @@ export default function FasilitatorMahasiswaPage() {
               <span
                 className={`text-xs font-bold px-2.5 py-1 rounded-full border ${
                   gedung.jenis_penghuni === "L"
-                    ? "bg-[#eff6ff] text-[#1d4ed8] border-[#bfdbfe]"
-                    : "bg-[#fdf2f8] text-[#be185d] border-[#fbcfe8]"
+                    ? "bg-[#f7f7f7] text-[#1a1a1a] border-[#cccccc]"
+                    : "bg-[#f7f7f7] text-[#1a1a1a] border-[#cccccc]"
                 }`}
               >
                 {gedung.jenis_penghuni === "L" ? "♂ Asrama Putra (Laki-laki)" : "♀ Asrama Putri (Perempuan)"}
               </span>
             )}
           </div>
-          <div className="flex items-center gap-2 mt-2 text-sm text-[#6f7a6e] flex-wrap">
-            <span className="font-semibold text-[#131b2e]">
+          <div className="flex items-center gap-2 mt-2 text-sm text-[#5e5e5e] flex-wrap">
+            <span className="font-semibold text-[#000000]">
               {gedung?.nama_gedung || "Gedung Binaan"}
             </span>
             <span>•</span>
-            <span className="text-[#00652c] font-medium">
+            <span className="text-[#76b900] font-medium">
               {loading ? "Memuat..." : `${mahasiswaList.length} / 192 Mahasiswa Terdaftar`}
             </span>
             <span>•</span>
-            <span className="text-[#64748b] text-xs">
+            <span className="text-[#5e5e5e] text-xs">
               48 Kamar (3 Lantai @ 16 Kamar, Maks. 4 Org/Kamar)
             </span>
           </div>
@@ -579,17 +579,17 @@ export default function FasilitatorMahasiswaPage() {
             placeholder="Cari mahasiswa (nama, panggilan, NIM, asal)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full h-10 px-3.5 bg-white border border-[#d0d7de] focus:border-[#00652c] rounded-lg text-sm text-[#131b2e] placeholder:text-[#6f7a6e] outline-none transition-colors"
+            className="w-full h-10 px-3.5 bg-white border border-[#cccccc] focus:border-[#76b900] rounded-lg text-sm text-[#000000] placeholder:text-[#5e5e5e] outline-none transition-colors"
           />
         </div>
 
         <div className="flex items-center gap-3">
-          <label htmlFor="filter-kamar-select" className="text-xs font-medium text-[#6f7a6e] whitespace-nowrap">Filter Kamar:</label>
+          <label htmlFor="filter-kamar-select" className="text-xs font-medium text-[#5e5e5e] whitespace-nowrap">Filter Kamar:</label>
           <select
             id="filter-kamar-select"
             value={filterKamar}
             onChange={(e) => setFilterKamar(e.target.value)}
-            className="h-10 px-3 bg-white border border-[#d0d7de] focus:border-[#00652c] rounded-lg text-xs sm:text-sm font-medium text-[#131b2e] outline-none cursor-pointer"
+            className="h-10 px-3 bg-white border border-[#cccccc] focus:border-[#76b900] rounded-lg text-xs sm:text-sm font-medium text-[#000000] outline-none cursor-pointer"
           >
             <option value="all">Semua Kamar (48 Kamar)</option>
             {gedung?.daftar_kamar.map((k) => (
@@ -602,19 +602,19 @@ export default function FasilitatorMahasiswaPage() {
       </div>
 
       {/* Student List Table */}
-      <div className="bg-white border border-[#e2e8f0] rounded-lg overflow-hidden shadow-xs">
+      <div className="bg-white border border-[#cccccc] rounded-lg overflow-hidden shadow-xs">
         {loading ? (
-          <div className="p-12 text-center text-sm text-[#6f7a6e]">
+          <div className="p-12 text-center text-sm text-[#5e5e5e]">
             Memuat data mahasiswa {gedung?.nama_gedung || ""}...
           </div>
         ) : mahasiswaList.length === 0 ? (
-          <div className="p-12 text-center text-sm text-[#6f7a6e]">
+          <div className="p-12 text-center text-sm text-[#5e5e5e]">
             Belum ada mahasiswa yang terdaftar pada {gedung?.nama_gedung || "gedung ini"}.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-[#f8fafc] text-[#131b2e] border-b border-[#e2e8f0] font-semibold text-xs uppercase tracking-wider">
+              <thead className="bg-[#f7f7f7] text-[#000000] border-b border-[#cccccc] font-semibold text-xs uppercase tracking-wider">
                 <tr>
                   <th className="px-5 py-3.5">NIM & Mahasiswa</th>
                   <th className="px-5 py-3.5">Kamar & Lantai</th>
@@ -623,48 +623,48 @@ export default function FasilitatorMahasiswaPage() {
                   <th className="px-5 py-3.5 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e2e8f0]">
+              <tbody className="divide-y divide-[#cccccc]">
                 {mahasiswaList.map((mhs) => (
-                  <tr key={mhs.id} className="hover:bg-[#f8fafc] transition-colors">
+                  <tr key={mhs.id} className="hover:bg-[#f7f7f7] transition-colors">
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-semibold text-[#131b2e]">{mhs.nama}</span>
+                        <span className="font-semibold text-[#000000]">{mhs.nama}</span>
                         {mhs.nama_panggilan && mhs.nama_panggilan !== "-" && (
-                          <span className="text-[11px] font-medium px-2 py-0.5 bg-[#ecfdf5] text-[#15803d] rounded border border-[#a7f3d0]">
+                          <span className="text-[11px] font-medium px-2 py-0.5 bg-[#f4f9eb] text-[#000000] rounded border border-[#b8e667]">
                             &quot;{mhs.nama_panggilan}&quot;
                           </span>
                         )}
                         <span
                           className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
                             mhs.jekel === "P"
-                              ? "bg-[#fdf2f8] text-[#be185d] border border-[#fbcfe8]"
-                              : "bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe]"
+                              ? "bg-[#f7f7f7] text-[#1a1a1a] border border-[#cccccc]"
+                              : "bg-[#f7f7f7] text-[#1a1a1a] border border-[#cccccc]"
                           }`}
                         >
                           {mhs.jekel === "P" ? "Perempuan" : "Laki-laki"}
                         </span>
                       </div>
-                      <span className="text-xs font-mono text-[#6f7a6e] block mt-0.5">{mhs.nim}</span>
+                      <span className="text-xs font-mono text-[#5e5e5e] block mt-0.5">{mhs.nim}</span>
                     </td>
                     <td className="px-5 py-4">
-                      <span className="font-medium text-[#131b2e]">Kamar {mhs.nomor_kamar}</span>
-                      <span className="block text-xs text-[#6f7a6e]">Lantai {mhs.lantai}</span>
+                      <span className="font-medium text-[#000000]">Kamar {mhs.nomor_kamar}</span>
+                      <span className="block text-xs text-[#5e5e5e]">Lantai {mhs.lantai}</span>
                     </td>
-                    <td className="px-5 py-4 text-[#3f493f]">{mhs.asal || "-"}</td>
-                    <td className="px-5 py-4 font-mono text-xs text-[#6f7a6e]">{mhs.email || "-"}</td>
+                    <td className="px-5 py-4 text-[#1a1a1a]">{mhs.asal || "-"}</td>
+                    <td className="px-5 py-4 font-mono text-xs text-[#5e5e5e]">{mhs.email || "-"}</td>
                     <td className="px-5 py-4 text-right">
                       <div className="inline-flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() => openEditModal(mhs)}
-                          className="px-3 py-1.5 text-xs font-medium border border-[#d0d7de] hover:border-[#131b2e] text-[#131b2e] bg-white rounded-md transition-colors cursor-pointer"
+                          className="px-3 py-1.5 text-xs font-medium border border-[#cccccc] hover:border-[#000000] text-[#000000] bg-white rounded-md transition-colors cursor-pointer"
                         >
                           Edit
                         </button>
                         <button
                           type="button"
                           onClick={() => openDeleteModal(mhs)}
-                          className="px-3 py-1.5 text-xs font-medium border border-[#fecdd3] hover:bg-[#fff1f2] text-[#be123c] bg-white rounded-md transition-colors cursor-pointer"
+                          className="px-3 py-1.5 text-xs font-medium border border-[#fecaca] hover:bg-[#fff1f2] text-[#e52020] bg-white rounded-md transition-colors cursor-pointer"
                         >
                           Hapus
                         </button>
@@ -681,21 +681,21 @@ export default function FasilitatorMahasiswaPage() {
       {/* Modal: Tambah Mahasiswa */}
       {showAddModal && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-xl max-w-2xl w-full p-6 border border-[#e2e8f0] shadow-xl max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#e2e8f0] pb-3.5 mb-4">
+          <div className="bg-white rounded-xl max-w-2xl w-full p-6 border border-[#cccccc] shadow-xl max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#cccccc] pb-3.5 mb-4">
               <div>
-                <h3 className="text-base font-bold text-[#131b2e]">
+                <h3 className="text-base font-bold text-[#000000]">
                   Tambah Mahasiswa Penghuni
                 </h3>
                 <div className="flex items-center gap-2 mt-1">
-                  <span className="text-xs font-semibold text-[#00652c] bg-[#ecfdf5] border border-[#a7f3d0] px-2 py-0.5 rounded-full inline-block">
+                  <span className="text-xs font-semibold text-[#76b900] bg-[#f4f9eb] border border-[#b8e667] px-2 py-0.5 rounded-full inline-block">
                     Lokasi: {gedung?.nama_gedung}
                   </span>
                   <span
                     className={`text-xs font-bold px-2 py-0.5 rounded-full border ${
                       gedung?.jenis_penghuni === "L"
-                        ? "bg-[#eff6ff] text-[#1d4ed8] border-[#bfdbfe]"
-                        : "bg-[#fdf2f8] text-[#be185d] border-[#fbcfe8]"
+                        ? "bg-[#f7f7f7] text-[#1a1a1a] border-[#cccccc]"
+                        : "bg-[#f7f7f7] text-[#1a1a1a] border-[#cccccc]"
                     }`}
                   >
                     {gedung?.jenis_penghuni === "L" ? "Khusus Mahasiswa Putra (L)" : "Khusus Mahasiswi Putri (P)"}
@@ -705,7 +705,7 @@ export default function FasilitatorMahasiswaPage() {
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="text-[#6f7a6e] hover:text-[#131b2e] text-base p-1 cursor-pointer"
+                className="text-[#5e5e5e] hover:text-[#000000] text-base p-1 cursor-pointer"
                 aria-label="Tutup"
               >
                 ✕
@@ -715,8 +715,8 @@ export default function FasilitatorMahasiswaPage() {
             <form onSubmit={handleAddSubmit} className="flex flex-col gap-3.5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#131b2e] mb-1">
-                    NIM <span className="text-[#be123c]">*</span>
+                  <label className="block text-xs font-semibold text-[#000000] mb-1">
+                    NIM <span className="text-[#e52020]">*</span>
                   </label>
                   <input
                     type="text"
@@ -724,12 +724,12 @@ export default function FasilitatorMahasiswaPage() {
                     value={formData.nim}
                     onChange={(e) => setFormData({ ...formData, nim: e.target.value })}
                     placeholder="221152xxxx"
-                    className="w-full h-10 px-3 border border-[#d0d7de] focus:border-[#00652c] rounded-lg text-sm text-[#131b2e] font-mono outline-none"
+                    className="w-full h-10 px-3 border border-[#cccccc] focus:border-[#76b900] rounded-lg text-sm text-[#000000] font-mono outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#131b2e] mb-1">
-                    Nama Panjang <span className="text-[#be123c]">*</span>
+                  <label className="block text-xs font-semibold text-[#000000] mb-1">
+                    Nama Panjang <span className="text-[#e52020]">*</span>
                   </label>
                   <input
                     type="text"
@@ -737,14 +737,14 @@ export default function FasilitatorMahasiswaPage() {
                     value={formData.nama}
                     onChange={(e) => setFormData({ ...formData, nama: e.target.value })}
                     placeholder="Nama Lengkap"
-                    className="w-full h-10 px-3 border border-[#d0d7de] focus:border-[#00652c] rounded-lg text-sm text-[#131b2e] outline-none"
+                    className="w-full h-10 px-3 border border-[#cccccc] focus:border-[#76b900] rounded-lg text-sm text-[#000000] outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#131b2e] mb-1">
+                  <label className="block text-xs font-semibold text-[#000000] mb-1">
                     Nama Panggilan
                   </label>
                   <input
@@ -752,11 +752,11 @@ export default function FasilitatorMahasiswaPage() {
                     value={formData.nama_panggilan}
                     onChange={(e) => setFormData({ ...formData, nama_panggilan: e.target.value })}
                     placeholder="Nama Panggilan"
-                    className="w-full h-10 px-3 border border-[#d0d7de] focus:border-[#00652c] rounded-lg text-sm text-[#131b2e] outline-none"
+                    className="w-full h-10 px-3 border border-[#cccccc] focus:border-[#76b900] rounded-lg text-sm text-[#000000] outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#131b2e] mb-1">
+                  <label className="block text-xs font-semibold text-[#000000] mb-1">
                     Asal Daerah
                   </label>
                   <input
@@ -764,14 +764,14 @@ export default function FasilitatorMahasiswaPage() {
                     value={formData.asal}
                     onChange={(e) => setFormData({ ...formData, asal: e.target.value })}
                     placeholder="Kota / Daerah Asal"
-                    className="w-full h-10 px-3 border border-[#d0d7de] focus:border-[#00652c] rounded-lg text-sm text-[#131b2e] outline-none"
+                    className="w-full h-10 px-3 border border-[#cccccc] focus:border-[#76b900] rounded-lg text-sm text-[#000000] outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#131b2e] mb-1">
+                  <label className="block text-xs font-semibold text-[#000000] mb-1">
                     Email Mahasiswa
                   </label>
                   <input
@@ -779,11 +779,11 @@ export default function FasilitatorMahasiswaPage() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="mhs@unand.ac.id"
-                    className="w-full h-10 px-3 border border-[#d0d7de] focus:border-[#00652c] rounded-lg text-sm text-[#131b2e] outline-none"
+                    className="w-full h-10 px-3 border border-[#cccccc] focus:border-[#76b900] rounded-lg text-sm text-[#000000] outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#131b2e] mb-1">
+                  <label className="block text-xs font-semibold text-[#000000] mb-1">
                     Password Awal
                   </label>
                   <input
@@ -791,9 +791,9 @@ export default function FasilitatorMahasiswaPage() {
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                     placeholder={`Otomatis NIM (${formData.nim || '221152xxxx'})`}
-                    className="w-full h-10 px-3 border border-[#d0d7de] focus:border-[#00652c] rounded-lg text-sm font-mono text-[#131b2e] outline-none"
+                    className="w-full h-10 px-3 border border-[#cccccc] focus:border-[#76b900] rounded-lg text-sm font-mono text-[#000000] outline-none"
                   />
-                  <span className="text-[11px] text-[#6f7a6e] mt-1 block">
+                  <span className="text-[11px] text-[#5e5e5e] mt-1 block">
                     Default otomatis NIM agar mahasiswa bisa login dan ganti sendiri.
                   </span>
                 </div>
@@ -816,7 +816,7 @@ export default function FasilitatorMahasiswaPage() {
                 />
               </div>
 
-              <div className="flex justify-end gap-2 mt-4 pt-3.5 border-t border-[#e2e8f0]">
+              <div className="flex justify-end gap-2 mt-4 pt-3.5 border-t border-[#cccccc]">
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
@@ -840,20 +840,20 @@ export default function FasilitatorMahasiswaPage() {
       {/* Modal: Edit Mahasiswa */}
       {showEditModal && selectedStudent && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-xl max-w-2xl w-full p-6 border border-[#e2e8f0] shadow-xl max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#e2e8f0] pb-3.5 mb-4">
+          <div className="bg-white rounded-xl max-w-2xl w-full p-6 border border-[#cccccc] shadow-xl max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#cccccc] pb-3.5 mb-4">
               <div>
-                <h3 className="text-base font-bold text-[#131b2e]">
+                <h3 className="text-base font-bold text-[#000000]">
                   Edit Data Mahasiswa
                 </h3>
-                <span className="text-xs text-[#6f7a6e]">
+                <span className="text-xs text-[#5e5e5e]">
                   NIM: {selectedStudent.nim} • {gedung?.nama_gedung} • Kamar Saat Ini: {selectedStudent.nomor_kamar}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setShowEditModal(false)}
-                className="text-[#6f7a6e] hover:text-[#131b2e] text-base p-1 cursor-pointer"
+                className="text-[#5e5e5e] hover:text-[#000000] text-base p-1 cursor-pointer"
                 aria-label="Tutup"
               >
                 ✕
@@ -863,7 +863,7 @@ export default function FasilitatorMahasiswaPage() {
             <form onSubmit={handleEditSubmit} className="flex flex-col gap-3.5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#131b2e] mb-1">
+                  <label className="block text-xs font-semibold text-[#000000] mb-1">
                     Nama Panjang
                   </label>
                   <input
@@ -871,11 +871,11 @@ export default function FasilitatorMahasiswaPage() {
                     required
                     value={formData.nama}
                     onChange={(e) => setFormData({ ...formData, nama: e.target.value })}
-                    className="w-full h-10 px-3 border border-[#d0d7de] focus:border-[#00652c] rounded-lg text-sm text-[#131b2e] outline-none"
+                    className="w-full h-10 px-3 border border-[#cccccc] focus:border-[#76b900] rounded-lg text-sm text-[#000000] outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#131b2e] mb-1">
+                  <label className="block text-xs font-semibold text-[#000000] mb-1">
                     Nama Panggilan
                   </label>
                   <input
@@ -883,32 +883,32 @@ export default function FasilitatorMahasiswaPage() {
                     value={formData.nama_panggilan}
                     onChange={(e) => setFormData({ ...formData, nama_panggilan: e.target.value })}
                     placeholder="Nama Panggilan"
-                    className="w-full h-10 px-3 border border-[#d0d7de] focus:border-[#00652c] rounded-lg text-sm text-[#131b2e] outline-none"
+                    className="w-full h-10 px-3 border border-[#cccccc] focus:border-[#76b900] rounded-lg text-sm text-[#000000] outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#131b2e] mb-1">
+                  <label className="block text-xs font-semibold text-[#000000] mb-1">
                     Asal Daerah
                   </label>
                   <input
                     type="text"
                     value={formData.asal}
                     onChange={(e) => setFormData({ ...formData, asal: e.target.value })}
-                    className="w-full h-10 px-3 border border-[#d0d7de] focus:border-[#00652c] rounded-lg text-sm text-[#131b2e] outline-none"
+                    className="w-full h-10 px-3 border border-[#cccccc] focus:border-[#76b900] rounded-lg text-sm text-[#000000] outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#131b2e] mb-1">
+                  <label className="block text-xs font-semibold text-[#000000] mb-1">
                     Email
                   </label>
                   <input
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full h-10 px-3 border border-[#d0d7de] focus:border-[#00652c] rounded-lg text-sm text-[#131b2e] outline-none"
+                    className="w-full h-10 px-3 border border-[#cccccc] focus:border-[#76b900] rounded-lg text-sm text-[#000000] outline-none"
                   />
                 </div>
               </div>
@@ -929,12 +929,12 @@ export default function FasilitatorMahasiswaPage() {
                     });
                   }}
                 />
-                <span className="text-[11px] text-[#6f7a6e] mt-1.5 block">
+                <span className="text-[11px] text-[#5e5e5e] mt-1.5 block">
                   Catatan: Kamar yang sudah terisi 4 orang (PENUH) dinonaktifkan otomatis dan tidak dapat dipilih.
                 </span>
               </div>
 
-              <div className="flex justify-end gap-2 mt-4 pt-3.5 border-t border-[#e2e8f0]">
+              <div className="flex justify-end gap-2 mt-4 pt-3.5 border-t border-[#cccccc]">
                 <button
                   type="button"
                   onClick={() => setShowEditModal(false)}
@@ -958,12 +958,12 @@ export default function FasilitatorMahasiswaPage() {
       {/* Modal: Hapus Mahasiswa */}
       {showDeleteModal && selectedStudent && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-xl max-w-sm w-full p-6 border border-[#fecdd3] shadow-xl">
-            <h3 className="text-base font-bold text-[#be123c] mb-2">
+          <div className="bg-white rounded-xl max-w-sm w-full p-6 border border-[#fecaca] shadow-xl">
+            <h3 className="text-base font-bold text-[#e52020] mb-2">
               Konfirmasi Hapus Mahasiswa
             </h3>
-            <p className="text-sm text-[#3f493f] mb-4">
-              Apakah Anda yakin ingin menghapus mahasiswa <span className="font-semibold text-[#131b2e]">{selectedStudent.nama}</span> ({selectedStudent.nim}) dari {gedung?.nama_gedung}? Tindakan ini tidak dapat dibatalkan.
+            <p className="text-sm text-[#1a1a1a] mb-4">
+              Apakah Anda yakin ingin menghapus mahasiswa <span className="font-semibold text-[#000000]">{selectedStudent.nama}</span> ({selectedStudent.nim}) dari {gedung?.nama_gedung}? Tindakan ini tidak dapat dibatalkan.
             </p>
             <div className="flex justify-end gap-2">
               <button
@@ -989,21 +989,21 @@ export default function FasilitatorMahasiswaPage() {
       {/* Modal: Import CSV */}
       {showImportModal && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-xl max-w-lg w-full p-6 border border-[#e2e8f0] shadow-xl max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#e2e8f0] pb-3.5 mb-4">
+          <div className="bg-white rounded-xl max-w-lg w-full p-6 border border-[#cccccc] shadow-xl max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#cccccc] pb-3.5 mb-4">
               <div>
-                <h3 className="text-base font-bold text-[#131b2e]">
+                <h3 className="text-base font-bold text-[#000000]">
                   Import Mahasiswa Massal (CSV)
                 </h3>
                 <div className="flex items-center gap-2 mt-1">
-                  <span className="text-xs font-semibold text-[#00652c] bg-[#ecfdf5] border border-[#a7f3d0] px-2 py-0.5 rounded-full inline-block">
+                  <span className="text-xs font-semibold text-[#76b900] bg-[#f4f9eb] border border-[#b8e667] px-2 py-0.5 rounded-full inline-block">
                     Target: {gedung?.nama_gedung}
                   </span>
                   <span
                     className={`text-xs font-bold px-2 py-0.5 rounded-full border ${
                       gedung?.jenis_penghuni === "L"
-                        ? "bg-[#eff6ff] text-[#1d4ed8] border-[#bfdbfe]"
-                        : "bg-[#fdf2f8] text-[#be185d] border-[#fbcfe8]"
+                        ? "bg-[#f7f7f7] text-[#1a1a1a] border-[#cccccc]"
+                        : "bg-[#f7f7f7] text-[#1a1a1a] border-[#cccccc]"
                     }`}
                   >
                     {gedung?.jenis_penghuni === "L" ? "Khusus Laki-laki (L)" : "Khusus Perempuan (P)"}
@@ -1013,7 +1013,7 @@ export default function FasilitatorMahasiswaPage() {
               <button
                 type="button"
                 onClick={() => setShowImportModal(false)}
-                className="text-[#6f7a6e] hover:text-[#131b2e] text-base p-1 cursor-pointer"
+                className="text-[#5e5e5e] hover:text-[#000000] text-base p-1 cursor-pointer"
                 aria-label="Tutup"
               >
                 ✕
@@ -1022,29 +1022,29 @@ export default function FasilitatorMahasiswaPage() {
 
             <form onSubmit={handleImportSubmit} className="flex flex-col gap-4">
               {/* Petunjuk Format Template CSV */}
-              <div className="p-3.5 bg-[#f0fdf4] border border-[#bbf7d0] rounded-lg text-xs space-y-2">
-                <div className="font-semibold text-[#166534] flex items-center justify-between">
+              <div className="p-3.5 bg-[#f4f9eb] border border-[#b8e667] rounded-lg text-xs space-y-2">
+                <div className="font-semibold text-[#000000] flex items-center justify-between">
                   <span>Format Template CSV (Skenario B Asrama)</span>
                 </div>
-                <p className="text-[#166534] leading-relaxed">
+                <p className="text-[#000000] leading-relaxed">
                   Template CSV memuat <strong>6 kolom</strong> berikut:
                 </p>
                 <div className="flex flex-wrap gap-1.5">
-                  <span className="px-2 py-0.5 bg-white border border-[#86efac] text-[#166534] rounded font-mono font-medium text-[11px]">NIM</span>
-                  <span className="px-2 py-0.5 bg-white border border-[#86efac] text-[#166534] rounded font-mono font-medium text-[11px]">Nama Panjang</span>
-                  <span className="px-2 py-0.5 bg-white border border-[#86efac] text-[#166534] rounded font-mono font-medium text-[11px]">Nama Panggilan</span>
-                  <span className="px-2 py-0.5 bg-[#dcfce7] border border-[#22c55e] text-[#15803d] rounded font-mono font-bold text-[11px]">Jenis Kelamin</span>
-                  <span className="px-2 py-0.5 bg-white border border-[#86efac] text-[#166534] rounded font-mono font-medium text-[11px]">Email</span>
-                  <span className="px-2 py-0.5 bg-white border border-[#86efac] text-[#166534] rounded font-mono font-medium text-[11px]">Asal Daerah</span>
+                  <span className="px-2 py-0.5 bg-white border border-[#b8e667] text-[#000000] rounded font-mono font-medium text-[11px]">NIM</span>
+                  <span className="px-2 py-0.5 bg-white border border-[#b8e667] text-[#000000] rounded font-mono font-medium text-[11px]">Nama Panjang</span>
+                  <span className="px-2 py-0.5 bg-white border border-[#b8e667] text-[#000000] rounded font-mono font-medium text-[11px]">Nama Panggilan</span>
+                  <span className="px-2 py-0.5 bg-[#f4f9eb] border border-[#76b900] text-[#000000] rounded font-mono font-bold text-[11px]">Jenis Kelamin</span>
+                  <span className="px-2 py-0.5 bg-white border border-[#b8e667] text-[#000000] rounded font-mono font-medium text-[11px]">Email</span>
+                  <span className="px-2 py-0.5 bg-white border border-[#b8e667] text-[#000000] rounded font-mono font-medium text-[11px]">Asal Daerah</span>
                 </div>
-                <div className="text-[11px] text-[#15803d] space-y-1 pt-1.5 border-t border-[#bbf7d0]">
+                <div className="text-[11px] text-[#000000] space-y-1 pt-1.5 border-t border-[#b8e667]">
                   <div>🔒 <strong>Validasi Gender Ketat:</strong> Mahasiswa perempuan <strong>dilarang masuk</strong> ke asrama putra (dan sebaliknya). Baris dengan jenis kelamin berbeda akan otomatis ditolak.</div>
                   <div>🏢 <strong>Kapasitas Kamar:</strong> Maksimal 4 orang per kamar (total 192 mahasiswa per gedung). Sistem akan mengalokasikan kamar yang masih memiliki slot kosong.</div>
                   <div>🔑 <strong>Password Awal:</strong> Otomatis menggunakan <strong>NIM</strong> masing-masing mahasiswa.</div>
                 </div>
               </div>
 
-              <div className="border border-dashed border-[#d0d7de] p-6 text-center rounded-lg bg-[#f8fafc]">
+              <div className="border border-dashed border-[#cccccc] p-6 text-center rounded-lg bg-[#f7f7f7]">
                 <input
                   type="file"
                   accept=".csv"
@@ -1063,20 +1063,20 @@ export default function FasilitatorMahasiswaPage() {
                 >
                   Pilih Berkas CSV
                 </button>
-                <p className="text-xs text-[#6f7a6e]">
+                <p className="text-xs text-[#5e5e5e]">
                   {csvFile ? `File terpilih: ${csvFile.name}` : "Hanya mendukung file .csv dengan encoding UTF-8"}
                 </p>
               </div>
 
               {importResult && (
-                <div className="p-3.5 border border-[#e2e8f0] bg-[#f8fafc] rounded-lg text-xs space-y-1">
-                  <div className="font-semibold text-[#131b2e]">Hasil Pemrosesan:</div>
-                  <div className="text-[#15803d]">✓ {importResult.berhasil_dibuat} mahasiswa baru dibuat</div>
-                  <div className="text-[#0369a1]">↻ {importResult.berhasil_diperbarui} data diperbarui</div>
+                <div className="p-3.5 border border-[#cccccc] bg-[#f7f7f7] rounded-lg text-xs space-y-1">
+                  <div className="font-semibold text-[#000000]">Hasil Pemrosesan:</div>
+                  <div className="text-[#000000]">✓ {importResult.berhasil_dibuat} mahasiswa baru dibuat</div>
+                  <div className="text-[#5e5e5e]">↻ {importResult.berhasil_diperbarui} data diperbarui</div>
                   {importResult.gagal_count > 0 && (
-                    <div className="text-[#be123c] mt-1">
+                    <div className="text-[#e52020] mt-1">
                       ✕ {importResult.gagal_count} baris gagal:
-                      <ul className="list-disc list-inside text-xs text-[#6f7a6e] mt-1 max-h-24 overflow-y-auto">
+                      <ul className="list-disc list-inside text-xs text-[#5e5e5e] mt-1 max-h-24 overflow-y-auto">
                         {importResult.errors.map((err, i) => (
                           <li key={i}>{err}</li>
                         ))}
@@ -1086,11 +1086,11 @@ export default function FasilitatorMahasiswaPage() {
                 </div>
               )}
 
-              <div className="flex justify-between items-center pt-3.5 border-t border-[#e2e8f0]">
+              <div className="flex justify-between items-center pt-3.5 border-t border-[#cccccc]">
                 <button
                   type="button"
                   onClick={handleDownloadTemplate}
-                  className="text-xs font-semibold text-[#00652c] hover:underline"
+                  className="text-xs font-semibold text-[#76b900] hover:underline"
                 >
                   Unduh Format Template CSV
                 </button>
