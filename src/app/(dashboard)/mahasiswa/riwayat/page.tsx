@@ -157,7 +157,7 @@ export default function MahasiswaRiwayatPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/mahasiswa/dashboard"
-            className="text-xs font-semibold px-3 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors"
+            className="text-xs font-semibold px-3 py-2 rounded-lg border border-[#cccccc] text-[#1a1a1a] hover:bg-[#f7f7f7] transition-colors"
           >
             ← Kembali ke Kalender
           </Link>
@@ -171,13 +171,13 @@ export default function MahasiswaRiwayatPage() {
       </div>
 
       {/* ── Section Bulan & Statistik Kalender ── */}
-      <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white p-5 rounded-xl border border-[#cccccc] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={handlePrevMonth}
-              className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 hover:bg-slate-100 text-sm font-semibold text-slate-700 transition-colors"
+              className="w-8 h-8 flex items-center justify-center rounded-lg border border-[#cccccc] hover:bg-[#f7f7f7] text-sm font-semibold text-[#1a1a1a] transition-colors cursor-pointer"
               title="Bulan Sebelumnya"
               aria-label="Bulan sebelumnya"
             >
@@ -186,7 +186,7 @@ export default function MahasiswaRiwayatPage() {
             <select
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(Number(e.target.value))}
-              className="h-8 px-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs sm:text-sm font-bold text-slate-900 outline-none cursor-pointer focus:border-[#00652C]"
+              className="h-8 px-2.5 bg-[#f7f7f7] border border-[#cccccc] rounded-lg text-xs sm:text-sm font-bold text-[#000000] outline-none cursor-pointer focus:border-[#76b900]"
             >
               {MONTH_NAMES.map((name, idx) => (
                 <option key={name} value={idx}>
@@ -197,7 +197,7 @@ export default function MahasiswaRiwayatPage() {
             <button
               type="button"
               onClick={handleNextMonth}
-              className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 hover:bg-slate-100 text-sm font-semibold text-slate-700 transition-colors"
+              className="w-8 h-8 flex items-center justify-center rounded-lg border border-[#cccccc] hover:bg-[#f7f7f7] text-sm font-semibold text-[#1a1a1a] transition-colors cursor-pointer"
               title="Bulan Selanjutnya"
               aria-label="Bulan selanjutnya"
             >
@@ -209,7 +209,7 @@ export default function MahasiswaRiwayatPage() {
             <button
               type="button"
               onClick={handleResetToCurrentMonth}
-              className="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors"
+              className="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-[#f4f9eb] text-[#000000] border border-[#b8e667] hover:bg-[#eaf4dc] transition-colors cursor-pointer"
             >
               Bulan Ini
             </button>
@@ -217,28 +217,28 @@ export default function MahasiswaRiwayatPage() {
         </div>
 
         {/* Ringkasan status kehadiran bulanan sinkron kalender */}
-        <div className="flex items-center gap-2 sm:gap-3 text-xs font-semibold px-3 py-2 bg-slate-50 rounded-lg border border-slate-200 flex-wrap">
-          <span className="text-emerald-700">Hadir: {monthStats.hadir}</span>
-          <span className="text-slate-300">•</span>
-          <span className="text-amber-700">Izin: {monthStats.izin}</span>
-          <span className="text-slate-300">•</span>
-          <span className="text-rose-700">Terlambat: {monthStats.terlambat}</span>
-          <span className="text-slate-300">•</span>
-          <span className="text-rose-700">Alpha: {monthStats.alfa}</span>
-          <span className="text-slate-300">•</span>
-          <span className="text-slate-900 font-bold">Kehadiran: {monthStats.percentage}%</span>
+        <div className="flex items-center gap-2 sm:gap-3 text-xs font-semibold px-3 py-2 bg-[#f7f7f7] rounded-xl border border-[#cccccc] flex-wrap">
+          <span className="text-[#000000]">Hadir: {monthStats.hadir}</span>
+          <span className="text-[#cccccc]">•</span>
+          <span className="text-[#df6500]">Izin: {monthStats.izin}</span>
+          <span className="text-[#cccccc]">•</span>
+          <span className="text-[#e52020]">Terlambat: {monthStats.terlambat}</span>
+          <span className="text-[#cccccc]">•</span>
+          <span className="text-[#e52020]">Alpha: {monthStats.alfa}</span>
+          <span className="text-[#cccccc]">•</span>
+          <span className="text-[#000000] font-bold">Kehadiran: {monthStats.percentage}%</span>
         </div>
       </div>
 
       {/* ── Filter & Urutan Data Bar ── */}
-      <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs flex flex-wrap gap-4 items-center justify-between">
+      <div className="bg-white p-5 rounded-xl border border-[#cccccc] shadow-xs flex flex-wrap gap-4 items-center justify-between">
         <div className="flex flex-wrap gap-3 items-center">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-slate-500">Sesi:</span>
+            <span className="text-xs font-semibold text-[#5e5e5e]">Sesi:</span>
             <select
               value={filterType}
               onChange={(e) => setFilterType(e.target.value)}
-              className="text-xs py-2 px-3 bg-slate-50 border border-slate-200 rounded-lg font-medium text-slate-800 focus:outline-none focus:border-[#00652C]"
+              className="text-xs py-2 px-3 bg-[#f7f7f7] border border-[#cccccc] rounded-lg font-medium text-[#000000] focus:outline-none focus:border-[#76b900]"
             >
               <option value="all">Semua Sesi</option>
               <option value="subuh">Subuh</option>
@@ -248,11 +248,11 @@ export default function MahasiswaRiwayatPage() {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-slate-500">Status:</span>
+            <span className="text-xs font-semibold text-[#5e5e5e]">Status:</span>
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="text-xs py-2 px-3 bg-slate-50 border border-slate-200 rounded-lg font-medium text-slate-800 focus:outline-none focus:border-[#00652C]"
+              className="text-xs py-2 px-3 bg-[#f7f7f7] border border-[#cccccc] rounded-lg font-medium text-[#000000] focus:outline-none focus:border-[#76b900]"
             >
               <option value="all">Semua Status</option>
               <option value="hadir">Hadir</option>
@@ -264,29 +264,29 @@ export default function MahasiswaRiwayatPage() {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-slate-500">Urutan:</span>
+            <span className="text-xs font-semibold text-[#5e5e5e]">Urutan:</span>
             <button
               type="button"
               onClick={() => setSortOrder((prev) => (prev === "desc" ? "asc" : "desc"))}
-              className="text-xs py-2 px-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg font-semibold text-slate-700 transition-colors"
+              className="text-xs py-2 px-3 bg-[#f7f7f7] hover:bg-[#e5e5e5] border border-[#cccccc] rounded-lg font-semibold text-[#1a1a1a] transition-colors cursor-pointer"
             >
               {sortOrder === "desc" ? "Terbaru ↓" : "Dari Awal Bulan (1) ↑"}
             </button>
           </div>
         </div>
 
-        <div className="text-xs text-slate-500 font-medium">
-          Menampilkan: <span className="font-bold text-slate-800">{totalSessionCount}</span> sesi presensi ({filteredGroupedDays.length} hari)
+        <div className="text-xs text-[#5e5e5e] font-medium">
+          Menampilkan: <span className="font-bold text-[#000000]">{totalSessionCount}</span> sesi presensi ({filteredGroupedDays.length} hari)
         </div>
       </div>
 
       {historyLoading && (
-        <div className="text-sm text-slate-500 py-4">Memuat riwayat presensi...</div>
+        <div className="text-sm text-[#5e5e5e] py-4">Memuat riwayat presensi...</div>
       )}
       {historyError && (
         <div
           role="alert"
-          className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
+          className="rounded-xl border border-[#fecaca] bg-[#fff1f2] px-4 py-3 text-sm text-[#e52020]"
         >
           Gagal mengambil riwayat: {historyError}
         </div>
@@ -294,13 +294,13 @@ export default function MahasiswaRiwayatPage() {
 
       {/* ── Table Riwayat Presensi ── */}
       {/* Kolom Hari di-merge dengan rowSpan, sesi dipisah per baris */}
-      <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-xl border border-[#cccccc] shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm border-collapse">
-            <thead className="bg-slate-50/75 text-slate-500 border-b border-slate-200/80 text-xs font-semibold">
+            <thead className="bg-[#f7f7f7] text-[#5e5e5e] border-b border-[#cccccc] text-xs font-semibold">
               <tr>
                 {/* Kolom 1 (Di-merge per hari) */}
-                <th className="px-6 py-3.5 border-r border-slate-100/80">Hari / Tanggal</th>
+                <th className="px-6 py-3.5 border-r border-[#cccccc]">Hari / Tanggal</th>
                 {/* Kolom 2 */}
                 <th className="px-6 py-3.5">Waktu</th>
                 {/* Kolom 3 */}
@@ -313,10 +313,10 @@ export default function MahasiswaRiwayatPage() {
                 <th className="px-6 py-3.5">Catatan</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#cccccc]">
               {filteredGroupedDays.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-8 text-center text-slate-400 text-sm">
+                  <td colSpan={6} className="px-6 py-8 text-center text-[#757575] text-sm">
                     Belum ada riwayat presensi yang sesuai pada bulan ini.
                   </td>
                 </tr>
@@ -330,29 +330,29 @@ export default function MahasiswaRiwayatPage() {
                       <tr
                         key={session.id}
                         className={`transition-colors ${
-                          isLastSession ? "border-b border-slate-200" : "border-b border-slate-100/60"
+                          isLastSession ? "border-b border-[#cccccc]" : "border-b border-[#cccccc]/40"
                         } ${
                           session.status === "alfa"
-                            ? "bg-rose-50/25 hover:bg-rose-50/50"
-                            : "hover:bg-slate-50/60"
+                            ? "bg-[#fff1f2]/40 hover:bg-[#fff1f2]/70"
+                            : "hover:bg-[#f7f7f7]"
                         }`}
                       >
                         {/* Kolom 1: Hari / Tanggal (MERGED DENGAN ROWSPAN) */}
                         {isFirstSession && (
                           <td
                             rowSpan={group.sessions.length}
-                            className="px-6 py-4 align-top border-r border-slate-100/80 bg-white"
+                            className="px-6 py-4 align-top border-r border-[#cccccc] bg-white"
                           >
                             <div className="flex flex-col gap-0.5">
-                              <span className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                              <span className="font-bold text-[#000000] text-sm flex items-center gap-1.5">
                                 {group.dayName}
                                 {group.isToday && (
-                                  <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                                  <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-full bg-[#f4f9eb] text-[#000000] border border-[#b8e667]">
                                     Hari Ini
                                   </span>
                                 )}
                               </span>
-                              <span className="text-xs text-slate-500 font-medium">
+                              <span className="text-xs text-[#5e5e5e] font-medium">
                                 {group.tanggalFormatted}
                               </span>
                             </div>
@@ -360,49 +360,49 @@ export default function MahasiswaRiwayatPage() {
                         )}
 
                         {/* Kolom 2: Waktu */}
-                        <td className="px-6 py-3.5 font-mono text-slate-800 text-xs font-semibold">
+                        <td className="px-6 py-3.5 font-mono text-[#1a1a1a] text-xs font-semibold">
                           {session.waktuFormatted}
                         </td>
 
                         {/* Kolom 3: Sesi Presensi */}
                         <td className="px-6 py-3.5">
-                          <span className="font-semibold text-slate-900 capitalize text-xs sm:text-sm">
+                          <span className="font-semibold text-[#000000] capitalize text-xs sm:text-sm">
                             {session.namaSesi}
                           </span>
                         </td>
 
                         {/* Kolom 4: Lokasi */}
-                        <td className="px-6 py-3.5 text-slate-600 text-xs font-mono">
+                        <td className="px-6 py-3.5 text-[#5e5e5e] text-xs font-mono">
                           {session.lokasi}
                         </td>
 
                         {/* Kolom 5: Status */}
                         <td className="px-6 py-3.5">
                           {session.status === "hadir" ? (
-                            <span className="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-xs font-medium rounded-full border border-emerald-200">
+                            <span className="px-2.5 py-1 bg-[#f4f9eb] text-[#000000] text-xs font-semibold rounded-full border border-[#b8e667]">
                               Hadir
                             </span>
                           ) : session.status === "terlambat" ? (
-                            <span className="px-2.5 py-1 bg-rose-50 text-rose-700 text-xs font-medium rounded-full border border-rose-200">
+                            <span className="px-2.5 py-1 bg-[#fff1f2] text-[#e52020] text-xs font-semibold rounded-full border border-[#fecaca]">
                               Terlambat
                             </span>
                           ) : session.status === "izin" || session.status === "sakit" ? (
-                            <span className="px-2.5 py-1 bg-amber-50 text-amber-700 text-xs font-medium rounded-full border border-amber-200 capitalize">
+                            <span className="px-2.5 py-1 bg-[#fffbeb] text-[#df6500] text-xs font-semibold rounded-full border border-[#fde68a] capitalize">
                               {session.status}
                             </span>
                           ) : session.status === "alfa" ? (
-                            <span className="px-2.5 py-1 bg-rose-100 text-rose-800 text-xs font-semibold rounded-full border border-rose-300">
+                            <span className="px-2.5 py-1 bg-[#fff1f2] text-[#e52020] text-xs font-semibold rounded-full border border-[#fecaca]">
                               Alpha
                             </span>
                           ) : (
-                            <span className="px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-medium rounded-full border border-slate-200">
+                            <span className="px-2.5 py-1 bg-[#f7f7f7] text-[#757575] text-xs font-medium rounded-full border border-[#cccccc]">
                               Belum Absen
                             </span>
                           )}
                         </td>
 
                         {/* Kolom 6: Catatan */}
-                        <td className="px-6 py-3.5 text-slate-500 text-xs">
+                        <td className="px-6 py-3.5 text-[#5e5e5e] text-xs">
                           {session.catatan}
                         </td>
                       </tr>

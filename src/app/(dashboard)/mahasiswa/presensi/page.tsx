@@ -294,39 +294,39 @@ export default function MahasiswaPresensiPage() {
   return (
     <div className="w-full min-w-0 space-y-6 pb-16">
       {/* ── Page Header ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-stone-200/80 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#cccccc] pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#000000] tracking-tight mt-1">
             Ambil Presensi Mahasiswa
           </h1>
-          <p className="text-xs sm:text-sm text-stone-500 mt-1 max-w-2xl">
+          <p className="text-xs sm:text-sm text-[#5e5e5e] mt-1 max-w-2xl">
             Pastikan foto jelas, cahaya cukup, dan berada di dalam area yang telah ditentukan
           </p>
         </div>
       </div>
 
       {/* ── SESSION TABS & STATUS BANNER ── */}
-      <div className="bg-white rounded-3xl border border-stone-200/80 p-4 sm:p-5 shadow-xs space-y-4">
+      <div className="bg-white rounded-xl border border-[#cccccc] p-4 sm:p-5 shadow-xs space-y-4">
         {/* Tab Controls: [ Subuh ] [ Malam ] */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-stone-100 pb-3">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#cccccc] pb-3">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-stone-500">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#5e5e5e]">
               Sesi Presensi Harian
             </span>
-            <p className="text-xs text-stone-400 mt-0.5">
+            <p className="text-xs text-[#757575] mt-0.5">
               Pilih sesi presensi untuk melihat status dan batas waktu operasional
             </p>
           </div>
 
           {/* Sliding Capsule Pill Switcher */}
           <div
-            className="relative flex items-center p-1 bg-stone-100/90 rounded-full border border-stone-200/80 w-full sm:w-[460px] h-[46px] select-none"
+            className="relative flex items-center p-1 bg-[#f7f7f7] rounded-full border border-[#cccccc] w-full sm:w-[460px] h-[46px] select-none"
             role="tablist"
             aria-label="Pilihan Sesi Presensi"
           >
             {/* Moving Capsule Background */}
             <div
-              className={`absolute top-1 bottom-1 rounded-full bg-white shadow-sm border border-stone-200/90 transition-transform duration-300 ease-out pointer-events-none ${
+              className={`absolute top-1 bottom-1 rounded-full bg-white shadow-sm border border-[#cccccc] transition-transform duration-300 ease-out pointer-events-none ${
                 selectedSesi === "subuh"
                   ? "translate-x-0"
                   : selectedSesi === "malam"
@@ -347,7 +347,7 @@ export default function MahasiswaPresensiPage() {
               aria-selected={selectedSesi === "subuh"}
               onClick={() => handleSwitchTab("subuh")}
               className={`flex-1 h-full relative z-10 flex items-center justify-center rounded-full text-xs sm:text-sm font-bold transition-colors duration-200 cursor-pointer ${
-                selectedSesi === "subuh" ? "text-stone-900" : "text-stone-500 hover:text-stone-900"
+                selectedSesi === "subuh" ? "text-[#000000]" : "text-[#5e5e5e] hover:text-[#000000]"
               }`}
             >
               Subuh
@@ -360,7 +360,7 @@ export default function MahasiswaPresensiPage() {
               aria-selected={selectedSesi === "malam"}
               onClick={() => handleSwitchTab("malam")}
               className={`flex-1 h-full relative z-10 flex items-center justify-center rounded-full text-xs sm:text-sm font-bold transition-colors duration-200 cursor-pointer ${
-                selectedSesi === "malam" ? "text-stone-900" : "text-stone-500 hover:text-stone-900"
+                selectedSesi === "malam" ? "text-[#000000]" : "text-[#5e5e5e] hover:text-[#000000]"
               }`}
             >
               Malam
@@ -373,7 +373,7 @@ export default function MahasiswaPresensiPage() {
               aria-selected={selectedSesi === "kegiatan"}
               onClick={() => handleSwitchTab("kegiatan")}
               className={`flex-1 h-full relative z-10 flex items-center justify-center rounded-full text-xs sm:text-sm font-bold transition-colors duration-200 cursor-pointer gap-1 sm:gap-1.5 ${
-                selectedSesi === "kegiatan" ? "text-stone-900 font-extrabold" : "text-stone-500 hover:text-stone-900"
+                selectedSesi === "kegiatan" ? "text-[#000000] font-extrabold" : "text-[#5e5e5e] hover:text-[#000000]"
               }`}
             >
               <span>Kegiatan</span>
@@ -382,10 +382,10 @@ export default function MahasiswaPresensiPage() {
         </div>
 
         {/* Selected Session Information Card */}
-        <div className="p-4 rounded-2xl border bg-stone-50 border-stone-200/80">
+        <div className="p-4 rounded-xl border bg-[#f7f7f7] border-[#cccccc]">
           <div>
             <div className="flex items-center gap-2.5 flex-wrap">
-              <h2 className="text-base sm:text-lg font-bold text-stone-900">
+              <h2 className="text-base sm:text-lg font-bold text-[#000000]">
                 {selectedSesi === "kegiatan"
                   ? currentSesiData.nama_sesi || "Kegiatan Gedung"
                   : `Sesi ${currentSesiData.nama_sesi}`}
@@ -393,69 +393,69 @@ export default function MahasiswaPresensiPage() {
 
               {/* Status Badge */}
               {isCurrentSesiActive ? (
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#f4f9eb] text-[#000000] border border-[#b8e667]">
                   Sesi Aktif
                 </span>
               ) : (
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-stone-200/80 text-stone-700 border border-stone-300">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#f7f7f7] text-[#5e5e5e] border border-[#cccccc]">
                   Tidak Aktif
                 </span>
               )}
 
               {/* Status Kehadiran jika sudah absen */}
               {currentSesiData.sudah_absen && (
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#f4f9eb] text-[#000000] border border-[#b8e667]">
                   Sudah Presensi ({currentSesiData.presensi_info?.status?.toUpperCase() ?? "TERCATAT"})
                 </span>
               )}
             </div>
 
-              {/* Batas Waktu Sesi (Selalu Ditampilkan!) */}
-              <div className="flex items-center gap-2 text-xs sm:text-sm text-stone-600 font-medium mt-1.5 flex-wrap">
-                <span className="text-stone-500">
-                  {selectedSesi === "kegiatan" ? "Jadwal Kegiatan:" : "Batas Waktu:"}
-                </span>
-                <span className="font-mono font-bold text-stone-900 bg-white px-2.5 py-0.5 rounded-lg border border-stone-200">
-                  {currentSesiData.jam_mulai} - {currentSesiData.jam_selesai} WIB
-                </span>
-                <span className="text-stone-300 hidden sm:inline">•</span>
-                <span className="text-stone-500 text-xs">
-                  {currentSesiData.pesan_status}
-                </span>
-              </div>
+            {/* Batas Waktu Sesi (Selalu Ditampilkan!) */}
+            <div className="flex items-center gap-2 text-xs sm:text-sm text-[#5e5e5e] font-medium mt-1.5 flex-wrap">
+              <span className="text-[#5e5e5e]">
+                {selectedSesi === "kegiatan" ? "Jadwal Kegiatan:" : "Batas Waktu:"}
+              </span>
+              <span className="font-mono font-bold text-[#000000] bg-white px-2.5 py-0.5 rounded-lg border border-[#cccccc]">
+                {currentSesiData.jam_mulai} - {currentSesiData.jam_selesai} WIB
+              </span>
+              <span className="text-[#cccccc] hidden sm:inline">•</span>
+              <span className="text-[#757575] text-xs">
+                {currentSesiData.pesan_status}
+              </span>
             </div>
           </div>
         </div>
+      </div>
 
       {/* ── SUCCESS RECEIPT VIEW ── */}
       {step === "SUCCESS" && submitResult && (
-        <div className="max-w-xl mx-auto bg-white rounded-3xl border border-emerald-200 p-6 sm:p-8 shadow-xl flex flex-col items-center text-center animate-in zoom-in-95 duration-200">
-          <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4 ring-8 ring-emerald-50">
+        <div className="max-w-xl mx-auto bg-white rounded-xl border border-[#b8e667] p-6 sm:p-8 shadow-xl flex flex-col items-center text-center animate-in zoom-in-95 duration-200">
+          <div className="w-16 h-16 rounded-full bg-[#f4f9eb] text-[#000000] flex items-center justify-center mb-4 ring-4 ring-[#f4f9eb]">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
               <polyline points="20 6 9 17 4 12" />
             </svg>
           </div>
 
-          <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-1">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#000000] mb-1">
             {submitResult.location_valid
               ? "Presensi Langsung Hadir!"
               : "Presensi Tercatat (Di Luar Zona)"}
           </h2>
-          <p className="text-xs sm:text-sm text-stone-500 max-w-md mb-6">
+          <p className="text-xs sm:text-sm text-[#5e5e5e] max-w-md mb-6">
             {submitResult.location_valid
               ? "Lokasi GPS Anda terverifikasi di dalam area kampus. Kehadiran Anda langsung SAH & HADIR otomatis tanpa perlu verifikasi fasilitator."
               : "Koordinat GPS dan foto Anda telah tersimpan. Karena berada di luar area kampus, kehadiran Anda akan ditinjau oleh Fasilitator."}
           </p>
 
           {/* Receipt Breakdown Card */}
-          <div className="w-full bg-stone-50 rounded-2xl border border-stone-200 p-4 sm:p-5 mb-6 text-left space-y-3">
-            <div className="flex items-center justify-between pb-3 border-b border-stone-200">
-              <span className="text-xs text-stone-500 font-medium">Status Kehadiran</span>
+          <div className="w-full bg-[#f7f7f7] rounded-xl border border-[#cccccc] p-4 sm:p-5 mb-6 text-left space-y-3">
+            <div className="flex items-center justify-between pb-3 border-b border-[#cccccc]">
+              <span className="text-xs text-[#5e5e5e] font-medium">Status Kehadiran</span>
               <span
                 className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
                   submitResult.location_valid
-                    ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
-                    : "bg-amber-100 text-amber-800 border border-amber-200"
+                    ? "bg-[#f4f9eb] text-[#000000] border border-[#b8e667]"
+                    : "bg-[#fffbeb] text-[#df6500] border border-[#fde68a]"
                 }`}
               >
                 {submitResult.location_valid ? "✓ Hadir (Langsung Sah)" : "Perlu Verifikasi Fasil"}
@@ -463,16 +463,16 @@ export default function MahasiswaPresensiPage() {
             </div>
 
             <div className="flex items-center justify-between text-xs sm:text-sm">
-              <span className="text-stone-500">Sesi Presensi:</span>
-              <span className="font-semibold text-stone-800 uppercase tracking-wider">
+              <span className="text-[#5e5e5e]">Sesi Presensi:</span>
+              <span className="font-semibold text-[#000000] uppercase tracking-wider">
                 {submitResult.sesi}
               </span>
             </div>
 
             <div className="flex items-center justify-between text-xs sm:text-sm">
-              <span className="text-stone-500">Lokasi / Area:</span>
+              <span className="text-[#5e5e5e]">Lokasi / Area:</span>
               {submitResult.location_valid ? (
-                <span className="font-semibold text-emerald-700 flex items-center gap-1.5">
+                <span className="font-semibold text-[#000000] flex items-center gap-1.5">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z" />
                     <circle cx="12" cy="10" r="3" />
@@ -480,8 +480,8 @@ export default function MahasiswaPresensiPage() {
                   {submitResult.area_nama} (Terverifikasi di Area)
                 </span>
               ) : (
-                <span className="font-semibold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200 flex items-center gap-1.5 text-xs">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                <span className="font-semibold text-[#df6500] bg-[#fffbeb] px-2.5 py-0.5 rounded-full border border-[#fde68a] flex items-center gap-1.5 text-xs">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#df6500]" />
                   Di Luar Area Geofencing (Tercatat)
                 </span>
               )}
@@ -489,16 +489,16 @@ export default function MahasiswaPresensiPage() {
 
             {submitResult.keterangan && (
               <div className="flex items-start justify-between text-xs sm:text-sm">
-                <span className="text-stone-500 shrink-0">Catatan / Status:</span>
-                <span className="text-stone-700 text-right font-medium max-w-[70%]">
+                <span className="text-[#5e5e5e] shrink-0">Catatan / Status:</span>
+                <span className="text-[#1a1a1a] text-right font-medium max-w-[70%]">
                   {submitResult.keterangan}
                 </span>
               </div>
             )}
 
             <div className="flex items-center justify-between text-xs sm:text-sm">
-              <span className="text-stone-500">Waktu Presensi:</span>
-              <span className="font-mono text-stone-700">
+              <span className="text-[#5e5e5e]">Waktu Presensi:</span>
+              <span className="font-mono text-[#000000]">
                 {new Date(submitResult.waktu).toLocaleString("id-ID", {
                   dateStyle: "medium",
                   timeStyle: "short",
@@ -507,9 +507,9 @@ export default function MahasiswaPresensiPage() {
             </div>
 
             {capturedPhoto && (
-              <div className="pt-3 border-t border-stone-200 flex items-center justify-between">
-                <span className="text-xs text-stone-500">Foto Selfie:</span>
-                <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-stone-300 shadow-2xs">
+              <div className="pt-3 border-t border-[#cccccc] flex items-center justify-between">
+                <span className="text-xs text-[#5e5e5e]">Foto Selfie:</span>
+                <div className="relative w-14 h-14 rounded-lg overflow-hidden border border-[#cccccc] shadow-2xs">
                   <Image
                     src={capturedPhoto.dataUrl}
                     alt="Selfie"
@@ -525,13 +525,13 @@ export default function MahasiswaPresensiPage() {
           <div className="flex flex-col sm:flex-row gap-3 w-full justify-center">
             <Link
               href="/mahasiswa/dashboard"
-              className="flex-1 py-3 px-5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm text-center shadow-md transition-all"
+              className="flex-1 py-2.5 px-5 rounded-lg bg-[#76b900] hover:bg-[#5a8d00] active:bg-[#3f8500] text-black font-bold text-xs sm:text-sm text-center shadow-xs transition-colors"
             >
               Kembali ke Dashboard
             </Link>
             <Link
               href="/mahasiswa/riwayat"
-              className="py-3 px-5 rounded-xl border border-stone-300 bg-white text-stone-700 font-semibold text-xs sm:text-sm text-center hover:bg-stone-50 transition-all shadow-2xs"
+              className="py-2.5 px-5 rounded-lg border border-[#cccccc] bg-white text-[#1a1a1a] font-semibold text-xs sm:text-sm text-center hover:bg-[#f7f7f7] transition-colors shadow-2xs"
             >
               Lihat Riwayat Presensi
             </Link>
@@ -541,8 +541,8 @@ export default function MahasiswaPresensiPage() {
 
       {/* ── ERROR ALERT VIEW ── */}
       {step === "ERROR" && (
-        <div className="max-w-xl mx-auto bg-white rounded-3xl border border-rose-200 p-6 sm:p-8 shadow-xl flex flex-col items-center text-center animate-in zoom-in-95 duration-200">
-          <div className="w-16 h-16 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-4 ring-8 ring-rose-50">
+        <div className="max-w-xl mx-auto bg-white rounded-xl border border-[#fecaca] p-6 sm:p-8 shadow-xl flex flex-col items-center text-center animate-in zoom-in-95 duration-200">
+          <div className="w-16 h-16 rounded-full bg-[#fff1f2] text-[#e52020] flex items-center justify-center mb-4 ring-4 ring-[#fff1f2]">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <circle cx="12" cy="12" r="10" />
               <line x1="12" y1="8" x2="12" y2="12" />
@@ -550,10 +550,10 @@ export default function MahasiswaPresensiPage() {
             </svg>
           </div>
 
-          <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-1">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#000000] mb-1">
             Presensi Belum Berhasil
           </h2>
-          <p className="text-xs sm:text-sm text-rose-700 bg-rose-50 border border-rose-200 px-4 py-3 rounded-2xl max-w-md mb-6 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#e52020] bg-[#fff1f2] border border-[#fecaca] px-4 py-3 rounded-lg max-w-md mb-6 leading-relaxed">
             {errorMessage || "Terjadi kesalahan saat memproses absensi."}
           </p>
 
@@ -561,13 +561,13 @@ export default function MahasiswaPresensiPage() {
             <button
               type="button"
               onClick={handleReset}
-              className="flex-1 py-3 px-5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-md transition-all"
+              className="flex-1 py-2.5 px-5 rounded-lg bg-[#76b900] hover:bg-[#5a8d00] active:bg-[#3f8500] text-black font-bold text-xs sm:text-sm shadow-xs transition-colors cursor-pointer"
             >
               Coba Lagi
             </button>
             <Link
               href="/mahasiswa/dashboard"
-              className="py-3 px-5 rounded-xl border border-stone-300 bg-white text-stone-700 font-semibold text-xs sm:text-sm hover:bg-stone-50 transition-all text-center"
+              className="py-2.5 px-5 rounded-lg border border-[#cccccc] bg-white text-[#1a1a1a] font-semibold text-xs sm:text-sm hover:bg-[#f7f7f7] transition-colors text-center"
             >
               Ke Dashboard
             </Link>
@@ -577,25 +577,25 @@ export default function MahasiswaPresensiPage() {
 
       {/* ── KONDISI 1: SUDAH ABSEN PADA SESI INI ── */}
       {step !== "SUCCESS" && step !== "ERROR" && currentSesiData.sudah_absen && (
-        <div className="max-w-xl mx-auto bg-white rounded-3xl border border-blue-200/80 p-6 sm:p-8 shadow-xs text-center space-y-4">
-          <div className="w-16 h-16 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mx-auto ring-8 ring-blue-50/50">
+        <div className="max-w-xl mx-auto bg-white rounded-xl border border-[#b8e667] p-6 sm:p-8 shadow-xs text-center space-y-4">
+          <div className="w-16 h-16 rounded-full bg-[#f4f9eb] text-[#000000] flex items-center justify-center mx-auto ring-4 ring-[#f4f9eb]">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
               <polyline points="22 4 12 14.01 9 11.01" />
             </svg>
           </div>
           <div>
-            <h3 className="text-xl font-bold text-stone-900">
+            <h3 className="text-xl font-bold text-[#000000]">
               Presensi Sesi {currentSesiData.nama_sesi} Telah Selesai
             </h3>
-            <p className="text-xs sm:text-sm text-stone-500 mt-1 max-w-md mx-auto">
+            <p className="text-xs sm:text-sm text-[#5e5e5e] mt-1 max-w-md mx-auto">
               Anda sudah melakukan presensi untuk sesi ini pada hari ini. Status kehadiran Anda tercatat sebagai:
             </p>
-            <div className="inline-block mt-3 px-4 py-1.5 rounded-full bg-blue-100 text-blue-800 text-xs font-bold uppercase tracking-wider border border-blue-200">
+            <div className="inline-block mt-3 px-4 py-1.5 rounded-full bg-[#f4f9eb] text-[#000000] text-xs font-bold uppercase tracking-wider border border-[#b8e667]">
               {currentSesiData.presensi_info?.status ?? "HADIR"}
             </div>
             {currentSesiData.presensi_info?.waktu && (
-              <p className="text-xs text-stone-400 mt-2">
+              <p className="text-xs text-[#757575] mt-2">
                 Waktu: {new Date(currentSesiData.presensi_info.waktu).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })} WIB
               </p>
             )}
@@ -604,13 +604,13 @@ export default function MahasiswaPresensiPage() {
           <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               href="/mahasiswa/dashboard"
-              className="py-3 px-6 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm transition-all"
+              className="py-2.5 px-6 rounded-lg bg-[#76b900] hover:bg-[#5a8d00] active:bg-[#3f8500] text-black font-bold text-xs sm:text-sm transition-colors text-center"
             >
               Ke Dashboard
             </Link>
             <Link
               href="/mahasiswa/riwayat"
-              className="py-3 px-6 rounded-xl border border-stone-300 bg-white text-stone-700 font-semibold text-xs sm:text-sm hover:bg-stone-50 transition-all"
+              className="py-2.5 px-6 rounded-lg border border-[#cccccc] bg-white text-[#1a1a1a] font-semibold text-xs sm:text-sm hover:bg-[#f7f7f7] transition-colors text-center"
             >
               Lihat Riwayat Presensi
             </Link>
@@ -620,22 +620,22 @@ export default function MahasiswaPresensiPage() {
 
       {/* ── KONDISI 2A: SESI SUBUH/MALAM BELUM DIMULAI & BELUM ABSEN ── */}
       {step !== "SUCCESS" && step !== "ERROR" && !currentSesiData.sudah_absen && selectedSesi !== "kegiatan" && isCurrentSesiUpcoming && (
-        <div className="max-w-xl mx-auto bg-white rounded-3xl border border-stone-200/80 p-6 sm:p-8 shadow-xs text-center space-y-3">
+        <div className="max-w-xl mx-auto bg-white rounded-xl border border-[#cccccc] p-6 sm:p-8 shadow-xs text-center space-y-3">
           <div>
-            <h3 className="text-xl font-bold text-stone-900">
+            <h3 className="text-xl font-bold text-[#000000]">
               Sesi Belum Dimulai
             </h3>
-            <p className="text-xs sm:text-sm text-stone-500 mt-1.5 max-w-md mx-auto">
+            <p className="text-xs sm:text-sm text-[#5e5e5e] mt-1.5 max-w-md mx-auto">
               Sesi <strong>{currentSesiData.nama_sesi}</strong> saat ini belum dimulai. Presensi akan dibuka pada rentang waktu:
             </p>
-            <div className="inline-block mt-3 px-4 py-2 bg-stone-100 rounded-xl font-mono text-sm font-bold text-stone-800 border border-stone-200">
+            <div className="inline-block mt-3 px-4 py-2 bg-[#f7f7f7] rounded-lg font-mono text-sm font-bold text-[#000000] border border-[#cccccc]">
               {currentSesiData.jam_mulai} - {currentSesiData.jam_selesai} WIB
             </div>
-            <p className="text-xs text-stone-500 mt-2 font-medium">
+            <p className="text-xs text-[#5e5e5e] mt-2 font-medium">
               {currentSesiData.pesan_status}
             </p>
           </div>
-          <p className="text-xs text-stone-400">
+          <p className="text-xs text-[#757575]">
             * Tombol presensi akan otomatis aktif ketika waktu server memasuki jadwal sesi tersebut.
           </p>
         </div>
@@ -643,34 +643,34 @@ export default function MahasiswaPresensiPage() {
 
       {/* ── KONDISI 2B: KEGIATAN TIDAK AKTIF / BELUM DIBUKA / SELESAI ── */}
       {step !== "SUCCESS" && step !== "ERROR" && !currentSesiData.sudah_absen && selectedSesi === "kegiatan" && !isCurrentSesiActive && (
-        <div className="max-w-xl mx-auto bg-white rounded-3xl border border-stone-200/80 p-6 sm:p-8 shadow-xs text-center space-y-3">
+        <div className="max-w-xl mx-auto bg-white rounded-xl border border-[#cccccc] p-6 sm:p-8 shadow-xs text-center space-y-3">
           <div>
-            <h3 className="text-xl font-bold text-stone-900">
+            <h3 className="text-xl font-bold text-[#000000]">
               Presensi Kegiatan Belum / Tidak Tersedia
             </h3>
-            <p className="text-xs sm:text-sm text-stone-600 mt-1.5 max-w-md mx-auto leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#5e5e5e] mt-1.5 max-w-md mx-auto leading-relaxed">
               {currentSesiData.pesan_status || "Presensi hanya dapat dilakukan jika ada kegiatan gedung yang sedang aktif dibuka oleh Fasilitator Anda."}
             </p>
             {currentSesiData.jam_mulai !== "-" && (
-              <div className="inline-block mt-3 px-4 py-2 bg-stone-100 rounded-xl font-mono text-sm font-bold text-stone-800 border border-stone-200">
+              <div className="inline-block mt-3 px-4 py-2 bg-[#f7f7f7] rounded-lg font-mono text-sm font-bold text-[#000000] border border-[#cccccc]">
                 Jadwal: {currentSesiData.jam_mulai} - {currentSesiData.jam_selesai} WIB
               </div>
             )}
           </div>
-          <p className="text-xs text-stone-400">
+          <p className="text-xs text-[#757575]">
             * Kamera dan formulir presensi hanya akan terbuka otomatis saat sesi kegiatan berstatus aktif oleh Fasilitator gedung.
           </p>
           <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
             <button
               type="button"
               onClick={() => fetchSesi(false)}
-              className="py-2.5 px-5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold text-xs sm:text-sm transition-all text-center cursor-pointer"
+              className="py-2.5 px-5 rounded-lg bg-[#f7f7f7] hover:bg-[#e5e5e5] text-[#000000] border border-[#cccccc] font-semibold text-xs sm:text-sm transition-colors text-center cursor-pointer"
             >
               Perbarui Status Sesi
             </button>
             <Link
               href="/mahasiswa/riwayat"
-              className="py-2.5 px-5 rounded-xl border border-stone-200 bg-white text-stone-700 font-semibold text-xs sm:text-sm hover:bg-stone-50 transition-all text-center"
+              className="py-2.5 px-5 rounded-lg border border-[#cccccc] bg-white text-[#1a1a1a] font-semibold text-xs sm:text-sm hover:bg-[#f7f7f7] transition-colors text-center"
             >
               Lihat Riwayat Presensi
             </Link>
@@ -686,30 +686,30 @@ export default function MahasiswaPresensiPage() {
         <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Late attendance alert banner if session past deadline */}
           {isCurrentSesiExpired && selectedSesi !== "kegiatan" && (
-            <div className="lg:col-span-12 p-4 rounded-2xl bg-rose-50 border border-rose-200 shadow-xs">
-              <h4 className="text-sm font-bold text-rose-900 m-0">
+            <div className="lg:col-span-12 p-4 rounded-xl bg-[#fff1f2] border border-[#fecaca] shadow-xs">
+              <h4 className="text-sm font-bold text-[#e52020] m-0">
                 Batas Waktu Sesi Terlewat (Status Alfa) — Presensi Terlambat Dibuka
               </h4>
-              <p className="text-xs text-rose-700 m-0 mt-1 leading-relaxed">
+              <p className="text-xs text-[#e52020] m-0 mt-1 leading-relaxed">
                 Batas waktu reguler sesi <strong>{currentSesiData.nama_sesi}</strong> telah berakhir pada pukul {currentSesiData.jam_selesai} WIB. Anda saat ini berstatus <strong>Alfa</strong> pada sesi ini, namun Anda tetap diperkenankan mengambil presensi susulan sekarang dengan status <strong>Terlambat</strong>.
               </p>
             </div>
           )}
 
           {/* Left Column: Camera Viewfinder */}
-          <div className="lg:col-span-7 bg-white rounded-3xl border border-stone-200/80 p-4 sm:p-6 shadow-xs flex flex-col gap-4">
-            <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+          <div className="lg:col-span-7 bg-white rounded-xl border border-[#cccccc] p-4 sm:p-6 shadow-xs flex flex-col gap-4">
+            <div className="flex items-center justify-between border-b border-[#cccccc] pb-3">
               <div className="flex items-center gap-2.5">
-                <span className="w-6 h-6 rounded-full bg-emerald-700 text-white text-xs font-bold flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-[#76b900] text-black text-xs font-bold flex items-center justify-center">
                   1
                 </span>
-                <h3 className="text-sm sm:text-base font-bold text-stone-900">
+                <h3 className="text-sm sm:text-base font-bold text-[#000000]">
                   Foto Selfie Bukti Kehadiran
                 </h3>
               </div>
 
               {capturedPhoto && (
-                <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 flex items-center gap-1">
+                <span className="text-xs font-bold text-[#000000] bg-[#f4f9eb] px-2.5 py-1 rounded-full border border-[#b8e667] flex items-center gap-1">
                   ✓ Foto Terpasang
                 </span>
               )}
@@ -723,8 +723,8 @@ export default function MahasiswaPresensiPage() {
             />
 
             {/* Quick tips list below camera */}
-            <div className="bg-stone-50 rounded-2xl p-3.5 border border-stone-200/70 text-xs text-stone-500 flex items-start gap-2.5">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-emerald-700 shrink-0 mt-0.5">
+            <div className="bg-[#f7f7f7] rounded-lg p-3.5 border border-[#cccccc] text-xs text-[#5e5e5e] flex items-start gap-2.5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#000000] shrink-0 mt-0.5">
                 <circle cx="12" cy="12" r="10" />
                 <line x1="12" y1="8" x2="12" y2="12" />
                 <line x1="12" y1="8" x2="12.01" y2="8" />
@@ -738,13 +738,13 @@ export default function MahasiswaPresensiPage() {
           {/* Right Column: Location, Notes, Submit */}
           <div className="lg:col-span-5 flex flex-col gap-5">
             {/* Step 2: Location Card */}
-            <div className="bg-white rounded-3xl border border-stone-200/80 p-5 sm:p-6 shadow-xs flex flex-col gap-3">
-              <div className="flex items-center justify-between border-b border-stone-100 pb-3 flex-wrap gap-2">
+            <div className="bg-white rounded-xl border border-[#cccccc] p-5 sm:p-6 shadow-xs flex flex-col gap-3">
+              <div className="flex items-center justify-between border-b border-[#cccccc] pb-3 flex-wrap gap-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-6 h-6 rounded-full bg-emerald-700 text-white text-xs font-bold flex items-center justify-center">
+                  <span className="w-6 h-6 rounded-full bg-[#76b900] text-black text-xs font-bold flex items-center justify-center">
                     2
                   </span>
-                  <h3 className="text-sm sm:text-base font-bold text-stone-900">
+                  <h3 className="text-sm sm:text-base font-bold text-[#000000]">
                     Lokasi GPS Anda
                   </h3>
                 </div>
@@ -755,8 +755,8 @@ export default function MahasiswaPresensiPage() {
                       <span
                         className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
                           isInsideGeofence
-                            ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
-                            : "bg-amber-100 text-amber-800 border border-amber-200"
+                            ? "bg-[#f4f9eb] text-[#000000] border border-[#b8e667]"
+                            : "bg-[#fffbeb] text-[#df6500] border border-[#fde68a]"
                         }`}
                       >
                         {isInsideGeofence
@@ -767,8 +767,8 @@ export default function MahasiswaPresensiPage() {
                     <span
                       className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
                         isAccuracySufficient
-                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                          : "bg-stone-100 text-stone-600 border border-stone-200"
+                          ? "bg-[#f4f9eb] text-[#000000] border border-[#b8e667]"
+                          : "bg-[#f7f7f7] text-[#5e5e5e] border border-[#cccccc]"
                       }`}
                     >
                       {isAccuracySufficient ? "Sinyal Presisi" : "Sinyal Perkiraan"}
@@ -792,7 +792,7 @@ export default function MahasiswaPresensiPage() {
               />
 
               {!capturedPhoto && (
-                <p className="text-[11px] text-stone-400 text-center">
+                <p className="text-[11px] text-[#757575] text-center">
                   * Lokasi GPS otomatis diaktifkan dan diverifikasi setelah Anda mengambil foto selfie.
                 </p>
               )}
@@ -800,36 +800,36 @@ export default function MahasiswaPresensiPage() {
 
             {/* Agenda Kegiatan Resmi dari Fasilitator */}
             {selectedSesi === "kegiatan" && (
-              <div className="bg-stone-50 rounded-3xl border border-stone-200/90 p-5 sm:p-6 shadow-xs flex flex-col gap-3">
-                <div className="border-b border-stone-200 pb-3">
-                  <h3 className="text-sm font-bold text-stone-900">
+              <div className="bg-[#f7f7f7] rounded-xl border border-[#cccccc] p-5 sm:p-6 shadow-xs flex flex-col gap-3">
+                <div className="border-b border-[#cccccc] pb-3">
+                  <h3 className="text-sm font-bold text-[#000000]">
                     Kegiatan Asrama Terjadwal
                   </h3>
-                  <p className="text-[11px] text-stone-500">
+                  <p className="text-[11px] text-[#5e5e5e]">
                     Diselenggarakan oleh Fasilitator Gedung Anda
                   </p>
                 </div>
 
-                <div className="bg-white p-3.5 rounded-2xl border border-stone-200/80 space-y-1.5">
+                <div className="bg-white p-3.5 rounded-lg border border-[#cccccc] space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs sm:text-sm font-bold text-stone-900">
+                    <span className="text-xs sm:text-sm font-bold text-[#000000]">
                       {currentSesiData.nama_sesi}
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#f4f9eb] text-[#000000] border border-[#b8e667]">
                       Aktif Berlangsung
                     </span>
                   </div>
                   {currentSesiData.keterangan && (
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-xs text-[#5e5e5e] leading-relaxed">
                       {currentSesiData.keterangan}
                     </p>
                   )}
-                  <div className="flex items-center gap-2 text-xs text-stone-500 pt-1 border-t border-stone-100 font-mono">
+                  <div className="flex items-center gap-2 text-xs text-[#5e5e5e] pt-1 border-t border-[#cccccc] font-mono">
                     <span>{currentSesiData.jam_mulai} - {currentSesiData.jam_selesai} WIB</span>
                     {currentSesiData.gedung_nama && (
                       <>
-                        <span className="text-stone-300">•</span>
-                        <span className="font-sans font-medium text-stone-600">{currentSesiData.gedung_nama}</span>
+                        <span className="text-[#cccccc]">•</span>
+                        <span className="font-sans font-medium text-[#1a1a1a]">{currentSesiData.gedung_nama}</span>
                       </>
                     )}
                   </div>
@@ -838,10 +838,10 @@ export default function MahasiswaPresensiPage() {
             )}
 
             {/* Step 3: Notes & Final Submit Button */}
-            <div className="bg-white rounded-3xl border border-stone-200/80 p-5 sm:p-6 shadow-xs flex flex-col gap-4">
+            <div className="bg-white rounded-xl border border-[#cccccc] p-5 sm:p-6 shadow-xs flex flex-col gap-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
-                  Catatan / Keterangan <span className="text-stone-400 font-normal">(Opsional)</span>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#1a1a1a] mb-1.5">
+                  Catatan / Keterangan <span className="text-[#757575] font-normal">(Opsional)</span>
                 </label>
                 <textarea
                   rows={2}
@@ -849,25 +849,25 @@ export default function MahasiswaPresensiPage() {
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   disabled={step === "SUBMITTING"}
-                  className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs sm:text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  className="w-full px-3.5 py-2.5 bg-[#f7f7f7] border border-[#cccccc] rounded-lg text-xs sm:text-sm text-[#000000] focus:outline-none focus:border-[#76b900] focus:ring-1 focus:ring-[#76b900]"
                 />
               </div>
 
               {/* Ready Indicator Checklist */}
-              <div className="space-y-1.5 text-xs text-stone-500 border-t border-stone-100 pt-3">
+              <div className="space-y-1.5 text-xs text-[#5e5e5e] border-t border-[#cccccc] pt-3">
                 <div className="flex items-center gap-2">
-                  <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-[9px] font-bold ${capturedPhoto ? "bg-emerald-600 text-white" : "bg-stone-200 text-stone-500"}`}>
+                  <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-[9px] font-bold ${capturedPhoto ? "bg-[#76b900] text-black" : "bg-[#f7f7f7] border border-[#cccccc] text-[#757575]"}`}>
                     {capturedPhoto ? "✓" : "•"}
                   </span>
-                  <span className={capturedPhoto ? "text-stone-800 font-medium" : ""}>
+                  <span className={capturedPhoto ? "text-[#000000] font-medium" : ""}>
                     {capturedPhoto ? "Foto selfie telah siap" : "Ambil foto selfie di kamera"}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-[9px] font-bold ${latitude !== null && longitude !== null ? "bg-emerald-600 text-white" : "bg-stone-200 text-stone-500"}`}>
+                  <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-[9px] font-bold ${latitude !== null && longitude !== null ? "bg-[#76b900] text-black" : "bg-[#f7f7f7] border border-[#cccccc] text-[#757575]"}`}>
                     {latitude !== null && longitude !== null ? "✓" : "•"}
                   </span>
-                  <span className={latitude !== null && longitude !== null ? "text-stone-800 font-medium" : ""}>
+                  <span className={latitude !== null && longitude !== null ? "text-[#000000] font-medium" : ""}>
                     {latitude !== null && longitude !== null ? "Koordinat GPS terdeteksi" : "Sinyal GPS terdeteksi"}
                   </span>
                 </div>
@@ -877,11 +877,11 @@ export default function MahasiswaPresensiPage() {
               <button
                 type="submit"
                 disabled={!isFormReady || step === "SUBMITTING"}
-                className="w-full py-3.5 px-6 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:bg-stone-300 disabled:text-stone-500 disabled:cursor-not-allowed"
+                className="w-full py-3.5 px-6 rounded-lg bg-[#76b900] hover:bg-[#5a8d00] active:bg-[#3f8500] text-black font-bold text-sm sm:text-base shadow-xs transition-colors flex items-center justify-center gap-2 disabled:bg-[#f7f7f7] disabled:text-[#757575] disabled:border disabled:border-[#cccccc] disabled:cursor-not-allowed cursor-pointer"
               >
                 {step === "SUBMITTING" ? (
                   <>
-                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
                     Memproses & Mengirim...
                   </>
                 ) : (

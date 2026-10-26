@@ -69,8 +69,8 @@ export default function CameraCapture({
               unoptimized
             />
             {/* Captured overlay badge */}
-            <div className="absolute top-3.5 left-3.5 bg-emerald-600/90 text-white text-xs font-semibold px-3 py-1.5 rounded-full backdrop-blur-md flex items-center gap-2 shadow-lg">
-              <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+            <div className="absolute top-3.5 left-3.5 bg-[#76b900] text-black text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-2 shadow-lg">
+              <span className="w-2 h-2 rounded-full bg-black animate-pulse" />
               Foto Selfie Siap
             </div>
           </div>
@@ -172,7 +172,7 @@ export default function CameraCapture({
           <button
             type="button"
             onClick={handleRetake}
-            className="py-2.5 px-6 rounded-2xl border border-stone-300 bg-white text-stone-700 text-xs sm:text-sm font-semibold hover:bg-stone-50 active:scale-95 transition-all flex items-center justify-center gap-2 shadow-xs"
+            className="py-2.5 px-6 rounded-lg border border-[#cccccc] bg-white text-[#1a1a1a] text-xs sm:text-sm font-semibold hover:bg-[#f7f7f7] active:scale-95 transition-all flex items-center justify-center gap-2 shadow-xs"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
               <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
@@ -185,17 +185,17 @@ export default function CameraCapture({
               type="button"
               onClick={handleCapture}
               disabled={disabled || !isStreaming}
-              className="group relative p-1.5 rounded-full border-4 border-stone-200 hover:border-emerald-400 focus:outline-none focus:ring-4 focus:ring-emerald-400/20 transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed shadow-md hover:shadow-lg active:scale-95"
+              className="group relative p-1.5 rounded-full border-4 border-[#cccccc] hover:border-[#76b900] focus:outline-none focus:ring-4 focus:ring-[#76b900]/20 transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed shadow-md hover:shadow-lg active:scale-95"
               title="Ambil Foto Selfie"
               aria-label="Ambil Foto Selfie"
             >
-              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#5EDA39] group-hover:bg-[#52c930] flex items-center justify-center transition-all shadow-inner">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#76b900] group-hover:bg-[#5a8d00] flex items-center justify-center transition-all shadow-inner">
                 <svg
                   width="24"
                   height="24"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#161D15"
+                  stroke="#000000"
                   strokeWidth="2.2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -206,7 +206,7 @@ export default function CameraCapture({
                 </svg>
               </div>
             </button>
-            <span className="text-[11px] font-medium text-stone-500 tracking-wide">
+            <span className="text-[11px] font-medium text-[#5e5e5e] tracking-wide">
               {disabled || !isStreaming ? "Kamera Belum Siap" : "Ambil Foto"}
             </span>
           </div>

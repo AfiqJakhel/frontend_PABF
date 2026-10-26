@@ -175,108 +175,108 @@ export default function MahasiswaDashboardPage() {
 
         <div className="mhs-cards-grid">
           {/* Card 1: Presensi Masuk (Subuh) */}
-          <div className="p-5 sm:p-6 bg-white rounded-2xl border border-[#e2e8f0] flex flex-col justify-between gap-4 shadow-xs">
+          <div className="p-5 sm:p-6 bg-white rounded-xl border border-[#cccccc] flex flex-col justify-between gap-4 shadow-xs">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#64748b] block mb-1">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#757575] block mb-1">
                   Presensi Masuk (Subuh)
                 </span>
-                <span className="text-xl sm:text-2xl font-bold font-mono text-[#131b2e]">
+                <span className="text-xl sm:text-2xl font-bold font-mono text-[#000000]">
                   {subuhRecord ? new Intl.DateTimeFormat("id-ID", { timeStyle: "short" }).format(new Date(subuhRecord.waktu)) : "Belum Absen"}
                 </span>
               </div>
 
               {subuhRecord ? (
                 <span
-                  className={`text-xs font-semibold px-2.5 py-1 rounded-lg border ${
+                  className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${
                     subuhRecord.status === "terlambat"
-                      ? "bg-[#fff1f2] text-[#be123c] border-[#fecdd3]"
+                      ? "bg-[#fff1f2] text-[#e52020] border-[#fecaca]"
                       : subuhRecord.status === "izin" || subuhRecord.status === "sakit"
-                      ? "bg-[#fffbeb] text-[#b45309] border-[#fde68a]"
-                      : "bg-[#ecfdf5] text-[#15803d] border-[#a7f3d0]"
+                      ? "bg-[#fffbeb] text-[#df6500] border-[#fde68a]"
+                      : "bg-[#f4f9eb] text-[#000000] border-[#b8e667]"
                   }`}
                 >
                   {subuhRecord.status.toUpperCase()}
                 </span>
               ) : isSubuhExpired ? (
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-lg border bg-[#fef2f2] text-[#e52020] border-[#fecaca]">
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full border bg-[#fff1f2] text-[#e52020] border-[#fecaca]">
                   ALFA (TERLEWAT)
                 </span>
               ) : (
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-lg border bg-[#f8fafc] text-[#64748b] border-[#e2e8f0]">
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full border bg-[#f7f7f7] text-[#757575] border-[#cccccc]">
                   BELUM ABSEN
                 </span>
               )}
             </div>
 
-            <div className="pt-3 border-t border-[#f1f5f9] flex items-center justify-between text-xs text-[#64748b]">
+            <div className="pt-3 border-t border-[#cccccc] flex items-center justify-between text-xs text-[#5e5e5e]">
               <span>Batas: 06:00 WIB</span>
               {!subuhRecord && (
                 <Link
                   href="/mahasiswa/presensi"
-                  className={`ui-btn-primary text-xs !py-1.5 !min-h-[34px] rounded-xl ${
-                    isSubuhExpired ? "bg-[#e52020] hover:bg-[#b91c1c] border-none text-white" : ""
+                  className={`ui-btn-primary text-xs !py-1.5 !min-h-[34px] rounded-lg ${
+                    isSubuhExpired ? "!bg-[#e52020] hover:!bg-[#b91c1c] border-none !text-white" : ""
                   }`}
                 >
                   {isSubuhExpired ? "Absen Terlambat" : "Absen Sekarang"}
                 </Link>
               )}
-              {subuhRecord && <span className="text-[#15803d] font-medium">Pintu Masuk Gedung A • Tervalidasi</span>}
+              {subuhRecord && <span className="text-[#000000] font-medium">Pintu Masuk Gedung A • Tervalidasi</span>}
             </div>
           </div>
 
           {/* Card 2: Presensi Malam */}
-          <div className="p-5 sm:p-6 bg-white rounded-2xl border border-[#e2e8f0] flex flex-col justify-between gap-4 shadow-xs">
+          <div className="p-5 sm:p-6 bg-white rounded-xl border border-[#cccccc] flex flex-col justify-between gap-4 shadow-xs">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#64748b] block mb-1">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#757575] block mb-1">
                   Presensi Malam
                 </span>
-                <span className="text-xl sm:text-2xl font-bold font-mono text-[#131b2e]">
+                <span className="text-xl sm:text-2xl font-bold font-mono text-[#000000]">
                   {nightRecord ? new Intl.DateTimeFormat("id-ID", { timeStyle: "short" }).format(new Date(nightRecord.waktu)) : "Belum Absen"}
                 </span>
               </div>
 
               {nightRecord ? (
                 <span
-                  className={`text-xs font-semibold px-2.5 py-1 rounded-lg border ${
+                  className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${
                     nightRecord.status === "terlambat"
-                      ? "bg-[#fff1f2] text-[#be123c] border-[#fecdd3]"
+                      ? "bg-[#fff1f2] text-[#e52020] border-[#fecaca]"
                       : nightRecord.status === "izin" || nightRecord.status === "sakit"
-                      ? "bg-[#fffbeb] text-[#b45309] border-[#fde68a]"
-                      : "bg-[#ecfdf5] text-[#15803d] border-[#a7f3d0]"
+                      ? "bg-[#fffbeb] text-[#df6500] border-[#fde68a]"
+                      : "bg-[#f4f9eb] text-[#000000] border-[#b8e667]"
                   }`}
                 >
                   {nightRecord.status.toUpperCase()}
                 </span>
               ) : isMalamExpired ? (
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-lg border bg-[#fef2f2] text-[#e52020] border-[#fecaca]">
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full border bg-[#fff1f2] text-[#e52020] border-[#fecaca]">
                   ALFA (TERLEWAT)
                 </span>
               ) : isMalamActive ? (
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-lg border bg-[#fffbeb] text-[#b45309] border-[#fde68a]">
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full border bg-[#fffbeb] text-[#df6500] border-[#fde68a]">
                   SEDANG AKTIF
                 </span>
               ) : (
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-lg border bg-[#f8fafc] text-[#64748b] border-[#e2e8f0]">
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full border bg-[#f7f7f7] text-[#757575] border-[#cccccc]">
                   BELUM DIBUKA
                 </span>
               )}
             </div>
 
-            <div className="pt-3 border-t border-[#f1f5f9] flex items-center justify-between gap-2">
-              <span className="text-xs text-[#64748b]">Batas: 22:00 WIB</span>
+            <div className="pt-3 border-t border-[#cccccc] flex items-center justify-between gap-2">
+              <span className="text-xs text-[#5e5e5e]">Batas: 22:00 WIB</span>
               {!nightRecord && (
                 <Link
                   href="/mahasiswa/presensi"
-                  className={`ui-btn-primary text-xs !py-1.5 !min-h-[34px] rounded-xl ${
-                    isMalamExpired ? "bg-[#e52020] hover:bg-[#b91c1c] border-none text-white" : ""
+                  className={`ui-btn-primary text-xs !py-1.5 !min-h-[34px] rounded-lg ${
+                    isMalamExpired ? "!bg-[#e52020] hover:!bg-[#b91c1c] border-none !text-white" : ""
                   }`}
                 >
                   {isMalamExpired ? "Absen Terlambat" : "Absen Sekarang"}
                 </Link>
               )}
-              {nightRecord && <span className="text-xs text-[#15803d] font-medium">Tervalidasi</span>}
+              {nightRecord && <span className="text-xs text-[#000000] font-medium">Tervalidasi</span>}
             </div>
           </div>
         </div>
@@ -292,7 +292,7 @@ export default function MahasiswaDashboardPage() {
               <button
                 type="button"
                 onClick={handlePrevMonth}
-                className="w-8 h-8 flex items-center justify-center rounded-lg border border-[#e2e8f0] hover:bg-[#f8fafc] text-sm cursor-pointer"
+                className="w-8 h-8 flex items-center justify-center rounded-lg border border-[#cccccc] hover:bg-[#f7f7f7] text-sm cursor-pointer"
                 title="Bulan Sebelumnya"
                 aria-label="Bulan sebelumnya"
               >
@@ -301,7 +301,7 @@ export default function MahasiswaDashboardPage() {
               <select
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(Number(e.target.value))}
-                className="h-8 px-2.5 bg-white border border-[#e2e8f0] rounded-lg text-xs sm:text-sm font-semibold text-[#131b2e] outline-none cursor-pointer"
+                className="h-8 px-2.5 bg-white border border-[#cccccc] rounded-lg text-xs sm:text-sm font-semibold text-[#000000] outline-none cursor-pointer"
               >
                 {monthNames.map((m, idx) => (
                   <option key={m} value={idx}>
@@ -312,7 +312,7 @@ export default function MahasiswaDashboardPage() {
               <button
                 type="button"
                 onClick={handleNextMonth}
-                className="w-8 h-8 flex items-center justify-center rounded-lg border border-[#e2e8f0] hover:bg-[#f8fafc] text-sm cursor-pointer"
+                className="w-8 h-8 flex items-center justify-center rounded-lg border border-[#cccccc] hover:bg-[#f7f7f7] text-sm cursor-pointer"
                 title="Bulan Selanjutnya"
                 aria-label="Bulan selanjutnya"
               >
@@ -321,16 +321,16 @@ export default function MahasiswaDashboardPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3 text-xs font-semibold px-3 py-1.5 bg-[#f8fafc] rounded-xl border border-[#e2e8f0] flex-wrap">
-            <span className="text-[#15803d]">Hadir: {monthStats.hadir}</span>
-            <span className="text-[#cbd5e1]">•</span>
-            <span className="text-[#b45309]">Izin: {monthStats.izin}</span>
-            <span className="text-[#cbd5e1]">•</span>
-            <span className="text-[#be123c]">Terlambat: {monthStats.terlambat}</span>
-            <span className="text-[#cbd5e1]">•</span>
+          <div className="flex items-center gap-2 sm:gap-3 text-xs font-semibold px-3 py-1.5 bg-[#f7f7f7] rounded-xl border border-[#cccccc] flex-wrap">
+            <span className="text-[#000000]">Hadir: {monthStats.hadir}</span>
+            <span className="text-[#cccccc]">•</span>
+            <span className="text-[#df6500]">Izin: {monthStats.izin}</span>
+            <span className="text-[#cccccc]">•</span>
+            <span className="text-[#e52020]">Terlambat: {monthStats.terlambat}</span>
+            <span className="text-[#cccccc]">•</span>
             <span className="text-[#e52020]">Alfa: {monthStats.alfa}</span>
-            <span className="text-[#cbd5e1]">•</span>
-            <span className="text-[#131b2e] font-bold">{monthStats.percentage}%</span>
+            <span className="text-[#cccccc]">•</span>
+            <span className="text-[#000000] font-bold">{monthStats.percentage}%</span>
           </div>
         </div>
 
@@ -424,19 +424,19 @@ export default function MahasiswaDashboardPage() {
         </div>
 
         {/* Calendar Legend */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-[#f1f5f9] text-xs text-[#64748b]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-[#cccccc] text-xs text-[#5e5e5e]">
           <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
             <div className="flex items-center gap-1.5">
-              <span className="w-4 h-4 rounded-md bg-[#ecfdf5] border border-[#a7f3d0] text-[#15803d] text-[9px] font-bold flex items-center justify-center">S</span>
-              <span className="w-4 h-4 rounded-md bg-[#ecfdf5] border border-[#a7f3d0] text-[#15803d] text-[9px] font-bold flex items-center justify-center">M</span>
+              <span className="w-4 h-4 rounded-md bg-[#f4f9eb] border border-[#b8e667] text-[#000000] text-[9px] font-bold flex items-center justify-center">S</span>
+              <span className="w-4 h-4 rounded-md bg-[#f4f9eb] border border-[#b8e667] text-[#000000] text-[9px] font-bold flex items-center justify-center">M</span>
               <span>Subuh & Malam</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#15803d]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#76b900]" />
               <span>Hadir</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#b45309]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#df6500]" />
               <span>Izin / Sakit</span>
             </div>
             <div className="flex items-center gap-1.5">
@@ -444,12 +444,12 @@ export default function MahasiswaDashboardPage() {
               <span>Alfa & Terlambat</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full border-2 border-[#15803d] bg-[#f0fdf4]" />
+              <span className="w-2.5 h-2.5 rounded-full border-2 border-[#76b900] bg-[#f4f9eb]" />
               <span>Hari Ini</span>
             </div>
           </div>
 
-          <Link href="/mahasiswa/riwayat" className="text-xs font-semibold text-[#15803d] hover:underline flex items-center gap-1">
+          <Link href="/mahasiswa/riwayat" className="text-xs font-semibold text-[#000000] hover:text-[#5a8d00] flex items-center gap-1">
             Lihat Riwayat Lengkap →
           </Link>
         </div>
@@ -457,7 +457,7 @@ export default function MahasiswaDashboardPage() {
 
       {/* ── Section 4: Agenda Kegiatan Terjadwal (Terkoneksi dengan Fasilitator) ── */}
       <div className="flex flex-col gap-4">
-        <div className="flex items-center justify-between pb-2 border-b border-[#e2e8f0]">
+        <div className="flex items-center justify-between pb-2 border-b border-[#cccccc]">
           <div>
             <h2 className="ui-section-title">Agenda Kegiatan Asrama</h2>
             <p className="ui-meta mt-0.5">
@@ -466,27 +466,27 @@ export default function MahasiswaDashboardPage() {
                 : "Wajib diikuti seluruh penghuni asrama."}
             </p>
           </div>
-          <span className="text-xs font-medium text-[#64748b]">
+          <span className="text-xs font-medium text-[#5e5e5e]">
             {isLoadingKegiatan ? "Memuat..." : `${kegiatanList.length} Kegiatan`}
           </span>
         </div>
 
         {isLoadingKegiatan ? (
-          <div className="bg-white rounded-2xl border border-[#e2e8f0] p-8 text-center text-xs text-[#64748b]">
+          <div className="bg-white rounded-xl border border-[#cccccc] p-8 text-center text-xs text-[#5e5e5e]">
             Memuat kegiatan asrama terjadwal...
           </div>
         ) : kegiatanList.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-[#e2e8f0] p-8 text-center flex flex-col items-center justify-center gap-2 shadow-xs">
-            <div className="w-10 h-10 rounded-full bg-[#f1f5f9] flex items-center justify-center text-lg text-[#64748b]">
+          <div className="bg-white rounded-xl border border-[#cccccc] p-8 text-center flex flex-col items-center justify-center gap-2 shadow-xs">
+            <div className="w-10 h-10 rounded-full bg-[#f7f7f7] flex items-center justify-center text-lg text-[#5e5e5e]">
               📅
             </div>
-            <h3 className="text-sm font-semibold text-[#131b2e]">Belum Ada Kegiatan Terjadwal</h3>
-            <p className="text-xs text-[#64748b] max-w-sm">
+            <h3 className="text-sm font-semibold text-[#000000]">Belum Ada Kegiatan Terjadwal</h3>
+            <p className="text-xs text-[#5e5e5e] max-w-sm">
               Fasilitator belum menjadwalkan kegiatan asrama untuk gedung Anda. Silakan periksa kembali secara berkala.
             </p>
           </div>
         ) : (
-          <div className="bg-white rounded-2xl border border-[#e2e8f0] divide-y divide-[#f1f5f9] shadow-xs">
+          <div className="bg-white rounded-xl border border-[#cccccc] divide-y divide-[#cccccc] shadow-xs">
             {kegiatanList.map((item) => {
               const tanggalIndo = item.tanggal
                 ? new Intl.DateTimeFormat("id-ID", {
@@ -500,24 +500,24 @@ export default function MahasiswaDashboardPage() {
               return (
                 <div
                   key={item.id}
-                  className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#fafbfc] transition-colors"
+                  className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#f7f7f7] transition-colors"
                 >
                   <div className="flex flex-col gap-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="text-base font-semibold text-[#131b2e]">
+                      <h3 className="text-base font-semibold text-[#000000]">
                         {item.nama_kegiatan}
                       </h3>
                       {item.is_aktif && !item.sudah_absen && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#ecfdf5] text-[#15803d] border border-[#a7f3d0]">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#f4f9eb] text-[#000000] border border-[#b8e667]">
                           AKTIF SEKARANG
                         </span>
                       )}
                     </div>
-                    <p className="text-xs sm:text-sm text-[#64748b]">
+                    <p className="text-xs sm:text-sm text-[#5e5e5e]">
                       {tanggalIndo} • {item.jam_formatted} • {item.lokasi}
                     </p>
                     {item.keterangan && item.keterangan !== "-" && (
-                      <p className="text-xs text-[#718096] italic mt-0.5">
+                      <p className="text-xs text-[#757575] italic mt-0.5">
                         {item.keterangan}
                       </p>
                     )}
@@ -527,20 +527,20 @@ export default function MahasiswaDashboardPage() {
                     {item.can_absen ? (
                       <Link
                         href="/mahasiswa/presensi?sesi=kegiatan"
-                        className="ui-btn-primary text-xs !py-1.5 !px-4 rounded-xl"
+                        className="ui-btn-primary text-xs !py-1.5 !px-4 rounded-lg"
                       >
                         Absen Sekarang
                       </Link>
                     ) : item.sudah_absen ? (
-                      <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#ecfdf5] text-[#15803d] border border-[#a7f3d0]">
+                      <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#f4f9eb] text-[#000000] border border-[#b8e667]">
                         SUDAH ABSEN
                       </span>
                     ) : item.status === "akan_datang" ? (
-                      <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#f8fafc] text-[#64748b] border border-[#e2e8f0]">
+                      <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#f7f7f7] text-[#757575] border border-[#cccccc]">
                         AKAN DATANG
                       </span>
                     ) : (
-                      <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#f1f5f9] text-[#94a3b8] border border-[#e2e8f0]">
+                      <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#f7f7f7] text-[#757575] border border-[#cccccc]">
                         SELESAI
                       </span>
                     )}

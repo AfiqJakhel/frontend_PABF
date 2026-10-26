@@ -36,34 +36,34 @@ export default function LocationStatus({
 
   // Tentukan styling status berdasarkan kombinasi geofence dan error
   const cardBorderBg = geoError
-    ? "border-rose-200 bg-rose-50/70"
+    ? "border-[#fecaca] bg-[#fff1f2]"
     : hasCoordinates
     ? insideGeofence === true
-      ? "border-emerald-200 bg-emerald-50/70"
+      ? "border-[#b8e667] bg-[#f4f9eb]"
       : insideGeofence === false
-      ? "border-amber-200 bg-amber-50/70"
+      ? "border-[#fde68a] bg-[#fffbeb]"
       : isAccurate
-      ? "border-emerald-200 bg-emerald-50/60"
-      : "border-stone-200 bg-stone-50/80"
-    : "border-stone-200 bg-stone-50/80";
+      ? "border-[#b8e667] bg-[#f4f9eb]"
+      : "border-[#cccccc] bg-[#f7f7f7]"
+    : "border-[#cccccc] bg-[#f7f7f7]";
 
   const iconBgText = geoError
-    ? "bg-rose-100 text-rose-600"
+    ? "bg-[#fff1f2] text-[#e52020]"
     : hasCoordinates
     ? insideGeofence === true
-      ? "bg-emerald-100 text-emerald-700"
+      ? "bg-[#f4f9eb] text-[#000000]"
       : insideGeofence === false
-      ? "bg-amber-100 text-amber-700"
+      ? "bg-[#fffbeb] text-[#df6500]"
       : isAccurate
-      ? "bg-emerald-100 text-emerald-700"
-      : "bg-amber-100 text-amber-700"
-    : "bg-stone-200 text-stone-600";
+      ? "bg-[#f4f9eb] text-[#000000]"
+      : "bg-[#fffbeb] text-[#df6500]"
+    : "bg-[#f7f7f7] text-[#5e5e5e]";
 
   return (
-    <div className={`rounded-2xl border p-4 sm:p-5 transition-all duration-200 ${cardBorderBg} ${className}`}>
+    <div className={`rounded-xl border p-4 sm:p-5 transition-all duration-200 ${cardBorderBg} ${className}`}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${iconBgText}`}>
+          <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${iconBgText}`}>
             {isLocating || isValidatingGeofence ? (
               <div className="w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin" />
             ) : insideGeofence === true ? (
@@ -79,10 +79,10 @@ export default function LocationStatus({
           </div>
 
           <div>
-            <h4 className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+            <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#757575]">
               Validasi Geofencing Area Presensi
             </h4>
-            <p className="text-sm font-bold text-stone-900 leading-snug">
+            <p className="text-sm font-bold text-[#000000] leading-snug">
               {isLocating
                 ? "Mencari sinyal GPS perangkat..."
                 : isValidatingGeofence
@@ -106,7 +106,7 @@ export default function LocationStatus({
           type="button"
           onClick={onRequestLocation}
           disabled={isLocating || isValidatingGeofence}
-          className="self-start sm:self-auto shrink-0 px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-stone-700 text-xs font-semibold hover:bg-stone-50 active:scale-95 transition-all flex items-center gap-1.5 shadow-2xs disabled:opacity-60 cursor-pointer"
+          className="self-start sm:self-auto shrink-0 px-3.5 py-2 rounded-lg border border-[#cccccc] bg-white text-[#1a1a1a] text-xs font-semibold hover:bg-[#f7f7f7] active:scale-95 transition-all flex items-center gap-1.5 shadow-2xs disabled:opacity-60 cursor-pointer"
         >
           <svg
             width="13"
@@ -128,21 +128,21 @@ export default function LocationStatus({
         <div className="mt-3.5 pt-3 border-t border-black/5 flex flex-wrap items-center gap-2 text-xs">
           {accuracy !== null && (
             <div
-              className={`px-2.5 py-1 rounded-lg font-semibold border flex items-center gap-1.5 text-[11px] shadow-2xs ${
+              className={`px-2.5 py-1 rounded-full font-semibold border flex items-center gap-1.5 text-[11px] shadow-2xs ${
                 accuracy <= maxAccuracy
-                  ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+                  ? "bg-[#f4f9eb] text-[#000000] border-[#b8e667]"
                   : accuracy <= 120
-                  ? "bg-amber-100 text-amber-900 border-amber-300"
-                  : "bg-rose-100 text-rose-900 border-rose-300"
+                  ? "bg-[#fffbeb] text-[#df6500] border-[#fde68a]"
+                  : "bg-[#fff1f2] text-[#e52020] border-[#fecaca]"
               }`}
             >
               <span
                 className={`w-2 h-2 rounded-full ${
                   accuracy <= maxAccuracy
-                    ? "bg-emerald-600 animate-pulse"
+                    ? "bg-[#76b900] animate-pulse"
                     : accuracy <= 120
-                    ? "bg-amber-500"
-                    : "bg-rose-500"
+                    ? "bg-[#df6500]"
+                    : "bg-[#e52020]"
                 }`}
               />
               Akurasi Sinyal: ±{Math.round(accuracy)}m{" "}
@@ -156,10 +156,10 @@ export default function LocationStatus({
 
           {insideGeofence !== null && (
             <div
-              className={`px-2.5 py-1 rounded-lg font-semibold border flex items-center gap-1.5 text-[11px] shadow-2xs ${
+              className={`px-2.5 py-1 rounded-full font-semibold border flex items-center gap-1.5 text-[11px] shadow-2xs ${
                 insideGeofence
-                  ? "bg-emerald-100 text-emerald-800 border-emerald-300"
-                  : "bg-amber-100 text-amber-900 border-amber-300"
+                  ? "bg-[#f4f9eb] text-[#000000] border-[#b8e667]"
+                  : "bg-[#fffbeb] text-[#df6500] border-[#fde68a]"
               }`}
             >
               <span>{insideGeofence ? "📍 Dalam Polygon" : "⚠️ Di Luar Polygon"}</span>
@@ -170,8 +170,8 @@ export default function LocationStatus({
 
       {/* Error message alert */}
       {geoError && (
-        <div className="mt-3 text-xs text-rose-700 bg-rose-100/80 p-3 rounded-xl border border-rose-200/80 flex items-start gap-2.5">
-          <svg className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <div className="mt-3 text-xs text-[#e52020] bg-[#fff1f2] p-3 rounded-lg border border-[#fecaca] flex items-start gap-2.5">
+          <svg className="w-4 h-4 text-[#e52020] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <circle cx="12" cy="12" r="10" />
             <line x1="12" y1="8" x2="12" y2="12" />
             <line x1="12" y1="16" x2="12.01" y2="16" />
