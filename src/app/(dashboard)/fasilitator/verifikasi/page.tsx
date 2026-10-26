@@ -128,7 +128,6 @@ export default function FasilitatorVerifikasiPage() {
   const [namaGedung, setNamaGedung] = useState<string>("");
 
   const [attendances, setAttendances] = useState<PresensiVerifikasiItem[]>([]);
-  const [totalCount, setTotalCount] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(true);
   const [actionLoadingId, setActionLoadingId] = useState<number | null>(null);
   const [notification, setNotification] = useState<{ type: "success" | "error"; message: string } | null>(null);
@@ -175,7 +174,6 @@ export default function FasilitatorVerifikasiPage() {
 
       if (res.success && res.data) {
         setAttendances(res.data.items || []);
-        setTotalCount(res.data.total || 0);
         if (res.data.nama_gedung) setNamaGedung(res.data.nama_gedung);
         setSessionMeta({
           waktu_mulai: res.data.waktu_mulai,
@@ -186,13 +184,11 @@ export default function FasilitatorVerifikasiPage() {
         });
       } else {
         setAttendances([]);
-        setTotalCount(0);
       }
     } catch (err: unknown) {
       if (seq !== requestSeq.current) return;
       const msg = err instanceof Error ? err.message : "Gagal memuat daftar verifikasi presensi.";
       setAttendances([]);
-      setTotalCount(0);
       setNotification({ type: "error", message: msg });
     } finally {
       if (seq === requestSeq.current) setLoading(false);
@@ -225,7 +221,6 @@ export default function FasilitatorVerifikasiPage() {
       if (activeDateRef.current === today) return;
       activeDateRef.current = today;
       setAttendances([]);
-      setTotalCount(0);
       setFilterSesi("subuh");
       setFilterStatus("all");
       setSearchQuery("");
