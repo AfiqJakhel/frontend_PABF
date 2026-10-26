@@ -30,6 +30,7 @@ export default function FasilitatorRekapPage() {
   const [filterSesi, setFilterSesi] = useState<string>("all");
   const [filterKategori, setFilterKategori] = useState<string>("all"); // 'all' | 'baik' | 'cukup' | 'kurang'
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [sortOption, setSortOption] = useState<"default" | "mhs-asc" | "mhs-desc" | "kamar-asc" | "kamar-desc">("default");
 
   const [gedung, setGedung] = useState<GedungData | null>(null);
   const [summaryList, setSummaryList] = useState<SummaryItem[]>([]);
@@ -131,7 +132,7 @@ export default function FasilitatorRekapPage() {
 
   // Client-side filtering (Search + Kategori Kehadiran)
   const filtered = useMemo(() => {
-    return summaryList.filter((item) => {
+    const list = summaryList.filter((item) => {
       // 1. Search Query
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase().trim();
@@ -149,7 +150,48 @@ export default function FasilitatorRekapPage() {
 
       return true;
     });
-  }, [summaryList, searchQuery, filterKategori]);
+
+    if (sortOption === "mhs-asc") {
+      return [...list].sort((a, b) => a.nama.localeCompare(b.nama, "id", { sensitivity: "base" }));
+    }
+    if (sortOption === "mhs-desc") {
+      return [...list].sort((a, b) => b.nama.localeCompare(a.nama, "id", { sensitivity: "base" }));
+    }
+    if (sortOption === "kamar-asc") {
+      return [...list].sort((a, b) => {
+        if (!a.kamar && !b.kamar) return 0;
+        if (!a.kamar) return 1;
+        if (!b.kamar) return -1;
+        return a.kamar.localeCompare(b.kamar, "id", { numeric: true, sensitivity: "base" });
+      });
+    }
+    if (sortOption === "kamar-desc") {
+      return [...list].sort((a, b) => {
+        if (!a.kamar && !b.kamar) return 0;
+        if (!a.kamar) return 1;
+        if (!b.kamar) return -1;
+        return b.kamar.localeCompare(a.kamar, "id", { numeric: true, sensitivity: "base" });
+      });
+    }
+
+    return list;
+  }, [summaryList, searchQuery, filterKategori, sortOption]);
+
+  const toggleSortMahasiswa = () => {
+    if (sortOption === "mhs-asc") {
+      setSortOption("mhs-desc");
+    } else {
+      setSortOption("mhs-asc");
+    }
+  };
+
+  const toggleSortKamar = () => {
+    if (sortOption === "kamar-asc") {
+      setSortOption("kamar-desc");
+    } else {
+      setSortOption("kamar-asc");
+    }
+  };
 
   const formatTanggalRange = () => {
     try {
@@ -298,6 +340,25 @@ export default function FasilitatorRekapPage() {
               <option value="kurang">Perlu Pembinaan (&lt;75%)</option>
             </select>
           </div>
+
+          {/* Filter Urutan (Sorting) */}
+          <div className="flex items-center gap-2">
+            <label htmlFor="filter-sort-select" className="text-xs font-semibold text-[#5e5e5e] whitespace-nowrap">
+              Urutkan:
+            </label>
+            <select
+              id="filter-sort-select"
+              value={sortOption}
+              onChange={(e) => setSortOption(e.target.value as "default" | "mhs-asc" | "mhs-desc" | "kamar-asc" | "kamar-desc")}
+              className="h-9 px-3 bg-white border border-[#cccccc] focus:border-[#76b900] rounded-lg text-xs font-medium text-[#000000] outline-none cursor-pointer transition-colors"
+            >
+              <option value="default">Default</option>
+              <option value="mhs-asc">Mahasiswa (A — Z)</option>
+              <option value="mhs-desc">Mahasiswa (Z — A)</option>
+              <option value="kamar-asc">Kamar (Kecil — Besar)</option>
+              <option value="kamar-desc">Kamar (Besar — Kecil)</option>
+            </select>
+          </div>
         </div>
 
         {/* Right Search Bar */}
@@ -375,8 +436,62 @@ export default function FasilitatorRekapPage() {
                 <thead className="bg-[#f7f7f7] text-[#000000] border-b border-[#cccccc] font-semibold text-xs tracking-wide">
                   <tr>
                     <th className="px-5 py-3.5 w-12 text-center text-[#5e5e5e]">No</th>
-                    <th className="px-5 py-3.5">Mahasiswa</th>
-                    <th className="px-5 py-3.5">Kamar</th>
+                    <th
+                      className="px-5 py-3.5 cursor-pointer select-none group hover:bg-[#ebebeb] transition-colors"
+                      onClick={toggleSortMahasiswa}
+                      title={
+                        sortOption === "mhs-asc"
+                          ? "Sedang diurutkan A — Z. Klik untuk urut Z — A"
+                          : sortOption === "mhs-desc"
+                          ? "Sedang diurutkan Z — A. Klik untuk urut A — Z"
+                          : "Klik untuk mengurutkan Nama Mahasiswa (A — Z)"
+                      }
+                    >
+                      <div className="flex items-center gap-1.5">
+                        <span>Mahasiswa</span>
+                        {sortOption === "mhs-asc" ? (
+                          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-[#f4f9eb] text-[#000000] border border-[#b8e667] rounded-md text-[10px] font-bold">
+                            A-Z ↑
+                          </span>
+                        ) : sortOption === "mhs-desc" ? (
+                          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-[#f4f9eb] text-[#000000] border border-[#b8e667] rounded-md text-[10px] font-bold">
+                            Z-A ↓
+                          </span>
+                        ) : (
+                          <svg className="w-3.5 h-3.5 text-[#757575] opacity-40 group-hover:opacity-100 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M7 15l5 5 5-5M7 9l5-5 5 5" />
+                          </svg>
+                        )}
+                      </div>
+                    </th>
+                    <th
+                      className="px-5 py-3.5 cursor-pointer select-none group hover:bg-[#ebebeb] transition-colors"
+                      onClick={toggleSortKamar}
+                      title={
+                        sortOption === "kamar-asc"
+                          ? "Sedang diurutkan Kecil — Besar. Klik untuk Besar — Kecil"
+                          : sortOption === "kamar-desc"
+                          ? "Sedang diurutkan Besar — Kecil. Klik untuk Kecil — Besar"
+                          : "Klik untuk mengurutkan Nomor Kamar (Kecil — Besar)"
+                      }
+                    >
+                      <div className="flex items-center gap-1.5">
+                        <span>Kamar</span>
+                        {sortOption === "kamar-asc" ? (
+                          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-[#f4f9eb] text-[#000000] border border-[#b8e667] rounded-md text-[10px] font-bold">
+                            Kecil-Besar ↑
+                          </span>
+                        ) : sortOption === "kamar-desc" ? (
+                          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-[#f4f9eb] text-[#000000] border border-[#b8e667] rounded-md text-[10px] font-bold">
+                            Besar-Kecil ↓
+                          </span>
+                        ) : (
+                          <svg className="w-3.5 h-3.5 text-[#757575] opacity-40 group-hover:opacity-100 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M7 15l5 5 5-5M7 9l5-5 5 5" />
+                          </svg>
+                        )}
+                      </div>
+                    </th>
                     <th className="px-5 py-3.5 text-center">Hadir</th>
                     <th className="px-5 py-3.5 text-center">Terlambat</th>
                     <th className="px-5 py-3.5 text-center">Izin / Sakit</th>
