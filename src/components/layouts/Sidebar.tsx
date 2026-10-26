@@ -362,15 +362,22 @@ export default function Sidebar({ onCloseMobile }: SidebarProps) {
             <Link
               href={role === "fasilitator" ? "/fasilitator/dashboard" : "/mahasiswa/dashboard"}
               onClick={() => setShowProfileMenu(false)}
-              className="flex min-h-10 items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-[#cccccc] transition-all hover:bg-white/10 hover:text-white"
+              className="group flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-xs font-medium text-white transition-all hover:bg-white/10"
               role="menuitem"
             >
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/10 text-white">
-                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                </svg>
-              </div>
-              <span className="flex-1">Dashboard Saya</span>
+              <svg
+                className="h-4 w-4 shrink-0 text-[#76b900] transition-transform duration-150 group-hover:scale-110"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+              <span className="flex-1 font-semibold text-white">Dashboard Saya</span>
             </Link>
 
             <div className="my-1 border-t border-white/10" />
@@ -381,17 +388,23 @@ export default function Sidebar({ onCloseMobile }: SidebarProps) {
                 setShowProfileMenu(false);
                 setShowLogoutDialog(true);
               }}
-              className="flex min-h-10 w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs font-semibold text-[#fca5a5] transition-all hover:bg-[#e52020]/20 hover:text-white cursor-pointer"
+              className="group flex min-h-10 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-xs font-medium text-[#fca5a5] transition-all hover:bg-[#e52020]/15 hover:text-white cursor-pointer"
               role="menuitem"
             >
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#e52020]/20 text-[#fca5a5]">
-                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                  <polyline points="16 17 21 12 16 7" />
-                  <line x1="21" y1="12" x2="9" y2="12" />
-                </svg>
-              </div>
-              <span className="flex-1">Keluar Sesi</span>
+              <svg
+                className="h-4 w-4 shrink-0 text-[#e52020] transition-transform duration-150 group-hover:scale-110"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              <span className="flex-1 font-semibold text-[#fca5a5] group-hover:text-white">Keluar Sesi</span>
             </button>
           </div>
         )}
