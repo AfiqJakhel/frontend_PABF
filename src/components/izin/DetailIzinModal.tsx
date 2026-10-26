@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
 import { IzinItem } from "@/types/izin";
+import { formatTanggalIndo } from "@/utils/date";
 import IzinStatusBadge from "./IzinStatusBadge";
 import DokumenPreview from "./DokumenPreview";
 
@@ -13,21 +13,6 @@ interface DetailIzinModalProps {
   onReject?: (item: IzinItem) => void;
   isAdmin?: boolean;
   actionLoadingId?: number | null;
-}
-
-function formatTanggalIndo(tglStr?: string | null) {
-  if (!tglStr) return "-";
-  try {
-    const d = new Date(tglStr);
-    if (isNaN(d.getTime())) return tglStr;
-    return d.toLocaleDateString("id-ID", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-    });
-  } catch {
-    return tglStr;
-  }
 }
 
 function formatWaktuIndo(isoStr?: string | null) {

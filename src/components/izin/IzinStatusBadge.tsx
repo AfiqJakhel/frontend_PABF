@@ -1,4 +1,3 @@
-import React from "react";
 import { IzinStatus } from "@/types/izin";
 
 interface IzinStatusBadgeProps {

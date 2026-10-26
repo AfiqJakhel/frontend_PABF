@@ -1,29 +1,15 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import "@/app/izin.css";
 import { izinService } from "@/services/izinService";
 import { IzinItem } from "@/types/izin";
 import { useAuth } from "@/hooks/useAuth";
+import { formatTanggalIndo } from "@/utils/date";
 import IzinStatusBadge from "@/components/izin/IzinStatusBadge";
 import RejectReasonDialog from "@/components/izin/RejectReasonDialog";
 import DetailIzinModal from "@/components/izin/DetailIzinModal";
-import { LoadingState, EmptyState, ErrorState } from "@/components/izin/StateViews";
-
-function formatTanggalIndo(tglStr?: string | null) {
-  if (!tglStr) return "-";
-  try {
-    const d = new Date(tglStr);
-    if (isNaN(d.getTime())) return tglStr;
-    return d.toLocaleDateString("id-ID", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-    });
-  } catch {
-    return tglStr;
-  }
-}
+import { LoadingState, ErrorState } from "@/components/izin/StateViews";
 
 function hitungDurasiHari(mulaiStr?: string | null, selesaiStr?: string | null) {
   if (!mulaiStr) return "";
@@ -46,7 +32,6 @@ export default function FasilitatorIzinPage() {
   const [izinList, setIzinList] = useState<IzinItem[]>([]);
   const [totalItems, setTotalItems] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [totalPages, setTotalPages] = useState<number>(1);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -73,7 +58,6 @@ export default function FasilitatorIzinPage() {
       });
       setIzinList(data.items || []);
       setTotalItems(data.total || (data.items ? data.items.length : 0));
-      setTotalPages(data.pages || 1);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Gagal memuat daftar perizinan.");
     } finally {
