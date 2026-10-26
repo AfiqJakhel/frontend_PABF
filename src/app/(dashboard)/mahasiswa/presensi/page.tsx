@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import CameraCapture from "@/components/ui/CameraCapture";
 import LocationStatus from "@/components/ui/LocationStatus";
 import type { CapturedPhoto } from "@/hooks/useCamera";
@@ -33,7 +33,6 @@ export default function MahasiswaPresensiPage() {
   // ── Sesi Presensi State ──
   const [selectedSesi, setSelectedSesi] = useState<"subuh" | "malam" | "kegiatan">("subuh");
   const [sesiList, setSesiList] = useState<SesiDetail[]>([]);
-  const [isLoadingSesi, setIsLoadingSesi] = useState<boolean>(true);
   const [serverTimeOffset, setServerTimeOffset] = useState<number>(0);
   const [currentTick, setCurrentTick] = useState<number>(Date.now());
 
@@ -83,10 +82,8 @@ export default function MahasiswaPresensiPage() {
           }
         }
       }
-    } catch (err) {
-      console.error("Gagal memuat daftar sesi presensi:", err);
-    } finally {
-      setIsLoadingSesi(false);
+    } catch {
+      // Gagal memuat sesi presensi
     }
   }, []);
 
