@@ -219,7 +219,7 @@ export default function LoginForm() {
             checked={rememberMe}
             onChange={(e) => setRememberMe(e.target.checked)}
             onClick={(e) => e.stopPropagation()}
-            className="cursor-pointer accent-[#15803D]"
+            className="cursor-pointer accent-[#76b900]"
             data-ui-style="ui-style-1xv5moi"
           />
           <label
