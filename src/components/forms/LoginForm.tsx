@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 import { api } from "@/lib/apiClient";
 import { useAuth } from "@/hooks/useAuth";
 import ForgotPasswordModal from "@/components/feedback/ForgotPasswordModal";
@@ -23,7 +22,6 @@ interface LoginResponse {
 }
 
 export default function LoginForm() {
-  const router = useRouter();
   const { login: authLogin } = useAuth();
 
   // Baca savedNim di useEffect supaya tidak ada hydration mismatch
