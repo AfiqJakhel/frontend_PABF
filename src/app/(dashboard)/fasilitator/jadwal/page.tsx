@@ -339,11 +339,11 @@ export default function FasilitatorJadwalPage() {
   return (
     <div className="w-full min-h-screen flex flex-col gap-6 pb-12 text-[#1a1a1a]">
       {/* ── Header Responsif & Full Width Device ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e2e8f0] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#cccccc] pb-5">
         <div>
           <div className="flex items-center gap-2.5">
             <span className="w-2.5 h-6 bg-[#76b900] rounded-full inline-block" />
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0f172a]">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#000000]">
               Jadwal Kegiatan Asrama
             </h1>
           </div>
@@ -352,7 +352,7 @@ export default function FasilitatorJadwalPage() {
         <button
           type="button"
           onClick={handleOpenAddModal}
-          className="h-[42px] px-5 bg-[#76b900] hover:bg-[#659e00] text-[#000000] font-bold text-sm rounded-lg transition-all shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer self-start sm:self-auto border border-[#76b900]"
+          className="h-[42px] px-5 bg-[#76b900] hover:bg-[#5a8d00] text-[#000000] font-bold text-sm rounded-lg transition-all shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer self-start sm:self-auto border border-[#76b900]"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4v16m8-8H4" />
@@ -363,12 +363,12 @@ export default function FasilitatorJadwalPage() {
 
       {/* ── Feedback Banners ── */}
       {successMessage && (
-        <div className="bg-[#f0fdf4] border border-[#bbf7d0] text-[#166534] p-3.5 text-sm rounded-lg flex items-center justify-between shadow-xs">
+        <div className="bg-[#f4f9eb] border border-[#b8e667] text-[#000000] p-3.5 text-sm rounded-lg flex items-center justify-between shadow-xs">
           <span>{successMessage}</span>
           <button
             type="button"
             onClick={() => setSuccessMessage(null)}
-            className="text-xs text-[#166534] hover:underline font-bold cursor-pointer"
+            className="text-xs text-[#000000] hover:underline font-bold cursor-pointer"
           >
             Tutup
           </button>
@@ -376,7 +376,7 @@ export default function FasilitatorJadwalPage() {
       )}
 
       {errorMessage && (
-        <div className="bg-[#fff1f2] border border-[#fecdd3] text-[#e52020] p-3.5 text-sm rounded-lg flex items-center justify-between shadow-xs">
+        <div className="bg-[#fff1f2] border border-[#fecaca] text-[#e52020] p-3.5 text-sm rounded-lg flex items-center justify-between shadow-xs">
           <span>{errorMessage}</span>
           <button
             type="button"
@@ -389,14 +389,14 @@ export default function FasilitatorJadwalPage() {
       )}
 
       {/* ── Filter Tab Strip Responsif ── */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none border-b border-[#e2e8f0]">
+      <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none border-b border-[#cccccc]">
         <button
           type="button"
           onClick={() => setFilterTab("semua")}
           className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all shrink-0 cursor-pointer ${
             filterTab === "semua"
-              ? "bg-[#0f172a] text-[#ffffff] shadow-xs"
-              : "bg-[#f1f5f9] text-[#475569] hover:bg-[#e2e8f0]"
+              ? "bg-[#000000] text-[#ffffff] shadow-xs"
+              : "bg-[#f7f7f7] text-[#5e5e5e] hover:bg-[#cccccc]"
           }`}
         >
           Semua Jadwal ({kegiatanList.length})
@@ -406,8 +406,8 @@ export default function FasilitatorJadwalPage() {
           onClick={() => setFilterTab("akan_datang")}
           className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all shrink-0 cursor-pointer ${
             filterTab === "akan_datang"
-              ? "bg-[#0f172a] text-[#ffffff] shadow-xs"
-              : "bg-[#f1f5f9] text-[#475569] hover:bg-[#e2e8f0]"
+              ? "bg-[#000000] text-[#ffffff] shadow-xs"
+              : "bg-[#f7f7f7] text-[#5e5e5e] hover:bg-[#cccccc]"
           }`}
         >
           Akan Datang
@@ -417,8 +417,8 @@ export default function FasilitatorJadwalPage() {
           onClick={() => setFilterTab("selesai")}
           className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all shrink-0 cursor-pointer ${
             filterTab === "selesai"
-              ? "bg-[#0f172a] text-[#ffffff] shadow-xs"
-              : "bg-[#f1f5f9] text-[#475569] hover:bg-[#e2e8f0]"
+              ? "bg-[#000000] text-[#ffffff] shadow-xs"
+              : "bg-[#f7f7f7] text-[#5e5e5e] hover:bg-[#cccccc]"
           }`}
         >
           Selesai / Berlalu
@@ -441,10 +441,10 @@ export default function FasilitatorJadwalPage() {
         </div>
       ) : (
         /* Jika ada data: Render Tabel Responsif */
-        <div className="bg-[#ffffff] border border-[#e2e8f0] rounded-xl shadow-xs overflow-hidden">
+        <div className="bg-[#ffffff] border border-[#cccccc] rounded-xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm border-collapse min-w-[640px]">
-              <thead className="bg-[#f8fafc] text-[#475569] border-b border-[#e2e8f0] text-xs font-semibold uppercase tracking-wider">
+              <thead className="bg-[#f7f7f7] text-[#5e5e5e] border-b border-[#cccccc] text-xs font-semibold uppercase tracking-wider">
                 <tr>
                   <th className="px-5 py-3.5">Nama Kegiatan</th>
                   <th className="px-5 py-3.5">Waktu Kegiatan</th>
@@ -453,7 +453,7 @@ export default function FasilitatorJadwalPage() {
                   <th className="px-5 py-3.5 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#f1f5f9]">
+              <tbody className="divide-y divide-[#f7f7f7]">
                 {filteredKegiatan.map((item) => {
                   const scheduleDate = item.tanggal
                     ? formatTanggalIndo(item.tanggal)
@@ -471,32 +471,32 @@ export default function FasilitatorJadwalPage() {
                   const isClosed = item.status === "ditutup";
 
                   return (
-                    <tr key={item.id} className="hover:bg-[#f8fafc] transition-colors">
-                      <td className="px-5 py-4 font-semibold text-[#0f172a]">
+                    <tr key={item.id} className="hover:bg-[#f7f7f7] transition-colors">
+                      <td className="px-5 py-4 font-semibold text-[#000000]">
                         <div className="flex items-center gap-2.5">
                           <span className="w-2 h-2 rounded-full bg-[#76b900] shrink-0" />
                           <span>{item.nama_sesi}</span>
                         </div>
                       </td>
                       <td className="px-5 py-4">
-                        <div className="font-semibold text-[#0f172a] text-xs sm:text-sm">
+                        <div className="font-semibold text-[#000000] text-xs sm:text-sm">
                           {scheduleDate}
                         </div>
                         {/* HANYA JAM MULAI - Jam Selesai Dihapus Sepenuhnya */}
-                        <div className="text-xs text-[#64748b] font-mono mt-0.5">
-                          Jam Mulai: <span className="font-semibold text-[#0f172a]">{jamMulaiStr}</span>
+                        <div className="text-xs text-[#5e5e5e] font-mono mt-0.5">
+                          Jam Mulai: <span className="font-semibold text-[#000000]">{jamMulaiStr}</span>
                         </div>
                       </td>
-                      <td className="px-5 py-4 text-[#64748b] text-xs sm:text-sm">
+                      <td className="px-5 py-4 text-[#5e5e5e] text-xs sm:text-sm">
                         {item.keterangan || "-"}
                       </td>
                       <td className="px-5 py-4">
                         {isPast || isClosed ? (
-                          <span className="inline-block px-2.5 py-1 text-xs font-semibold rounded-full bg-[#f1f5f9] text-[#64748b] border border-[#e2e8f0]">
+                          <span className="inline-block px-2.5 py-1 text-xs font-semibold rounded-full bg-[#f7f7f7] text-[#5e5e5e] border border-[#cccccc]">
                             Selesai
                           </span>
                         ) : (
-                          <span className="inline-block px-2.5 py-1 text-xs font-semibold rounded-full bg-[#ecfdf5] text-[#15803d] border border-[#a7f3d0]">
+                          <span className="inline-block px-2.5 py-1 text-xs font-semibold rounded-full bg-[#f4f9eb] text-[#000000] border border-[#b8e667]">
                             Akan Datang
                           </span>
                         )}
@@ -510,8 +510,8 @@ export default function FasilitatorJadwalPage() {
                             title={isPast || isClosed ? "Jadwal yang sudah berlalu tidak dapat diedit" : "Edit Jadwal"}
                             className={`text-xs font-semibold transition-colors ${
                               isPast || isClosed
-                                ? "text-[#94a3b8] cursor-not-allowed opacity-50"
-                                : "text-[#0f172a] hover:text-[#76b900] cursor-pointer underline"
+                                ? "text-[#757575] cursor-not-allowed opacity-50"
+                                : "text-[#000000] hover:text-[#76b900] cursor-pointer underline"
                             }`}
                           >
                             Edit
@@ -519,7 +519,7 @@ export default function FasilitatorJadwalPage() {
                           <button
                             type="button"
                             onClick={() => setDeleteTarget(item)}
-                            className="text-xs font-semibold text-[#e11d48] hover:text-[#9f1239] cursor-pointer"
+                            className="text-xs font-semibold text-[#e52020] hover:text-[#e52020] cursor-pointer"
                           >
                             Hapus
                           </button>
@@ -537,26 +537,26 @@ export default function FasilitatorJadwalPage() {
       {/* ── MODAL TAMBAH / EDIT JADWAL (TIDAK TERLALU KOTAK, RESPONSIF) ── */}
       {showModal && (
         <div className="fixed inset-0 bg-[#000000]/50 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-[#ffffff] border border-[#e2e8f0] rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-xl max-h-[92vh] overflow-y-auto">
+          <div className="bg-[#ffffff] border border-[#cccccc] rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-xl max-h-[92vh] overflow-y-auto">
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-[#e2e8f0] pb-3.5 mb-4">
+            <div className="flex items-center justify-between border-b border-[#cccccc] pb-3.5 mb-4">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#76b900]" />
-                <h3 className="text-base sm:text-lg font-bold text-[#0f172a]">
+                <h3 className="text-base sm:text-lg font-bold text-[#000000]">
                   {isEditing ? "Edit Jadwal Kegiatan" : "Tambah Jadwal Kegiatan"}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-[#64748b] hover:text-[#0f172a] hover:bg-[#f1f5f9] transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-[#5e5e5e] hover:text-[#000000] hover:bg-[#f7f7f7] transition-colors cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
             {formError && (
-              <div className="mb-4 bg-[#fff1f2] border border-[#fecdd3] text-[#e52020] p-3 text-xs font-medium rounded-lg">
+              <div className="mb-4 bg-[#fff1f2] border border-[#fecaca] text-[#e52020] p-3 text-xs font-medium rounded-lg">
                 {formError}
               </div>
             )}
@@ -564,8 +564,8 @@ export default function FasilitatorJadwalPage() {
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               {/* ── 1. CUSTOM DATEPICKER (ROUNDED-LG) ── */}
               <div className="relative" ref={datePickerRef}>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#334155] mb-1.5">
-                  Tanggal Kegiatan <span className="text-[#e11d48]">*</span>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#1a1a1a] mb-1.5">
+                  Tanggal Kegiatan <span className="text-[#e52020]">*</span>
                 </label>
                 <button
                   type="button"
@@ -574,37 +574,37 @@ export default function FasilitatorJadwalPage() {
                     setIsTimePickerOpen(false);
                   }}
                   className={`w-full h-[42px] px-3.5 bg-[#ffffff] border text-left flex items-center justify-between text-sm rounded-lg transition-all cursor-pointer ${
-                    isDatePickerOpen ? "border-[#76b900] ring-2 ring-[#76b900]/20" : "border-[#cbd5e1] hover:border-[#94a3b8]"
+                    isDatePickerOpen ? "border-[#76b900] ring-2 ring-[#76b900]/20" : "border-[#cccccc] hover:border-[#757575]"
                   }`}
                 >
-                  <span className={formTanggal ? "text-[#0f172a] font-medium" : "text-[#94a3b8]"}>
+                  <span className={formTanggal ? "text-[#000000] font-medium" : "text-[#757575]"}>
                     {formTanggal ? formatTanggalIndo(formTanggal) : "Pilih Tanggal Kegiatan"}
                   </span>
-                  <svg className="w-4 h-4 text-[#64748b]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 text-[#5e5e5e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                   </svg>
                 </button>
 
                 {/* Popover Kalender */}
                 {isDatePickerOpen && (
-                  <div className="absolute top-[100%] left-0 mt-1 w-full bg-[#ffffff] border border-[#e2e8f0] rounded-xl p-3.5 z-30 shadow-xl">
+                  <div className="absolute top-[100%] left-0 mt-1 w-full bg-[#ffffff] border border-[#cccccc] rounded-xl p-3.5 z-30 shadow-xl">
                     {/* Header Bulan & Tahun */}
-                    <div className="flex items-center justify-between border-b border-[#e2e8f0] pb-2.5 mb-2.5">
-                      <span className="font-bold text-xs sm:text-sm text-[#0f172a]">
+                    <div className="flex items-center justify-between border-b border-[#cccccc] pb-2.5 mb-2.5">
+                      <span className="font-bold text-xs sm:text-sm text-[#000000]">
                         {NAMA_BULAN[month]} {year}
                       </span>
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
                           onClick={handlePrevMonth}
-                          className="w-7 h-7 flex items-center justify-center text-[#0f172a] hover:bg-[#f1f5f9] border border-[#e2e8f0] rounded-md text-xs font-bold cursor-pointer"
+                          className="w-7 h-7 flex items-center justify-center text-[#000000] hover:bg-[#f7f7f7] border border-[#cccccc] rounded-md text-xs font-bold cursor-pointer"
                         >
                           ◀
                         </button>
                         <button
                           type="button"
                           onClick={handleNextMonth}
-                          className="w-7 h-7 flex items-center justify-center text-[#0f172a] hover:bg-[#f1f5f9] border border-[#e2e8f0] rounded-md text-xs font-bold cursor-pointer"
+                          className="w-7 h-7 flex items-center justify-center text-[#000000] hover:bg-[#f7f7f7] border border-[#cccccc] rounded-md text-xs font-bold cursor-pointer"
                         >
                           ▶
                         </button>
@@ -612,7 +612,7 @@ export default function FasilitatorJadwalPage() {
                     </div>
 
                     {/* Hari Grid */}
-                    <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-[#64748b] mb-1">
+                    <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-[#5e5e5e] mb-1">
                       {NAMA_HARI.map((h) => (
                         <div key={h} className="py-1">
                           {h}
@@ -643,10 +643,10 @@ export default function FasilitatorJadwalPage() {
                               isSelected
                                 ? "bg-[#76b900] text-[#000000] font-bold shadow-xs"
                                 : isPast
-                                ? "text-[#cbd5e1] bg-[#f8fafc] cursor-not-allowed pointer-events-none"
+                                ? "text-[#cccccc] bg-[#f7f7f7] cursor-not-allowed pointer-events-none"
                                 : isToday
-                                ? "border border-[#76b900] text-[#0f172a] font-bold hover:bg-[#f1f5f9] cursor-pointer"
-                                : "text-[#1e293b] hover:bg-[#f1f5f9] cursor-pointer"
+                                ? "border border-[#76b900] text-[#000000] font-bold hover:bg-[#f7f7f7] cursor-pointer"
+                                : "text-[#000000] hover:bg-[#f7f7f7] cursor-pointer"
                             }`}
                           >
                             {dayNum}
@@ -655,12 +655,12 @@ export default function FasilitatorJadwalPage() {
                       })}
                     </div>
 
-                    <div className="mt-3 pt-2 border-t border-[#e2e8f0] flex items-center justify-between text-[11px] text-[#64748b]">
+                    <div className="mt-3 pt-2 border-t border-[#cccccc] flex items-center justify-between text-[11px] text-[#5e5e5e]">
                       <span className="flex items-center gap-1.5">
                         <span className="w-2 h-2 border border-[#76b900] rounded-xs inline-block" /> Hari ini
                       </span>
                       <span className="flex items-center gap-1.5">
-                        <span className="w-2 h-2 bg-[#f8fafc] border border-[#e2e8f0] rounded-xs inline-block" /> Tanggal lampau
+                        <span className="w-2 h-2 bg-[#f7f7f7] border border-[#cccccc] rounded-xs inline-block" /> Tanggal lampau
                       </span>
                     </div>
                   </div>
@@ -670,11 +670,11 @@ export default function FasilitatorJadwalPage() {
               {/* ── 2. JAM MULAI (HANYA JAM MULAI, JAM SELESAI DIHAPUS) ── */}
               <div className="relative" ref={timePickerRef}>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#334155]">
-                    Jam Mulai <span className="text-[#e11d48]">*</span>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#1a1a1a]">
+                    Jam Mulai <span className="text-[#e52020]">*</span>
                   </label>
                   {isSelectedDateToday && (
-                    <span className="text-[11px] text-[#e11d48] font-medium">
+                    <span className="text-[11px] text-[#e52020] font-medium">
                       *Jam lampau dinonaktifkan untuk hari ini
                     </span>
                   )}
@@ -687,25 +687,25 @@ export default function FasilitatorJadwalPage() {
                     setIsDatePickerOpen(false);
                   }}
                   className={`w-full h-[42px] px-3.5 bg-[#ffffff] border text-left flex items-center justify-between text-sm rounded-lg transition-all cursor-pointer ${
-                    isTimePickerOpen ? "border-[#76b900] ring-2 ring-[#76b900]/20" : "border-[#cbd5e1] hover:border-[#94a3b8]"
+                    isTimePickerOpen ? "border-[#76b900] ring-2 ring-[#76b900]/20" : "border-[#cccccc] hover:border-[#757575]"
                   }`}
                 >
-                  <span className={formJamMulai ? "text-[#0f172a] font-bold font-mono" : "text-[#94a3b8]"}>
+                  <span className={formJamMulai ? "text-[#000000] font-bold font-mono" : "text-[#757575]"}>
                     {formJamMulai ? `${formJamMulai} WIB` : "Pilih Jam Mulai"}
                   </span>
-                  <svg className="w-4 h-4 text-[#64748b]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 text-[#5e5e5e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </button>
 
                 {/* Popover Slot Waktu */}
                 {isTimePickerOpen && (
-                  <div className="absolute top-[100%] left-0 mt-1 w-full bg-[#ffffff] border border-[#e2e8f0] rounded-xl p-3 z-30 shadow-xl">
-                    <div className="flex items-center justify-between border-b border-[#e2e8f0] pb-2 mb-2">
-                      <span className="text-xs font-bold text-[#0f172a]">
+                  <div className="absolute top-[100%] left-0 mt-1 w-full bg-[#ffffff] border border-[#cccccc] rounded-xl p-3 z-30 shadow-xl">
+                    <div className="flex items-center justify-between border-b border-[#cccccc] pb-2 mb-2">
+                      <span className="text-xs font-bold text-[#000000]">
                         Pilih Slot Jam Mulai
                       </span>
-                      <span className="text-[11px] text-[#64748b]">
+                      <span className="text-[11px] text-[#5e5e5e]">
                         {isSelectedDateToday ? "Hari ini (dibatasi)" : "Masa Depan (semua aktif)"}
                       </span>
                     </div>
@@ -728,8 +728,8 @@ export default function FasilitatorJadwalPage() {
                               isSelected
                                 ? "bg-[#76b900] text-[#000000] font-bold shadow-xs"
                                 : isPast
-                                ? "bg-[#f8fafc] text-[#cbd5e1] cursor-not-allowed border border-[#f1f5f9]"
-                                : "bg-[#ffffff] text-[#1e293b] hover:bg-[#f1f5f9] border border-[#e2e8f0] cursor-pointer"
+                                ? "bg-[#f7f7f7] text-[#cccccc] cursor-not-allowed border border-[#f7f7f7]"
+                                : "bg-[#ffffff] text-[#000000] hover:bg-[#f7f7f7] border border-[#cccccc] cursor-pointer"
                             }`}
                           >
                             {slot}
@@ -743,8 +743,8 @@ export default function FasilitatorJadwalPage() {
 
               {/* ── 3. INPUT MANUAL KEGIATAN ASRAMA (TANPA POPUP SCROLLBAR) ── */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#334155] mb-1.5">
-                  Kegiatan Asrama <span className="text-[#e11d48]">*</span>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#1a1a1a] mb-1.5">
+                  Kegiatan Asrama <span className="text-[#e52020]">*</span>
                 </label>
                 <input
                   type="text"
@@ -753,7 +753,7 @@ export default function FasilitatorJadwalPage() {
                   value={formKegiatan}
                   onChange={(e) => setFormKegiatan(e.target.value)}
                   placeholder="Ketik nama kegiatan asrama (misal: Apel Malam, Senam Pagi, dll.)..."
-                  className="w-full h-[42px] px-3.5 text-sm bg-[#ffffff] border border-[#cbd5e1] rounded-lg focus:outline-none focus:border-[#76b900] focus:ring-2 focus:ring-[#76b900]/20 text-[#0f172a] placeholder-[#94a3b8]"
+                  className="w-full h-[42px] px-3.5 text-sm bg-[#ffffff] border border-[#cccccc] rounded-lg focus:outline-none focus:border-[#76b900] focus:ring-2 focus:ring-[#76b900]/20 text-[#000000] placeholder-[#757575]"
                 />
                 <datalist id="kegiatan-preset-list">
                   {PRESET_KEGIATAN.filter((k) => !k.includes("Lainnya")).map((kegiatan) => (
@@ -764,7 +764,7 @@ export default function FasilitatorJadwalPage() {
 
               {/* ── 4. LOKASI / KETERANGAN (OPSIONAL) ── */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#334155] mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#1a1a1a] mb-1.5">
                   Lokasi / Keterangan (Opsional)
                 </label>
                 <input
@@ -772,23 +772,23 @@ export default function FasilitatorJadwalPage() {
                   value={formKeterangan}
                   onChange={(e) => setFormKeterangan(e.target.value)}
                   placeholder="Misal: Masjid Asrama Unand / Aula Utama"
-                  className="w-full h-[42px] px-3.5 text-sm bg-[#ffffff] border border-[#cbd5e1] rounded-lg focus:outline-none focus:border-[#76b900] focus:ring-2 focus:ring-[#76b900]/20"
+                  className="w-full h-[42px] px-3.5 text-sm bg-[#ffffff] border border-[#cccccc] rounded-lg focus:outline-none focus:border-[#76b900] focus:ring-2 focus:ring-[#76b900]/20"
                 />
               </div>
 
               {/* ── Action Buttons ── */}
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#e2e8f0] mt-2">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#cccccc] mt-2">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="h-[42px] px-5 bg-transparent border border-[#cbd5e1] hover:bg-[#f1f5f9] text-[#334155] font-semibold text-sm rounded-lg cursor-pointer transition-colors"
+                  className="h-[42px] px-5 bg-transparent border border-[#cccccc] hover:bg-[#f7f7f7] text-[#1a1a1a] font-semibold text-sm rounded-lg cursor-pointer transition-colors"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="h-[42px] px-6 bg-[#76b900] hover:bg-[#659e00] text-[#000000] font-bold text-sm rounded-lg transition-all shadow-sm hover:shadow border border-[#76b900] cursor-pointer"
+                  className="h-[42px] px-6 bg-[#76b900] hover:bg-[#5a8d00] text-[#000000] font-bold text-sm rounded-lg transition-all shadow-sm hover:shadow border border-[#76b900] cursor-pointer"
                 >
                   {submitting ? "Menyimpan..." : isEditing ? "Simpan Perubahan" : "Simpan Jadwal"}
                 </button>
@@ -801,20 +801,20 @@ export default function FasilitatorJadwalPage() {
       {/* ── MODAL KONFIRMASI HAPUS (ROUNDED-2XL) ── */}
       {deleteTarget && (
         <div className="fixed inset-0 bg-[#000000]/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-[#ffffff] border border-[#e2e8f0] rounded-2xl max-w-sm w-full p-5 shadow-xl">
-            <div className="flex items-center gap-2 border-b border-[#e2e8f0] pb-3 mb-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#e11d48]" />
-              <h4 className="text-base font-bold text-[#0f172a]">Hapus Jadwal Kegiatan</h4>
+          <div className="bg-[#ffffff] border border-[#cccccc] rounded-2xl max-w-sm w-full p-5 shadow-xl">
+            <div className="flex items-center gap-2 border-b border-[#cccccc] pb-3 mb-3">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#e52020]" />
+              <h4 className="text-base font-bold text-[#000000]">Hapus Jadwal Kegiatan</h4>
             </div>
-            <p className="text-xs sm:text-sm text-[#64748b] leading-relaxed mb-4">
+            <p className="text-xs sm:text-sm text-[#5e5e5e] leading-relaxed mb-4">
               Apakah Anda yakin ingin menghapus kegiatan{" "}
-              <span className="font-bold text-[#0f172a]">&quot;{deleteTarget.nama_sesi}&quot;</span>? Tindakan ini tidak dapat dibatalkan.
+              <span className="font-bold text-[#000000]">&quot;{deleteTarget.nama_sesi}&quot;</span>? Tindakan ini tidak dapat dibatalkan.
             </p>
             <div className="flex items-center justify-end gap-2.5">
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}
-                className="h-[38px] px-4 border border-[#cbd5e1] hover:bg-[#f1f5f9] text-[#334155] text-xs font-semibold rounded-lg cursor-pointer transition-colors"
+                className="h-[38px] px-4 border border-[#cccccc] hover:bg-[#f7f7f7] text-[#1a1a1a] text-xs font-semibold rounded-lg cursor-pointer transition-colors"
               >
                 Batal
               </button>
@@ -822,7 +822,7 @@ export default function FasilitatorJadwalPage() {
                 type="button"
                 disabled={deleting}
                 onClick={handleConfirmDelete}
-                className="h-[38px] px-4 bg-[#e11d48] hover:bg-[#be123c] text-[#ffffff] text-xs font-bold rounded-lg cursor-pointer transition-colors"
+                className="h-[38px] px-4 bg-[#e52020] hover:bg-[#e52020] text-[#ffffff] text-xs font-bold rounded-lg cursor-pointer transition-colors"
               >
                 {deleting ? "Menghapus..." : "Ya, Hapus Jadwal"}
               </button>

@@ -9,9 +9,9 @@ import type { AreaAbsensi, BuatAreaPayload, UpdateAreaPayload } from "@/types/ar
 const AreaMapEditor = dynamic(() => import("@/components/map/AreaMapEditor"), {
   ssr: false,
   loading: () => (
-    <div className="h-[460px] w-full flex items-center justify-center bg-[#f8fafc] rounded-xl border border-[#e2e8f0]">
-      <div className="flex flex-col items-center gap-2 text-[#6f7a6e] text-sm">
-        <div className="w-6 h-6 border-2 border-[#00652c] border-t-transparent rounded-full animate-spin" />
+    <div className="h-[460px] w-full flex items-center justify-center bg-[#f7f7f7] rounded-xl border border-[#cccccc]">
+      <div className="flex flex-col items-center gap-2 text-[#5e5e5e] text-sm">
+        <div className="w-6 h-6 border-2 border-[#76b900] border-t-transparent rounded-full animate-spin" />
         <span>Memuat Peta Interaktif Geofencing…</span>
       </div>
     </div>
@@ -185,17 +185,17 @@ export default function AreaAbsensiPage() {
   return (
     <div className="flex flex-col gap-8 pb-16 w-full">
       {/* ── Page Header: Editorial & Clean ── */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#e2e8f0]">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#cccccc]">
         <div>
           <h1 className="ui-page-title">
             Pengaturan Area Presensi
           </h1>
-          <div className="flex items-center gap-2 mt-2 text-sm text-[#6f7a6e] flex-wrap">
-            <span className="font-semibold text-[#131b2e]">
+          <div className="flex items-center gap-2 mt-2 text-sm text-[#5e5e5e] flex-wrap">
+            <span className="font-semibold text-[#000000]">
               {namaGedung || "Gedung Binaan"}
             </span>
             <span>•</span>
-            <span className="text-[#00652c] font-medium">
+            <span className="text-[#76b900] font-medium">
               Area Geofencing Mahasiswa
             </span>
           </div>
@@ -216,8 +216,8 @@ export default function AreaAbsensiPage() {
           role="alert"
           className={`flex items-center justify-between p-4 rounded-lg border text-sm font-medium ${
             feedback.type === "success"
-              ? "bg-[#ecfdf5] text-[#15803d] border-[#a7f3d0]"
-              : "bg-[#fff1f2] text-[#be123c] border-[#fecdd3]"
+              ? "bg-[#f4f9eb] text-[#000000] border-[#b8e667]"
+              : "bg-[#fff1f2] text-[#e52020] border-[#fecaca]"
           }`}
         >
           <span>{feedback.message}</span>
@@ -234,7 +234,7 @@ export default function AreaAbsensiPage() {
 
       {/* ── Map is the Dominant Element (Full-Width, Uncramped) ── */}
       <div className="flex flex-col gap-4">
-        <div className="w-full bg-white rounded-xl border border-[#e2e8f0] overflow-hidden shadow-xs">
+        <div className="w-full bg-white rounded-xl border border-[#cccccc] overflow-hidden shadow-xs">
           <AreaMapEditor
             key={mapKey}
             initialCoordinates={mapInitialCoords}
@@ -245,13 +245,13 @@ export default function AreaAbsensiPage() {
         </div>
 
         {/* ── Action & Properties Panel directly below Map ── */}
-        <form onSubmit={handleSubmit} className="bg-white rounded-xl border border-[#e2e8f0] p-5 sm:p-6 flex flex-col gap-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#e2e8f0]">
+        <form onSubmit={handleSubmit} className="bg-white rounded-xl border border-[#cccccc] p-5 sm:p-6 flex flex-col gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#cccccc]">
             <div>
-              <h2 className="text-base font-bold text-[#131b2e]">
+              <h2 className="text-base font-bold text-[#000000]">
                 {editingArea ? `Edit: ${editingArea.nama}` : "Detail Polygon Area"}
               </h2>
-              <span className="text-xs text-[#6f7a6e]">
+              <span className="text-xs text-[#5e5e5e]">
                 {editingArea
                   ? "Sesuaikan titik sudut pada peta di atas, lalu simpan perubahan."
                   : "Klik pada peta di atas untuk menambahkan titik sudut polygon (minimal 3 titik)."}
@@ -260,12 +260,12 @@ export default function AreaAbsensiPage() {
 
             {/* Coordinates Validation Indicator */}
             <div className="flex items-center gap-2 self-start sm:self-auto">
-              <span className="text-xs text-[#6f7a6e]">Status Titik:</span>
+              <span className="text-xs text-[#5e5e5e]">Status Titik:</span>
               <span
                 className={`text-xs font-semibold px-2.5 py-1 rounded-md border ${
                   isPolygonValid
-                    ? "bg-[#ecfdf5] text-[#15803d] border-[#a7f3d0]"
-                    : "bg-[#fffbeb] text-[#b45309] border-[#fde68a]"
+                    ? "bg-[#f4f9eb] text-[#000000] border-[#b8e667]"
+                    : "bg-[#fffbeb] text-[#df6500] border-[#fde68a]"
                 }`}
               >
                 {uniquePointsCount} Titik {isPolygonValid ? "(Valid)" : "(Minimal 3)"}
@@ -275,8 +275,8 @@ export default function AreaAbsensiPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="area-name-input" className="block text-xs font-semibold text-[#131b2e] mb-1">
-                Nama Area <span className="text-[#be123c]">*</span>
+              <label htmlFor="area-name-input" className="block text-xs font-semibold text-[#000000] mb-1">
+                Nama Area <span className="text-[#e52020]">*</span>
               </label>
               <input
                 id="area-name-input"
@@ -284,13 +284,13 @@ export default function AreaAbsensiPage() {
                 value={nama}
                 onChange={(e) => setNama(e.target.value)}
                 placeholder={`Contoh: Area Presensi ${namaGedung || "Gedung"}`}
-                className="w-full h-10 px-3.5 bg-white border border-[#d0d7de] focus:border-[#00652c] rounded-lg text-sm text-[#131b2e] outline-none"
+                className="w-full h-10 px-3.5 bg-white border border-[#cccccc] focus:border-[#76b900] rounded-lg text-sm text-[#000000] outline-none"
                 required
               />
             </div>
 
             <div>
-              <label htmlFor="area-desc-input" className="block text-xs font-semibold text-[#131b2e] mb-1">
+              <label htmlFor="area-desc-input" className="block text-xs font-semibold text-[#000000] mb-1">
                 Deskripsi
               </label>
               <input
@@ -299,7 +299,7 @@ export default function AreaAbsensiPage() {
                 value={deskripsi}
                 onChange={(e) => setDeskripsi(e.target.value)}
                 placeholder="Catatan batas jangkauan (opsional)"
-                className="w-full h-10 px-3.5 bg-white border border-[#d0d7de] focus:border-[#00652c] rounded-lg text-sm text-[#131b2e] outline-none"
+                className="w-full h-10 px-3.5 bg-white border border-[#cccccc] focus:border-[#76b900] rounded-lg text-sm text-[#000000] outline-none"
               />
             </div>
           </div>
@@ -314,9 +314,9 @@ export default function AreaAbsensiPage() {
                   onChange={(e) => setIsActive(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-10 h-6 bg-[#d0d7de] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#00652c]" />
+                <div className="w-10 h-6 bg-[#cccccc] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#76b900]" />
               </label>
-              <span className="text-xs sm:text-sm font-medium text-[#131b2e]">
+              <span className="text-xs sm:text-sm font-medium text-[#000000]">
                 Area presensi {isActive ? "Aktif" : "Nonaktif"}
               </span>
             </div>
@@ -355,23 +355,23 @@ export default function AreaAbsensiPage() {
           <h2 className="ui-section-title">
             Daftar Area Polygon Terdaftar
           </h2>
-          <span className="text-xs font-medium text-[#6f7a6e]">
+          <span className="text-xs font-medium text-[#5e5e5e]">
             {areas.length} area terdaftar
           </span>
         </div>
 
-        <div className="bg-white rounded-lg border border-[#e2e8f0] overflow-hidden">
+        <div className="bg-white rounded-lg border border-[#cccccc] overflow-hidden">
           {isLoading ? (
-            <div className="p-12 text-center text-sm text-[#6f7a6e]">Memuat data polygon…</div>
+            <div className="p-12 text-center text-sm text-[#5e5e5e]">Memuat data polygon…</div>
           ) : areas.length === 0 ? (
-            <div className="p-12 text-center text-sm text-[#6f7a6e]">
+            <div className="p-12 text-center text-sm text-[#5e5e5e]">
               Belum ada area polygon yang terdaftar untuk {namaGedung}. Silakan buat menggunakan peta di atas.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="bg-[#f8fafc] text-[#131b2e] border-b border-[#e2e8f0] font-semibold text-xs uppercase tracking-wider">
+                  <tr className="bg-[#f7f7f7] text-[#000000] border-b border-[#cccccc] font-semibold text-xs uppercase tracking-wider">
                     <th className="py-3.5 px-5">Nama Area</th>
                     <th className="py-3.5 px-5">Deskripsi</th>
                     <th className="py-3.5 px-5">Titik Sudut</th>
@@ -380,7 +380,7 @@ export default function AreaAbsensiPage() {
                     <th className="py-3.5 px-5 text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#e2e8f0]">
+                <tbody className="divide-y divide-[#cccccc]">
                   {areas.map((area) => {
                     const isSelected = area.id === editingArea?.id;
                     const ring = area.coordinates?.[0] || [];
@@ -389,31 +389,31 @@ export default function AreaAbsensiPage() {
                     return (
                       <tr
                         key={area.id}
-                        className={`hover:bg-[#f8fafc] transition-colors ${
-                          isSelected ? "bg-[#ecfdf5]" : ""
+                        className={`hover:bg-[#f7f7f7] transition-colors ${
+                          isSelected ? "bg-[#f4f9eb]" : ""
                         }`}
                       >
-                        <td className="py-3.5 px-5 font-semibold text-[#131b2e]">
+                        <td className="py-3.5 px-5 font-semibold text-[#000000]">
                           {area.nama}
                         </td>
-                        <td className="py-3.5 px-5 text-[#6f7a6e] max-w-xs truncate">
+                        <td className="py-3.5 px-5 text-[#5e5e5e] max-w-xs truncate">
                           {area.deskripsi || "—"}
                         </td>
-                        <td className="py-3.5 px-5 font-mono text-xs text-[#3f493f]">
+                        <td className="py-3.5 px-5 font-mono text-xs text-[#1a1a1a]">
                           {pointCount} titik
                         </td>
                         <td className="py-3.5 px-5">
                           <span
                             className={`inline-block px-2.5 py-0.5 text-xs font-semibold rounded-md border ${
                               area.is_active
-                                ? "bg-[#ecfdf5] text-[#15803d] border-[#a7f3d0]"
-                                : "bg-[#f1f5f9] text-[#64748b] border-[#cbd5e1]"
+                                ? "bg-[#f4f9eb] text-[#000000] border-[#b8e667]"
+                                : "bg-[#f7f7f7] text-[#5e5e5e] border-[#cccccc]"
                             }`}
                           >
                             {area.is_active ? "Aktif" : "Nonaktif"}
                           </span>
                         </td>
-                        <td className="py-3.5 px-5 text-xs text-[#6f7a6e]">
+                        <td className="py-3.5 px-5 text-xs text-[#5e5e5e]">
                           {area.created_at
                             ? new Date(area.created_at).toLocaleDateString("id-ID", {
                                 day: "numeric",
@@ -427,7 +427,7 @@ export default function AreaAbsensiPage() {
                             <button
                               type="button"
                               onClick={() => handleToggle(area)}
-                              className="px-2.5 py-1 text-xs font-medium border border-[#d0d7de] hover:border-[#131b2e] text-[#131b2e] bg-white rounded-md transition-colors cursor-pointer"
+                              className="px-2.5 py-1 text-xs font-medium border border-[#cccccc] hover:border-[#000000] text-[#000000] bg-white rounded-md transition-colors cursor-pointer"
                             >
                               {area.is_active ? "Nonaktifkan" : "Aktifkan"}
                             </button>
@@ -435,7 +435,7 @@ export default function AreaAbsensiPage() {
                             <button
                               type="button"
                               onClick={() => handleSelectArea(area)}
-                              className="px-2.5 py-1 text-xs font-medium border border-[#00652c] text-[#00652c] bg-white hover:bg-[#ecfdf5] rounded-md transition-colors cursor-pointer"
+                              className="px-2.5 py-1 text-xs font-medium border border-[#76b900] text-[#76b900] bg-white hover:bg-[#f4f9eb] rounded-md transition-colors cursor-pointer"
                             >
                               Edit
                             </button>
@@ -445,14 +445,14 @@ export default function AreaAbsensiPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleDelete(area.id)}
-                                  className="px-2.5 py-1 text-xs font-semibold bg-[#be123c] text-white rounded-md cursor-pointer"
+                                  className="px-2.5 py-1 text-xs font-semibold bg-[#e52020] text-white rounded-md cursor-pointer"
                                 >
                                   Ya
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => setDeleteConfirmId(null)}
-                                  className="px-2.5 py-1 text-xs font-medium border border-[#d0d7de] text-[#6f7a6e] bg-white rounded-md cursor-pointer"
+                                  className="px-2.5 py-1 text-xs font-medium border border-[#cccccc] text-[#5e5e5e] bg-white rounded-md cursor-pointer"
                                 >
                                   Batal
                                 </button>
@@ -461,7 +461,7 @@ export default function AreaAbsensiPage() {
                               <button
                                 type="button"
                                 onClick={() => setDeleteConfirmId(area.id)}
-                                className="px-2.5 py-1 text-xs font-medium border border-[#fecdd3] hover:bg-[#fff1f2] text-[#be123c] bg-white rounded-md transition-colors cursor-pointer"
+                                className="px-2.5 py-1 text-xs font-medium border border-[#fecaca] hover:bg-[#fff1f2] text-[#e52020] bg-white rounded-md transition-colors cursor-pointer"
                               >
                                 Hapus
                               </button>

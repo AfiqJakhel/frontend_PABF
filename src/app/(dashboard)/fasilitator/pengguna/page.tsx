@@ -41,10 +41,10 @@ export default function FasilitatorPenggunaPage() {
         <p className="ui-meta mt-1">Tambahkan mahasiswa atau pengguna fasilitator melalui file data CSV atau Excel.</p>
       </div>
 
-      <div className="bg-white rounded-xl border border-slate-200/80 p-6 md:p-8 max-w-2xl shadow-xs">
+      <div className="bg-white rounded-xl border border-[#cccccc] p-6 md:p-8 max-w-2xl shadow-xs">
         <form onSubmit={submit} className="flex flex-col gap-5">
           <div>
-            <label htmlFor="user-import" className="block text-sm font-semibold text-slate-800 mb-2">
+            <label htmlFor="user-import" className="block text-sm font-semibold text-[#000000] mb-2">
               File Data Pengguna (.csv, .xlsx)
             </label>
             <input
@@ -53,25 +53,25 @@ export default function FasilitatorPenggunaPage() {
               type="file"
               accept=".csv,.xlsx"
               onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-              className="w-full text-sm p-3 border border-slate-200 rounded-lg bg-slate-50/50 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-slate-200 file:text-slate-700 hover:file:bg-slate-300 cursor-pointer"
+              className="w-full text-sm p-3 border border-[#cccccc] rounded-lg bg-[#f7f7f7] file:mr-4 file:py-2 file:px-4 file:rounded-md file:border file:border-[#cccccc] file:text-xs file:font-semibold file:bg-white file:text-[#1a1a1a] hover:file:bg-[#e5e5e5] cursor-pointer"
             />
           </div>
 
-          <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200/70 text-xs text-slate-600 leading-relaxed">
-            <span className="font-semibold text-slate-800">Format kolom:</span>
+          <div className="p-3.5 bg-[#f7f7f7] rounded-lg border border-[#cccccc] text-xs text-[#5e5e5e] leading-relaxed">
+            <span className="font-semibold text-[#000000]">Format kolom:</span>
             <ul className="list-disc pl-5 mt-1 space-y-0.5">
-              <li><span className="font-medium text-slate-800">Kolom wajib:</span> <code className="bg-slate-200/60 px-1 py-0.5 rounded text-slate-700 font-mono">nim</code>, <code className="bg-slate-200/60 px-1 py-0.5 rounded text-slate-700 font-mono">nama</code>, <code className="bg-slate-200/60 px-1 py-0.5 rounded text-slate-700 font-mono">password</code></li>
-              <li><span className="font-medium text-slate-800">Kolom opsional:</span> <code className="bg-slate-200/60 px-1 py-0.5 rounded text-slate-700 font-mono">role</code>, <code className="bg-slate-200/60 px-1 py-0.5 rounded text-slate-700 font-mono">email</code>, <code className="bg-slate-200/60 px-1 py-0.5 rounded text-slate-700 font-mono">asal</code>, <code className="bg-slate-200/60 px-1 py-0.5 rounded text-slate-700 font-mono">jekel</code>, <code className="bg-slate-200/60 px-1 py-0.5 rounded text-slate-700 font-mono">kamar_id</code></li>
+              <li><span className="font-medium text-[#000000]">Kolom wajib:</span> <code className="bg-white border border-[#cccccc] px-1 py-0.5 rounded text-[#1a1a1a] font-mono">nim</code>, <code className="bg-white border border-[#cccccc] px-1 py-0.5 rounded text-[#1a1a1a] font-mono">nama</code>, <code className="bg-white border border-[#cccccc] px-1 py-0.5 rounded text-[#1a1a1a] font-mono">password</code></li>
+              <li><span className="font-medium text-[#000000]">Kolom opsional:</span> <code className="bg-white border border-[#cccccc] px-1 py-0.5 rounded text-[#1a1a1a] font-mono">role</code>, <code className="bg-white border border-[#cccccc] px-1 py-0.5 rounded text-[#1a1a1a] font-mono">email</code>, <code className="bg-white border border-[#cccccc] px-1 py-0.5 rounded text-[#1a1a1a] font-mono">asal</code>, <code className="bg-white border border-[#cccccc] px-1 py-0.5 rounded text-[#1a1a1a] font-mono">jekel</code>, <code className="bg-white border border-[#cccccc] px-1 py-0.5 rounded text-[#1a1a1a] font-mono">kamar_id</code></li>
             </ul>
           </div>
 
           {message && (
-            <div role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+            <div role="status" className="rounded-lg border border-[#b8e667] bg-[#f4f9eb] px-4 py-3 text-sm text-[#000000]">
               {message}
             </div>
           )}
           {error && (
-            <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+            <div role="alert" className="rounded-lg border border-[#fecaca] bg-[#fff1f2] px-4 py-3 text-sm text-[#e52020]">
               Impor gagal: {error}
             </div>
           )}

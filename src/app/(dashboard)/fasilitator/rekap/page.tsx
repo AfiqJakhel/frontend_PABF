@@ -179,8 +179,8 @@ export default function FasilitatorRekapPage() {
           role="status"
           className={`fixed top-4 right-4 z-50 px-4 py-3 border text-xs sm:text-sm font-semibold rounded-xl shadow-lg transition-all animate-in fade-in ${
             notification.type === "success"
-              ? "bg-[#ecfdf5] text-[#166534] border-[#a7f3d0]"
-              : "bg-[#fff1f2] text-[#be123c] border-[#fecdd3]"
+              ? "bg-[#f4f9eb] text-[#000000] border-[#b8e667]"
+              : "bg-[#fff1f2] text-[#e52020] border-[#fecaca]"
           }`}
         >
           {notification.message}
@@ -188,19 +188,19 @@ export default function FasilitatorRekapPage() {
       )}
 
       {/* ── Page Header (Clean, Rounded, NVIDIA Accent) ── */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#e2e8f0]">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#cccccc]">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0f172a]">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#000000]">
               Rekap & Laporan Kehadiran
             </h1>
           </div>
-          <div className="flex items-center gap-2 mt-1.5 text-xs sm:text-sm text-[#64748b] flex-wrap">
-            <span className="font-semibold text-[#0f172a]">
+          <div className="flex items-center gap-2 mt-1.5 text-xs sm:text-sm text-[#5e5e5e] flex-wrap">
+            <span className="font-semibold text-[#000000]">
               {gedung?.nama_gedung || "Gedung Binaan"}
             </span>
             <span>•</span>
-            <span className="text-[#334155] font-medium">
+            <span className="text-[#1a1a1a] font-medium">
               Periode {getBulanNama()} ({formatTanggalRange()})
             </span>
           </div>
@@ -211,7 +211,7 @@ export default function FasilitatorRekapPage() {
             type="button"
             onClick={fetchRekap}
             disabled={loading}
-            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-white hover:bg-[#f8fafc] text-[#0f172a] border border-[#d0d7de] font-semibold text-xs sm:text-sm rounded-lg shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-white hover:bg-[#f7f7f7] text-[#000000] border border-[#cccccc] font-semibold text-xs sm:text-sm rounded-lg shadow-xs transition-colors cursor-pointer disabled:opacity-50"
             title="Segarkan Data Rekap"
           >
             <svg
@@ -233,7 +233,7 @@ export default function FasilitatorRekapPage() {
             type="button"
             disabled={exporting || summaryList.length === 0}
             onClick={handleExportCSV}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#76b900] hover:bg-[#68a500] text-black font-bold text-xs sm:text-sm rounded-lg shadow-xs transition-all disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#76b900] hover:bg-[#5a8d00] text-black font-bold text-xs sm:text-sm rounded-lg shadow-xs transition-all disabled:opacity-50 cursor-pointer"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -246,12 +246,12 @@ export default function FasilitatorRekapPage() {
       </div>
 
       {/* ── Filter & Search Toolbar (Smooth Rounded-xl) ── */}
-      <div className="bg-white border border-[#e2e8f0] rounded-xl p-3.5 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <div className="bg-white border border-[#cccccc] rounded-xl p-3.5 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         {/* Left Filters */}
         <div className="flex flex-wrap items-center gap-3">
           {/* Periode Bulan */}
           <div className="flex items-center gap-2">
-            <label htmlFor="periode-bulan-input" className="text-xs font-semibold text-[#64748b] whitespace-nowrap">
+            <label htmlFor="periode-bulan-input" className="text-xs font-semibold text-[#5e5e5e] whitespace-nowrap">
               Bulan:
             </label>
             <input
@@ -259,20 +259,20 @@ export default function FasilitatorRekapPage() {
               type="month"
               value={filterBulan}
               onChange={(e) => setFilterBulan(e.target.value)}
-              className="h-9 px-3 bg-white border border-[#d0d7de] focus:border-[#76b900] rounded-lg text-xs font-medium text-[#0f172a] outline-none transition-colors"
+              className="h-9 px-3 bg-white border border-[#cccccc] focus:border-[#76b900] rounded-lg text-xs font-medium text-[#000000] outline-none transition-colors"
             />
           </div>
 
           {/* Sesi Presensi */}
           <div className="flex items-center gap-2">
-            <label htmlFor="filter-sesi-select" className="text-xs font-semibold text-[#64748b] whitespace-nowrap">
+            <label htmlFor="filter-sesi-select" className="text-xs font-semibold text-[#5e5e5e] whitespace-nowrap">
               Sesi:
             </label>
             <select
               id="filter-sesi-select"
               value={filterSesi}
               onChange={(e) => setFilterSesi(e.target.value)}
-              className="h-9 px-3 bg-white border border-[#d0d7de] focus:border-[#76b900] rounded-lg text-xs font-medium text-[#0f172a] outline-none cursor-pointer transition-colors"
+              className="h-9 px-3 bg-white border border-[#cccccc] focus:border-[#76b900] rounded-lg text-xs font-medium text-[#000000] outline-none cursor-pointer transition-colors"
             >
               <option value="all">Semua Sesi</option>
               <option value="subuh">Pagi (Subuh)</option>
@@ -283,14 +283,14 @@ export default function FasilitatorRekapPage() {
 
           {/* Filter Kategori Performa */}
           <div className="flex items-center gap-2">
-            <label htmlFor="filter-kategori-select" className="text-xs font-semibold text-[#64748b] whitespace-nowrap">
+            <label htmlFor="filter-kategori-select" className="text-xs font-semibold text-[#5e5e5e] whitespace-nowrap">
               Status Disiplin:
             </label>
             <select
               id="filter-kategori-select"
               value={filterKategori}
               onChange={(e) => setFilterKategori(e.target.value)}
-              className="h-9 px-3 bg-white border border-[#d0d7de] focus:border-[#76b900] rounded-lg text-xs font-medium text-[#0f172a] outline-none cursor-pointer transition-colors"
+              className="h-9 px-3 bg-white border border-[#cccccc] focus:border-[#76b900] rounded-lg text-xs font-medium text-[#000000] outline-none cursor-pointer transition-colors"
             >
               <option value="all">Semua Mahasiswa</option>
               <option value="baik">Sangat Baik (≥85%)</option>
@@ -308,9 +308,9 @@ export default function FasilitatorRekapPage() {
               placeholder="Cari nama, NIM, atau kamar..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-9 pl-8 pr-7 bg-white border border-[#d0d7de] focus:border-[#76b900] rounded-lg text-xs text-[#0f172a] placeholder:text-[#94a3b8] outline-none transition-colors"
+              className="w-full h-9 pl-8 pr-7 bg-white border border-[#cccccc] focus:border-[#76b900] rounded-lg text-xs text-[#000000] placeholder:text-[#757575] outline-none transition-colors"
             />
-            <div className="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-[#94a3b8]">
+            <div className="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-[#757575]">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="11" cy="11" r="8" />
                 <line x1="21" y1="21" x2="16.65" y2="16.65" />
@@ -320,14 +320,14 @@ export default function FasilitatorRekapPage() {
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="absolute inset-y-0 right-0 pr-2.5 flex items-center text-[#94a3b8] hover:text-[#0f172a] text-xs cursor-pointer"
+                className="absolute inset-y-0 right-0 pr-2.5 flex items-center text-[#757575] hover:text-[#000000] text-xs cursor-pointer"
               >
                 ✕
               </button>
             )}
           </div>
 
-          <span className="text-xs text-[#64748b] px-2.5 py-1.5 bg-[#f8fafc] border border-[#e2e8f0] rounded-full whitespace-nowrap font-medium">
+          <span className="text-xs text-[#5e5e5e] px-2.5 py-1.5 bg-[#f7f7f7] border border-[#cccccc] rounded-full whitespace-nowrap font-medium">
             <strong>{filtered.length}</strong> mahasiswa
           </span>
         </div>
@@ -336,25 +336,25 @@ export default function FasilitatorRekapPage() {
       {/* ── Table Section: Clean, Rounded & High-Density Data Grid ── */}
       <div className="w-full flex-1">
         {loading ? (
-          <div className="bg-white border border-[#e2e8f0] rounded-xl p-12 text-center shadow-xs">
+          <div className="bg-white border border-[#cccccc] rounded-xl p-12 text-center shadow-xs">
             <div className="w-6 h-6 border-2 border-[#76b900] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-            <p className="text-xs sm:text-sm text-[#64748b] font-medium">
+            <p className="text-xs sm:text-sm text-[#5e5e5e] font-medium">
               Memuat rekap kehadiran {gedung?.nama_gedung || ""}...
             </p>
           </div>
         ) : summaryList.length === 0 ? (
           /* Empty State jika belum ada mahasiswa di gedung ini */
-          <div className="bg-white border border-[#e2e8f0] rounded-xl p-12 text-center shadow-xs">
-            <p className="text-sm font-semibold text-[#0f172a]">Belum Ada Mahasiswa Terdaftar</p>
-            <p className="text-xs text-[#64748b] mt-1">
+          <div className="bg-white border border-[#cccccc] rounded-xl p-12 text-center shadow-xs">
+            <p className="text-sm font-semibold text-[#000000]">Belum Ada Mahasiswa Terdaftar</p>
+            <p className="text-xs text-[#5e5e5e] mt-1">
               Tidak ada data mahasiswa pada gedung binaan Anda.
             </p>
           </div>
         ) : filtered.length === 0 ? (
           /* Empty filter match */
-          <div className="bg-white border border-[#e2e8f0] rounded-xl p-12 text-center shadow-xs">
-            <p className="text-sm font-semibold text-[#0f172a]">Hasil Pencarian Tidak Ditemukan</p>
-            <p className="text-xs text-[#64748b] mt-1">
+          <div className="bg-white border border-[#cccccc] rounded-xl p-12 text-center shadow-xs">
+            <p className="text-sm font-semibold text-[#000000]">Hasil Pencarian Tidak Ditemukan</p>
+            <p className="text-xs text-[#5e5e5e] mt-1">
               Tidak ada mahasiswa yang cocok dengan kriteria &quot;{searchQuery}&quot; atau filter disiplin terpilih.
             </p>
             <button
@@ -363,18 +363,18 @@ export default function FasilitatorRekapPage() {
                 setSearchQuery("");
                 setFilterKategori("all");
               }}
-              className="mt-3 text-xs text-[#166534] font-semibold underline cursor-pointer"
+              className="mt-3 text-xs text-[#000000] font-semibold underline cursor-pointer"
             >
               Reset Filter & Pencarian
             </button>
           </div>
         ) : (
-          <div className="bg-white border border-[#e2e8f0] rounded-xl overflow-hidden shadow-xs">
+          <div className="bg-white border border-[#cccccc] rounded-xl overflow-hidden shadow-xs">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#f8fafc] text-[#0f172a] border-b border-[#e2e8f0] font-semibold text-xs tracking-wide">
+                <thead className="bg-[#f7f7f7] text-[#000000] border-b border-[#cccccc] font-semibold text-xs tracking-wide">
                   <tr>
-                    <th className="px-5 py-3.5 w-12 text-center text-[#64748b]">No</th>
+                    <th className="px-5 py-3.5 w-12 text-center text-[#5e5e5e]">No</th>
                     <th className="px-5 py-3.5">Mahasiswa</th>
                     <th className="px-5 py-3.5">Kamar</th>
                     <th className="px-5 py-3.5 text-center">Hadir</th>
@@ -385,60 +385,60 @@ export default function FasilitatorRekapPage() {
                     <th className="px-5 py-3.5 text-right">Persentase</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#f1f5f9] bg-white">
+                <tbody className="divide-y divide-[#f7f7f7] bg-white">
                   {filtered.map((item, idx) => (
                     <tr
                       key={item.nim}
-                      className="hover:bg-[#f8fafc] transition-colors"
+                      className="hover:bg-[#f7f7f7] transition-colors"
                     >
                       {/* Nomor Urut */}
-                      <td className="px-5 py-3.5 text-center font-mono text-[#94a3b8]">
+                      <td className="px-5 py-3.5 text-center font-mono text-[#757575]">
                         {idx + 1}
                       </td>
 
                       {/* Mahasiswa Info */}
                       <td className="px-5 py-3.5">
-                        <span className="font-semibold text-[#0f172a] block">
+                        <span className="font-semibold text-[#000000] block">
                           {item.nama}
                         </span>
-                        <span className="text-[11px] font-mono text-[#64748b]">{item.nim}</span>
+                        <span className="text-[11px] font-mono text-[#5e5e5e]">{item.nim}</span>
                       </td>
 
                       {/* Nomor Kamar */}
-                      <td className="px-5 py-3.5 text-[#334155] font-medium">
+                      <td className="px-5 py-3.5 text-[#1a1a1a] font-medium">
                         Kamar {item.kamar || "-"}
                       </td>
 
                       {/* Hadir */}
                       <td className="px-5 py-3.5 text-center">
-                        <span className="font-mono font-semibold text-[#166534] bg-[#f0fdf4] px-2.5 py-0.5 rounded-full border border-[#bbf7d0]">
+                        <span className="font-mono font-semibold text-[#000000] bg-[#f4f9eb] px-2.5 py-0.5 rounded-full border border-[#b8e667]">
                           {item.hadir}
                         </span>
                       </td>
 
                       {/* Terlambat */}
                       <td className="px-5 py-3.5 text-center">
-                        <span className="font-mono font-semibold text-[#b45309] bg-[#fffbeb] px-2.5 py-0.5 rounded-full border border-[#fde68a]">
+                        <span className="font-mono font-semibold text-[#df6500] bg-[#fffbeb] px-2.5 py-0.5 rounded-full border border-[#fde68a]">
                           {item.terlambat}
                         </span>
                       </td>
 
                       {/* Izin / Sakit */}
                       <td className="px-5 py-3.5 text-center">
-                        <span className="font-mono font-semibold text-[#1d4ed8] bg-[#eff6ff] px-2.5 py-0.5 rounded-full border border-[#bfdbfe]">
+                        <span className="font-mono font-semibold text-[#df6500] bg-[#fffbeb] px-2.5 py-0.5 rounded-full border border-[#fde68a]">
                           {item.izin + item.sakit}
                         </span>
                       </td>
 
                       {/* Alfa */}
                       <td className="px-5 py-3.5 text-center">
-                        <span className="font-mono font-semibold text-[#be123c] bg-[#fff1f2] px-2.5 py-0.5 rounded-full border border-[#fecdd3]">
+                        <span className="font-mono font-semibold text-[#e52020] bg-[#fff1f2] px-2.5 py-0.5 rounded-full border border-[#fecaca]">
                           {item.alfa}
                         </span>
                       </td>
 
                       {/* Total Sesi */}
-                      <td className="px-5 py-3.5 text-center font-mono font-medium text-[#475569]">
+                      <td className="px-5 py-3.5 text-center font-mono font-medium text-[#5e5e5e]">
                         {item.total}
                       </td>
 
@@ -447,10 +447,10 @@ export default function FasilitatorRekapPage() {
                         <span
                           className={`inline-block px-2.5 py-1 text-xs font-semibold rounded-full border ${
                             item.persentase >= 85
-                              ? "bg-[#ecfdf5] text-[#166534] border-[#a7f3d0]"
+                              ? "bg-[#f4f9eb] text-[#000000] border-[#b8e667]"
                               : item.persentase >= 75
-                              ? "bg-[#fffbeb] text-[#b45309] border-[#fde68a]"
-                              : "bg-[#fff1f2] text-[#be123c] border-[#fecdd3]"
+                              ? "bg-[#fffbeb] text-[#df6500] border-[#fde68a]"
+                              : "bg-[#fff1f2] text-[#e52020] border-[#fecaca]"
                           }`}
                         >
                           {item.persentase}%
@@ -463,19 +463,19 @@ export default function FasilitatorRekapPage() {
             </div>
 
             {/* Table Footer Summary */}
-            <div className="p-4 border-t border-[#e2e8f0] bg-[#f8fafc] flex flex-wrap items-center justify-between text-xs text-[#64748b] gap-2">
+            <div className="p-4 border-t border-[#cccccc] bg-[#f7f7f7] flex flex-wrap items-center justify-between text-xs text-[#5e5e5e] gap-2">
               <div>
                 Menampilkan <strong>{filtered.length}</strong> mahasiswa pada {gedung?.nama_gedung || "Gedung Asrama"}
               </div>
               <div className="flex items-center gap-4 text-[11px]">
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#166534]" /> Sangat Baik (≥85%)
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#000000]" /> Sangat Baik (≥85%)
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#b45309]" /> Cukup (75-84%)
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#df6500]" /> Cukup (75-84%)
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#be123c]" /> Pembinaan (&lt;75%)
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#e52020]" /> Pembinaan (&lt;75%)
                 </span>
               </div>
             </div>
