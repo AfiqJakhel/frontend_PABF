@@ -77,20 +77,15 @@ export default function LogoutConfirmModal({
         }
       }}
     >
-      {/* ── Modal Card (DESIGN.md: 2px radius, hairline border #cccccc, flat canvas #ffffff) ── */}
-      <div className="relative w-full max-w-md bg-white border border-[#cccccc] rounded-[2px] shadow-sm">
-        {/* Signature DESIGN.md: 12x12px solid NVIDIA Green (#76b900) corner square */}
-        <div
-          className="absolute -top-[1px] -left-[1px] w-[12px] h-[12px] bg-[#76b900] z-20"
-          aria-hidden="true"
-        />
+      {/* ── Modal Card (Modern rounded-xl, hairline border #cccccc, flat canvas #ffffff) ── */}
+      <div className="relative w-full max-w-md bg-white border border-[#cccccc] rounded-xl overflow-hidden shadow-lg">
 
         {/* Dismiss Button */}
         <button
           type="button"
           onClick={onClose}
           disabled={isLoading}
-          className="absolute top-3.5 right-3.5 w-8 h-8 flex items-center justify-center border border-transparent hover:border-[#cccccc] hover:bg-[#f7f7f7] text-[#757575] hover:text-[#000000] rounded-[2px] transition-colors focus:outline-none disabled:opacity-50"
+          className="absolute top-3.5 right-3.5 w-8 h-8 flex items-center justify-center border border-transparent hover:border-[#cccccc] hover:bg-[#f7f7f7] text-[#757575] hover:text-[#000000] rounded-lg transition-colors focus:outline-none disabled:opacity-50 cursor-pointer"
           aria-label="Tutup dialog"
         >
           <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -117,10 +112,10 @@ export default function LogoutConfirmModal({
             </h2>
           </div>
 
-          {/* Account Detail Panel (DESIGN.md: surface-soft #f7f7f7, hairline border #cccccc, 2px radius) */}
-          <div className="mt-4 p-3.5 bg-[#f7f7f7] border border-[#cccccc] rounded-[2px] flex items-center justify-between gap-3">
+          {/* Account Detail Panel */}
+          <div className="mt-4 p-3.5 bg-[#f7f7f7] border border-[#cccccc] rounded-lg flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 shrink-0 bg-[#000000] text-[#76b900] font-bold text-xs flex items-center justify-center rounded-[2px] border border-[#1a1a1a]">
+              <div className="w-10 h-10 shrink-0 bg-[#000000] text-[#76b900] font-bold text-xs flex items-center justify-center rounded-lg border border-[#1a1a1a]">
                 {initials || (isFasil ? "FS" : "MHS")}
               </div>
               <div className="min-w-0">
@@ -135,13 +130,13 @@ export default function LogoutConfirmModal({
               </div>
             </div>
 
-            <span className="shrink-0 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-white text-[#1a1a1a] border border-[#cccccc] rounded-[2px]">
+            <span className="shrink-0 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-white text-[#1a1a1a] border border-[#cccccc] rounded-full">
               {isFasil ? "Fasilitator" : "Mahasiswa"}
             </span>
           </div>
 
-          {/* Security Callout (DESIGN.md: 2px radius, hairline rule, flat text) */}
-          <div className="mt-3.5 p-3 bg-[#f7f7f7] border-l-4 border-l-[#76b900] border-y border-r border-[#cccccc] rounded-[2px] flex items-start gap-2.5 text-xs text-[#1a1a1a] leading-relaxed">
+          {/* Security Callout */}
+          <div className="mt-3.5 p-3 bg-[#f7f7f7] border-l-4 border-l-[#76b900] border-y border-r border-[#cccccc] rounded-lg flex items-start gap-2.5 text-xs text-[#1a1a1a] leading-relaxed">
             <svg
               className="w-4 h-4 shrink-0 text-[#76b900] mt-0.5"
               viewBox="0 0 24 24"
@@ -158,21 +153,21 @@ export default function LogoutConfirmModal({
           </div>
         </div>
 
-        {/* Action Buttons Strip (DESIGN.md: surface-soft #f7f7f7, border-t #cccccc, 44px buttons) */}
+        {/* Action Buttons Strip */}
         <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-3 bg-[#f7f7f7] border-t border-[#cccccc] px-6 py-4">
           <button
             type="button"
             onClick={onClose}
             disabled={isLoading}
-            className="w-full sm:w-auto h-[44px] px-5 bg-white hover:bg-[#f0f0f0] active:bg-[#e5e5e5] text-[#000000] border border-[#cccccc] rounded-[2px] text-xs font-bold uppercase tracking-wider transition-colors disabled:opacity-50 cursor-pointer"
+            className="w-full sm:w-auto h-[42px] px-5 bg-white hover:bg-[#f0f0f0] active:bg-[#e5e5e5] text-[#000000] border border-[#cccccc] rounded-lg text-xs font-bold uppercase tracking-wider transition-colors disabled:opacity-50 cursor-pointer"
           >
-            Stay
+            Batal
           </button>
           <button
             type="button"
             onClick={onConfirm}
             disabled={isLoading}
-            className="w-full sm:w-auto h-[44px] px-6 bg-[#000000] hover:bg-[#e52020] active:bg-[#650b0b] text-white border border-transparent rounded-[2px] text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+            className="w-full sm:w-auto h-[42px] px-6 bg-[#000000] hover:bg-[#e52020] active:bg-[#650b0b] text-white border border-transparent rounded-lg text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
           >
             {isLoading ? (
               <>

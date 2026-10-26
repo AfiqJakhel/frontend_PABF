@@ -49,14 +49,14 @@ export default function Navbar({ onToggleMobileMenu }: NavbarProps) {
   }, []);
 
   return (
-    <header className="h-16 bg-white border-b border-[#E2E8F0] px-4 sm:px-6 lg:px-8 flex items-center justify-between sticky top-0 z-20">
+    <header className="h-16 bg-white border-b border-[#cccccc] px-4 sm:px-6 lg:px-8 flex items-center justify-between sticky top-0 z-20">
       {/* Left: Mobile Toggle & Page Context */}
       <div className="flex items-center gap-3">
         {/* Mobile menu button */}
         <button
           type="button"
           onClick={onToggleMobileMenu}
-          className="lg:hidden p-2 rounded-lg text-[#3F493F] hover:bg-[#F8FAFC] transition-colors cursor-pointer"
+          className="lg:hidden p-2 rounded-lg text-[#1a1a1a] hover:bg-[#f7f7f7] transition-colors cursor-pointer"
           aria-label="Buka Menu"
         >
           <svg
@@ -75,7 +75,7 @@ export default function Navbar({ onToggleMobileMenu }: NavbarProps) {
         </button>
 
         <div className="flex items-center gap-2.5">
-          <span className="text-base sm:text-lg font-bold text-[#131B2E] tracking-tight">
+          <span className="text-base sm:text-lg font-bold text-[#000000] tracking-tight">
             {pageTitle}
           </span>
         </div>
@@ -83,9 +83,9 @@ export default function Navbar({ onToggleMobileMenu }: NavbarProps) {
 
       {/* Right: Realtime Clock with Functional Icon */}
       <div className="flex items-center">
-        <div className="flex items-center gap-2 text-xs sm:text-sm font-mono font-medium text-[#3F493F]">
+        <div className="flex items-center gap-2 text-xs sm:text-sm font-mono font-medium text-[#5e5e5e]">
           <svg
-            className="w-4 h-4 text-[#00652C] shrink-0"
+            className="w-4 h-4 text-[#76b900] shrink-0"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"

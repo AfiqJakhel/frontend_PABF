@@ -315,7 +315,7 @@ export default function Sidebar({ onCloseMobile }: SidebarProps) {
             <div className={`sidebar-avatar ${role === "fasilitator" ? "sidebar-avatar--fasilitator" : ""} transition-transform group-hover:scale-105`}>
               {initials || (role === "fasilitator" ? "FS" : "MHS")}
             </div>
-            <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0B2115]" />
+            <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-[#76b900] ring-2 ring-[#1a1a1a]" />
           </div>
           <span className="min-w-0 flex-1">
             <span className="block truncate font-sans text-xs font-semibold text-white tracking-tight">
@@ -342,18 +342,18 @@ export default function Sidebar({ onCloseMobile }: SidebarProps) {
 
         {showProfileMenu && (
           <div
-            className="absolute bottom-[80px] left-0 right-0 z-40 overflow-hidden rounded-2xl border border-white/15 bg-[#0B2115]/95 p-1.5 shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-bottom-2 duration-150"
+            className="absolute bottom-[80px] left-0 right-0 z-40 overflow-hidden rounded-xl border border-white/15 bg-[#1a1a1a]/95 p-1.5 shadow-2xl backdrop-blur-xl animate-in fade-in duration-150"
             role="menu"
           >
             {/* Popover Mini Profile Header */}
             <div className="flex items-center justify-between border-b border-white/10 px-3 py-2.5 mb-1">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#A0ABA0]">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#cccccc]">
                 Akun SIMAS
               </span>
               <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold border ${
                 role === "fasilitator"
-                  ? "bg-blue-500/20 text-blue-300 border-blue-400/30"
-                  : "bg-emerald-500/20 text-emerald-300 border-emerald-400/30"
+                  ? "bg-white/10 text-white border-white/20"
+                  : "bg-[#76b900]/20 text-[#76b900] border-[#76b900]/30"
               }`}>
                 {role === "fasilitator" ? "Fasilitator" : "Mahasiswa"}
               </span>
@@ -362,7 +362,7 @@ export default function Sidebar({ onCloseMobile }: SidebarProps) {
             <Link
               href={role === "fasilitator" ? "/fasilitator/dashboard" : "/mahasiswa/dashboard"}
               onClick={() => setShowProfileMenu(false)}
-              className="flex min-h-10 items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-[#E6E9E7] transition-all hover:bg-white/10 hover:text-white"
+              className="flex min-h-10 items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-[#cccccc] transition-all hover:bg-white/10 hover:text-white"
               role="menuitem"
             >
               <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/10 text-white">
@@ -381,10 +381,10 @@ export default function Sidebar({ onCloseMobile }: SidebarProps) {
                 setShowProfileMenu(false);
                 setShowLogoutDialog(true);
               }}
-              className="flex min-h-10 w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-rose-300 transition-all hover:bg-rose-500/15 hover:text-rose-200"
+              className="flex min-h-10 w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs font-semibold text-[#fca5a5] transition-all hover:bg-[#e52020]/20 hover:text-white cursor-pointer"
               role="menuitem"
             >
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-500/20 text-rose-300">
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#e52020]/20 text-[#fca5a5]">
                 <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
                   <polyline points="16 17 21 12 16 7" />

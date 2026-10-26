@@ -257,9 +257,9 @@ export default function NvidiaDatePicker({
         onClick={() => {
           if (!disabled) setIsOpen(!isOpen);
         }}
-        className={`w-full h-11 px-3.5 bg-white border rounded-[2px] flex items-center justify-between cursor-pointer transition-colors ${
+        className={`w-full h-11 px-3.5 bg-white border rounded-lg flex items-center justify-between cursor-pointer transition-colors ${
           disabled
-            ? "bg-[#f7f7f7] border-[#cccccc] cursor-not-allowed opacity-60 text-[#a7a7a7]"
+            ? "bg-[#f7f7f7] border-[#cccccc] cursor-not-allowed opacity-60 text-[#757575]"
             : isOpen
             ? "border-2 border-[#76b900]"
             : error
@@ -286,7 +286,7 @@ export default function NvidiaDatePicker({
           <span
             className={`text-sm truncate select-none ${
               formattedDisplayValue
-                ? "font-semibold text-[#111111]"
+                ? "font-semibold text-[#000000]"
                 : "text-[#757575] font-normal"
             }`}
           >
@@ -303,7 +303,7 @@ export default function NvidiaDatePicker({
                 onChange("");
               }}
               title="Hapus tanggal"
-              className="w-5 h-5 rounded-[2px] flex items-center justify-center text-[#757575] hover:text-[#000000] hover:bg-[#f7f7f7] text-xs transition-colors"
+              className="w-5 h-5 rounded-md flex items-center justify-center text-[#757575] hover:text-[#000000] hover:bg-[#f7f7f7] text-xs transition-colors"
             >
               ✕
             </button>
@@ -331,11 +331,9 @@ export default function NvidiaDatePicker({
       )}
       {error && <p className="text-[11px] text-[#e52020] font-medium mt-1">{error}</p>}
 
-      {/* Popover Kalender NVIDIA */}
+      {/* Popover Kalender */}
       {isOpen && (
-        <div className="absolute left-0 mt-1 w-72 sm:w-80 bg-white border border-[#cccccc] rounded-[2px] p-3.5 z-50 shadow-[0_4px_16px_rgba(0,0,0,0.12)] animate-in fade-in zoom-in-95 duration-100">
-          {/* NVIDIA Signature Corner Square */}
-          <div className="absolute top-0 right-0 w-2.5 h-2.5 bg-[#76b900]" />
+        <div className="absolute left-0 mt-1 w-72 sm:w-80 bg-white border border-[#cccccc] rounded-xl p-3.5 z-50 shadow-lg animate-in fade-in zoom-in-95 duration-100">
 
           {/* Header Kalender: Bulan, Tahun, dan Tombol Navigasi */}
           <div className="flex items-center justify-between pb-3 mb-2.5 border-b border-[#cccccc]">
@@ -350,7 +348,7 @@ export default function NvidiaDatePicker({
                 type="button"
                 onClick={handlePrevMonth}
                 title="Bulan sebelumnya"
-                className="w-7 h-7 flex items-center justify-center rounded-[2px] border border-[#cccccc] bg-white text-[#111111] hover:bg-[#f7f7f7] hover:border-[#76b900] transition-colors"
+                className="w-7 h-7 flex items-center justify-center rounded-lg border border-[#cccccc] bg-white text-[#000000] hover:bg-[#f7f7f7] hover:border-[#76b900] transition-colors cursor-pointer"
               >
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
@@ -360,7 +358,7 @@ export default function NvidiaDatePicker({
                 type="button"
                 onClick={handleNextMonth}
                 title="Bulan berikutnya"
-                className="w-7 h-7 flex items-center justify-center rounded-[2px] border border-[#cccccc] bg-white text-[#111111] hover:bg-[#f7f7f7] hover:border-[#76b900] transition-colors"
+                className="w-7 h-7 flex items-center justify-center rounded-lg border border-[#cccccc] bg-white text-[#000000] hover:bg-[#f7f7f7] hover:border-[#76b900] transition-colors cursor-pointer"
               >
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
@@ -388,7 +386,7 @@ export default function NvidiaDatePicker({
                 return (
                   <div
                     key={idx}
-                    className="h-8 flex items-center justify-center text-xs text-[#a7a7a7] cursor-not-allowed select-none rounded-[2px] bg-transparent"
+                    className="h-8 flex items-center justify-center text-xs text-[#cccccc] cursor-not-allowed select-none rounded-md bg-transparent"
                     title="Tanggal di luar batas izin"
                   >
                     {item.dayNumber}
@@ -402,7 +400,7 @@ export default function NvidiaDatePicker({
                     key={idx}
                     type="button"
                     onClick={() => handleSelectDate(item.dateStr)}
-                    className="h-8 flex items-center justify-center text-xs font-bold bg-[#76b900] text-black rounded-[2px] transition-transform active:scale-95 shadow-xs"
+                    className="h-8 flex items-center justify-center text-xs font-bold bg-[#76b900] text-black rounded-md transition-transform active:scale-95 shadow-xs cursor-pointer"
                   >
                     {item.dayNumber}
                   </button>
@@ -414,12 +412,12 @@ export default function NvidiaDatePicker({
                   key={idx}
                   type="button"
                   onClick={() => handleSelectDate(item.dateStr)}
-                  className={`h-8 flex items-center justify-center text-xs rounded-[2px] transition-colors border ${
+                  className={`h-8 flex items-center justify-center text-xs rounded-md transition-colors border cursor-pointer ${
                     item.isToday
-                      ? "border-[#76b900] font-bold text-[#111111] bg-[#f4faea]"
+                      ? "border-[#76b900] font-bold text-[#000000] bg-[#f4f9eb]"
                       : item.isCurrentMonth
                       ? "border-transparent text-[#1a1a1a] hover:bg-[#f7f7f7] hover:border-[#cccccc]"
-                      : "border-transparent text-[#898989] hover:bg-[#f7f7f7]"
+                      : "border-transparent text-[#757575] hover:bg-[#f7f7f7]"
                   }`}
                 >
                   {item.dayNumber}
@@ -435,10 +433,10 @@ export default function NvidiaDatePicker({
                 type="button"
                 disabled={isTodayDisabled}
                 onClick={() => handleSelectDate(todayStr)}
-                className={`px-2 py-1 text-[11px] font-bold rounded-[2px] border transition-colors ${
+                className={`px-2 py-1 text-[11px] font-bold rounded-lg border transition-colors ${
                   isTodayDisabled
-                    ? "border-transparent text-[#a7a7a7] cursor-not-allowed"
-                    : "border-[#cccccc] bg-white text-[#111111] hover:border-[#76b900] hover:bg-[#f4faea]"
+                    ? "border-transparent text-[#cccccc] cursor-not-allowed"
+                    : "border-[#cccccc] bg-white text-[#000000] hover:border-[#76b900] hover:bg-[#f4f9eb] cursor-pointer"
                 }`}
               >
                 Hari Ini
@@ -447,10 +445,10 @@ export default function NvidiaDatePicker({
                 type="button"
                 disabled={isTomorrowDisabled}
                 onClick={() => handleSelectDate(tomorrowStr)}
-                className={`px-2 py-1 text-[11px] font-bold rounded-[2px] border transition-colors ${
+                className={`px-2 py-1 text-[11px] font-bold rounded-lg border transition-colors ${
                   isTomorrowDisabled
-                    ? "border-transparent text-[#a7a7a7] cursor-not-allowed"
-                    : "border-[#cccccc] bg-white text-[#111111] hover:border-[#76b900] hover:bg-[#f4faea]"
+                    ? "border-transparent text-[#cccccc] cursor-not-allowed"
+                    : "border-[#cccccc] bg-white text-[#000000] hover:border-[#76b900] hover:bg-[#f4f9eb] cursor-pointer"
                 }`}
               >
                 Besok
@@ -459,7 +457,7 @@ export default function NvidiaDatePicker({
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="text-[11px] font-bold text-[#757575] hover:text-[#000000] px-2 py-1"
+              className="text-[11px] font-bold text-[#757575] hover:text-[#000000] px-2 py-1 rounded-lg cursor-pointer"
             >
               Tutup
             </button>

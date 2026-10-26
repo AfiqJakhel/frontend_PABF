@@ -12,7 +12,7 @@ export default function DashboardLayout({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex bg-[#F2F4F2]">
+    <div className="min-h-screen flex bg-[#f7f7f7]">
       {/* Desktop Sidebar (Fixed 288px per Figma spec) */}
       <div className="hidden lg:block fixed inset-y-0 left-0 z-30 w-[288px]">
         <Sidebar />
@@ -22,13 +22,13 @@ export default function DashboardLayout({
       {mobileMenuOpen && (
         <div
           onClick={() => setMobileMenuOpen(false)}
-          className="fixed inset-0 bg-black/50 backdrop-blur-xs z-40 lg:hidden"
+          className="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 lg:hidden"
         />
       )}
 
       {/* Mobile Drawer Sidebar */}
       <div
-        className={`fixed inset-y-0 left-0 z-50 w-[288px] bg-[#2E3130] transition-transform duration-300 ease-in-out lg:hidden ${
+        className={`fixed inset-y-0 left-0 z-50 w-[288px] bg-[#1a1a1a] transition-transform duration-300 ease-in-out lg:hidden ${
           mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
