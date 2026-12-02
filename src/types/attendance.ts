@@ -20,7 +20,7 @@ export interface AttendanceRecord {
   accuracy?: number | null;
   area_absensi_id?: number | null;
   status: AttendanceStatus;
-  foto_wajah?: string | null;
+  foto_url?: string | null;
   keterangan?: string | null;
 }
 
@@ -62,8 +62,7 @@ export interface SubmitAbsensiResponseData {
   tanggal?: string;
   sesi: string;
   area_nama: string;
-  foto_wajah?: string;
-  foto_url?: string;
+  foto_url?: string | null;
   accuracy?: number | null;
   location_valid: boolean;
   keterangan?: string | null;

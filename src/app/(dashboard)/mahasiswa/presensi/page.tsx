@@ -35,7 +35,7 @@ export default function MahasiswaPresensiPage() {
   const [sesiList, setSesiList] = useState<SesiDetail[]>([]);
   const [isLoadingSesi, setIsLoadingSesi] = useState<boolean>(true);
   const [serverTimeOffset, setServerTimeOffset] = useState<number>(0);
-  const [currentTick, setCurrentTick] = useState<number>(Date.now());
+  const [currentTick, setCurrentTick] = useState<number>(() => Date.now());
 
   // Geofence polygon state
   const [isInsideGeofence, setIsInsideGeofence] = useState<boolean | null>(null);

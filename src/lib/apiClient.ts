@@ -7,11 +7,7 @@
  * - Melempar Error dengan message dari response JSON (field `message`)
  */
 
-export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL ||
-  (typeof window !== "undefined" && window.location.port === "3000"
-    ? "http://127.0.0.1:5000"
-    : "");
+export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 
 type RequestOptions = Omit<RequestInit, "body"> & {
   body?: Record<string, unknown> | FormData | null;
@@ -67,6 +63,7 @@ async function apiClient<T = unknown>(
 
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
     ...options,
+    credentials: "include",
     headers,
     body,
   });

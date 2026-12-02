@@ -15,7 +15,6 @@ interface PresensiVerifikasiItem {
   tanggal: string;
   waktu: string | null;
   status: string; // 'hadir' | 'terlambat' | 'alfa' | 'izin' | 'sakit' | 'belum_absen'
-  foto_wajah?: string | null;
   foto_url?: string | null;
   latitude?: number | null;
   longitude?: number | null;
@@ -280,8 +279,7 @@ export default function FasilitatorVerifikasiPage() {
     setRejectReason("");
   };
 
-  const getPhotoUrl = (item: PresensiVerifikasiItem) =>
-    item.foto_wajah ? `${API_BASE_URL}/uploads/${item.foto_wajah}` : null;
+  const getPhotoUrl = (item: PresensiVerifikasiItem) => item.foto_url ?? null;
 
   const getCleanNote = (item: PresensiVerifikasiItem) =>
     item.keterangan
