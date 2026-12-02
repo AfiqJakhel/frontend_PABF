@@ -61,7 +61,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem("access_token", accessToken);
       localStorage.setItem("user", JSON.stringify(userData));
 
-      if (userData.role === "fasil" || userData.role === "admin") {
+      if (userData.role === "admin") {
+        router.push("/admin/dashboard");
+      } else if (userData.role === "fasil") {
         router.push("/fasilitator/dashboard");
       } else {
         router.push("/mahasiswa/dashboard");
