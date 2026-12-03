@@ -27,7 +27,10 @@ interface StoredUser {
 export default function Sidebar({ onCloseMobile }: SidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const role = pathname.startsWith("/fasilitator") ? "fasilitator" : "mahasiswa";
+  const role =
+    pathname.startsWith("/fasilitator") || pathname.startsWith("/admin")
+      ? "fasilitator"
+      : "mahasiswa";
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showLogoutDialog, setShowLogoutDialog] = useState(false);
   const [storedUser, setStoredUser] = useState<StoredUser | null>(null);
@@ -107,11 +110,19 @@ export default function Sidebar({ onCloseMobile }: SidebarProps) {
     },
   ];
 
+  const isAdmin = storedUser?.role === "admin";
+  const basePath = isAdmin ? "/admin" : "/fasilitator";
+  const dashboardHref = isAdmin
+    ? "/admin/dashboard"
+    : role === "fasilitator"
+    ? "/fasilitator/dashboard"
+    : "/mahasiswa/dashboard";
+
   // Fasilitator Menu according to PRD (FR-04, FR-05, FR-06/10, FR-08)
   const fasilitatorMenus: MenuItem[] = [
     {
       name: "Dashboard",
-      href: "/fasilitator/dashboard",
+      href: dashboardHref,
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <rect x="3" y="3" width="7" height="7" />
@@ -123,7 +134,7 @@ export default function Sidebar({ onCloseMobile }: SidebarProps) {
     },
     {
       name: "Verifikasi Presensi",
-      href: "/fasilitator/verifikasi",
+      href: `${basePath}/verifikasi`,
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
@@ -133,7 +144,7 @@ export default function Sidebar({ onCloseMobile }: SidebarProps) {
     },
     {
       name: "Perizinan",
-      href: "/fasilitator/izin",
+      href: `${basePath}/izin`,
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -146,7 +157,7 @@ export default function Sidebar({ onCloseMobile }: SidebarProps) {
     },
     {
       name: "Jadwal Kegiatan",
-      href: "/fasilitator/jadwal",
+      href: `${basePath}/jadwal`,
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
@@ -158,7 +169,7 @@ export default function Sidebar({ onCloseMobile }: SidebarProps) {
     },
     {
       name: "Rekap & Laporan",
-      href: "/fasilitator/rekap",
+      href: `${basePath}/rekap`,
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -171,7 +182,7 @@ export default function Sidebar({ onCloseMobile }: SidebarProps) {
     },
     {
       name: "Data Mahasiswa",
-      href: "/fasilitator/mahasiswa",
+      href: `${basePath}/mahasiswa`,
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -183,7 +194,7 @@ export default function Sidebar({ onCloseMobile }: SidebarProps) {
     },
     {
       name: "Area Absensi",
-      href: "/fasilitator/area-absensi",
+      href: `${basePath}/area-absensi`,
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
@@ -194,7 +205,7 @@ export default function Sidebar({ onCloseMobile }: SidebarProps) {
     },
     {
       name: "Manajemen Pengguna",
-      href: "/fasilitator/pengguna",
+      href: `${basePath}/pengguna`,
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
@@ -355,12 +366,12 @@ export default function Sidebar({ onCloseMobile }: SidebarProps) {
                   ? "bg-blue-500/20 text-blue-300 border-blue-400/30"
                   : "bg-emerald-500/20 text-emerald-300 border-emerald-400/30"
               }`}>
-                {role === "fasilitator" ? "Fasilitator" : "Mahasiswa"}
+                {isAdmin ? "Administrator" : role === "fasilitator" ? "Fasilitator" : "Mahasiswa"}
               </span>
             </div>
 
             <Link
-              href={role === "fasilitator" ? "/fasilitator/dashboard" : "/mahasiswa/dashboard"}
+              href={dashboardHref}
               onClick={() => setShowProfileMenu(false)}
               className="flex min-h-10 items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-[#E6E9E7] transition-all hover:bg-white/10 hover:text-white"
               role="menuitem"
