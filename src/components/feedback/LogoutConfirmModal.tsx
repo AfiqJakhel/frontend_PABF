@@ -62,7 +62,9 @@ export default function LogoutConfirmModal({
     .join("")
     .toUpperCase();
 
-  const isFasil = role === "fasilitator";
+  const isAdmin = user?.role === "admin";
+  const isFasil = !isAdmin && role === "fasilitator";
+  const roleLabel = isAdmin ? "Administrator" : isFasil ? "Fasilitator" : "Mahasiswa";
 
   return (
     <div
@@ -105,7 +107,7 @@ export default function LogoutConfirmModal({
           <div className="mb-4">
             <div className="flex items-center gap-2 mb-1.5">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#76b900] font-mono">
-                {isFasil ? "FASILITATOR" : "MAHASISWA"}
+                {roleLabel.toUpperCase()}
               </span>
               <span className="text-[11px] text-[#cccccc]">•</span>
               <span className="text-[11px] font-semibold text-[#757575] uppercase tracking-wider">
@@ -136,7 +138,7 @@ export default function LogoutConfirmModal({
             </div>
 
             <span className="shrink-0 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-white text-[#1a1a1a] border border-[#cccccc] rounded-[2px]">
-              {isFasil ? "Fasilitator" : "Mahasiswa"}
+              {roleLabel}
             </span>
           </div>
 
