@@ -66,6 +66,7 @@ export default function LoginForm() {
 
       // Login melalui context yang otomatis mengarahkan ke dashboard per role
       authLogin(result.data.access_token, result.data.user);
+      setIsLoading(false);
     } catch (err: unknown) {
       const message =
         err instanceof Error
