@@ -1,11 +1,13 @@
 "use client";
 
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { api, API_BASE_URL } from "@/lib/apiClient";
+import { api } from "@/lib/apiClient";
 
 interface GedungData {
-  id: number;
+  id: number | null;
   nama_gedung: string;
+  is_admin?: boolean;
+  daftar_gedung?: Array<{ id: number; nama_gedung: string; jenis_penghuni?: string | null }>;
 }
 
 interface SummaryItem {
@@ -33,6 +35,7 @@ export default function FasilitatorRekapPage() {
   const [sortOption, setSortOption] = useState<"default" | "mhs-asc" | "mhs-desc" | "kamar-asc" | "kamar-desc">("default");
 
   const [gedung, setGedung] = useState<GedungData | null>(null);
+  const [selectedGedungId, setSelectedGedungId] = useState<string>("");
   const [summaryList, setSummaryList] = useState<SummaryItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [exporting, setExporting] = useState<boolean>(false);
@@ -50,13 +53,16 @@ export default function FasilitatorRekapPage() {
   const fetchRekap = useCallback(async () => {
     try {
       setLoading(true);
-      // 1. Info gedung binaan
-      const resGedung = await api.get<{ success: boolean; data: GedungData }>("/api/fasil/gedung-saya");
+      const gedungQuery = selectedGedungId ? `?gedung_id=${selectedGedungId}` : "";
+      // 1. Info gedung binaan (atau global / gedung terpilih untuk admin)
+      const resGedung = await api.get<{ success: boolean; data: GedungData }>(
+        `/api/fasil/gedung-saya${gedungQuery}`
+      );
       if (resGedung?.data) {
         setGedung(resGedung.data);
       }
 
-      // 2. Data rekapitulasi seluruh mahasiswa di gedung binaan
+      // 2. Data rekapitulasi seluruh mahasiswa di gedung binaan / semua gedung
       const params = new URLSearchParams({
         tanggal_mulai: tanggalMulai,
         tanggal_selesai: tanggalSelesai,
@@ -65,11 +71,14 @@ export default function FasilitatorRekapPage() {
       if (filterSesi && filterSesi !== "all") {
         params.append("sesi", filterSesi);
       }
+      if (selectedGedungId) {
+        params.append("gedung_id", selectedGedungId);
+      }
 
       const resRekap = await api.get<{
         success: boolean;
         data: {
-          gedung_id: number;
+          gedung_id: number | null;
           nama_gedung: string;
           summary: SummaryItem[];
           total_mahasiswa: number;
@@ -84,7 +93,7 @@ export default function FasilitatorRekapPage() {
     } finally {
       setLoading(false);
     }
-  }, [tanggalMulai, tanggalSelesai, filterSesi]);
+  }, [tanggalMulai, tanggalSelesai, filterSesi, selectedGedungId]);
 
   useEffect(() => {
     fetchRekap();
@@ -93,7 +102,6 @@ export default function FasilitatorRekapPage() {
   const handleExportCSV = async () => {
     try {
       setExporting(true);
-      const token = typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
       const params = new URLSearchParams({
         tanggal_mulai: tanggalMulai,
         tanggal_selesai: tanggalSelesai,
@@ -101,27 +109,22 @@ export default function FasilitatorRekapPage() {
       if (filterSesi && filterSesi !== "all") {
         params.append("sesi", filterSesi);
       }
-
-      const url = `${API_BASE_URL}/api/fasil/presensi/export?${params.toString()}`;
-      const res = await fetch(url, {
-        headers: {
-          Authorization: `Bearer ${token || ""}`,
-        },
-      });
-
-      if (!res.ok) {
-        throw new Error("Gagal mengunduh file ekspor dari server.");
+      if (selectedGedungId) {
+        params.append("gedung_id", selectedGedungId);
+      } else if (gedung?.id) {
+        params.append("gedung_id", String(gedung.id));
       }
 
-      const blob = await res.blob();
+      const blob = await api.getBlob(`/api/fasil/presensi/export?${params.toString()}`);
       const downloadUrl = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = downloadUrl;
-      const safeGedung = gedung?.nama_gedung ? gedung.nama_gedung.replace(/\s+/g, "_").toLowerCase() : "gedung";
+      const safeGedung = gedung?.nama_gedung ? gedung.nama_gedung.replace(/\s+/g, "_").toLowerCase() : "asrama";
       a.download = `rekap_presensi_${safeGedung}_${tanggalMulai}_${tanggalSelesai}.csv`;
       document.body.appendChild(a);
       a.click();
       a.remove();
+      window.URL.revokeObjectURL(downloadUrl);
       showToast("success", "File rekapitulasi berhasil diunduh.");
     } catch (err: unknown) {
       showToast("error", err instanceof Error ? err.message : "Gagal mengekspor data.");
@@ -249,6 +252,21 @@ export default function FasilitatorRekapPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          {gedung?.is_admin && gedung.daftar_gedung && gedung.daftar_gedung.length > 0 && (
+            <select
+              aria-label="Filter gedung rekap"
+              value={selectedGedungId}
+              onChange={(e) => setSelectedGedungId(e.target.value)}
+              className="h-9 px-3 bg-white border border-[#cccccc] focus:border-[#76b900] rounded-lg text-xs sm:text-sm font-semibold text-[#000000] outline-none cursor-pointer"
+            >
+              <option value="">Semua Gedung Asrama</option>
+              {gedung.daftar_gedung.map((g) => (
+                <option key={g.id} value={String(g.id)}>
+                  {g.nama_gedung}
+                </option>
+              ))}
+            </select>
+          )}
           <button
             type="button"
             onClick={fetchRekap}

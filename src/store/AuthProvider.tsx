@@ -8,10 +8,19 @@ export interface AuthUser {
   id: number;
   nim: string;
   nama: string;
-  role: "mahasiswa" | "fasil" | "admin" | string;
+  nama_panggilan?: string | null;
+  role: "mahasiswa" | "fasil" | "admin";
   email?: string | null;
+  asal?: string | null;
+  jekel?: string | null;
   kamar?: string | null;
   kamar_id?: number | null;
+  kamar_detail?: {
+    id: number;
+    nomor_kamar: string;
+    lantai: number;
+    nama_gedung: string;
+  } | null;
 }
 
 interface AuthContextType {
@@ -60,7 +69,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem("access_token", accessToken);
       localStorage.setItem("user", JSON.stringify(userData));
 
-      if (userData.role === "fasil" || userData.role === "admin") {
+      if (userData.role === "admin") {
+        router.push("/admin/fasilitator");
+      } else if (userData.role === "fasil") {
         router.push("/fasilitator/dashboard");
       } else {
         router.push("/mahasiswa/dashboard");

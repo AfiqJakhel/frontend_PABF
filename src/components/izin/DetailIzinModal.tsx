@@ -18,7 +18,9 @@ interface DetailIzinModalProps {
 function formatWaktuIndo(isoStr?: string | null) {
   if (!isoStr) return "-";
   try {
-    const d = new Date(isoStr);
+    // Backend menyimpan created_at / reviewed_at sebagai naive UTC ISO -> pastikan suffix Z
+    const hasZone = /([Zz]|[+-]\d{2}:?\d{2})$/.test(isoStr);
+    const d = new Date(hasZone ? isoStr : `${isoStr}Z`);
     if (isNaN(d.getTime())) return isoStr;
     return d.toLocaleDateString("id-ID", {
       day: "numeric",
@@ -26,6 +28,7 @@ function formatWaktuIndo(isoStr?: string | null) {
       year: "numeric",
       hour: "2-digit",
       minute: "2-digit",
+      timeZone: "Asia/Jakarta",
     }) + " WIB";
   } catch {
     return isoStr;
@@ -238,8 +241,8 @@ export default function DetailIzinModal({
             )}
           </div>
 
-          {/* Section: Riwayat / Hasil Peninjauan */}
-          {(item.status !== "pending" || item.catatan_fasil) && (
+          {/* Section: Riwayat / Hasil Peninjauan (hanya untuk approved/rejected, bukan cancelled) */}
+          {(item.status === "approved" || item.status === "rejected" || item.catatan_fasil) && (
             <div className={`p-4 rounded-xl border text-xs ${
               item.status === "approved"
                 ? "bg-[#f4f9eb] border-[#b8e667] text-[#3f8500]"

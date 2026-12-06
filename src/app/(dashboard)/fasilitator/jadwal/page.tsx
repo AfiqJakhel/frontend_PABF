@@ -7,6 +7,8 @@ interface SesiItem {
   id: number;
   nama_sesi: string;
   tipe_sesi: string;
+  gedung_id?: number | null;
+  nama_gedung?: string | null;
   tanggal: string | null;
   waktu_mulai: string | null;
   waktu_selesai: string | null;
@@ -23,6 +25,8 @@ interface ApiResponseDaftarSesi {
   pages: number;
   per_page: number;
   server_time?: string;
+  is_admin?: boolean;
+  daftar_gedung?: Array<{ id: number; nama_gedung: string }>;
 }
 
 const PRESET_KEGIATAN = [
@@ -253,7 +257,7 @@ export default function FasilitatorJadwalPage() {
 
     try {
       setSubmitting(true);
-      const payload = {
+      const payload: Record<string, unknown> = {
         nama_sesi: finalKegiatan,
         tipe_sesi: "kegiatan",
         tanggal: formTanggal,
@@ -469,13 +473,19 @@ export default function FasilitatorJadwalPage() {
 
                   const isPast = item.waktu_mulai ? new Date(item.waktu_mulai) <= currentServerDate : false;
                   const isClosed = item.status === "ditutup";
+                  const isGlobalAdmin = item.gedung_id === null || item.gedung_id === undefined;
 
                   return (
                     <tr key={item.id} className="hover:bg-[#f7f7f7] transition-colors">
                       <td className="px-5 py-4 font-semibold text-[#000000]">
-                        <div className="flex items-center gap-2.5">
+                        <div className="flex flex-wrap items-center gap-2">
                           <span className="w-2 h-2 rounded-full bg-[#76b900] shrink-0" />
                           <span>{item.nama_sesi}</span>
+                          {isGlobalAdmin && (
+                            <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-[#000000] text-[#76b900]">
+                              Global (Admin)
+                            </span>
+                          )}
                         </div>
                       </td>
                       <td className="px-5 py-4">
@@ -502,28 +512,34 @@ export default function FasilitatorJadwalPage() {
                         )}
                       </td>
                       <td className="px-5 py-4 text-right">
-                        <div className="flex items-center justify-end gap-3">
-                          <button
-                            type="button"
-                            disabled={isPast || isClosed}
-                            onClick={() => handleOpenEditModal(item)}
-                            title={isPast || isClosed ? "Jadwal yang sudah berlalu tidak dapat diedit" : "Edit Jadwal"}
-                            className={`text-xs font-semibold transition-colors ${
-                              isPast || isClosed
-                                ? "text-[#757575] cursor-not-allowed opacity-50"
-                                : "text-[#000000] hover:text-[#76b900] cursor-pointer underline"
-                            }`}
-                          >
-                            Edit
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setDeleteTarget(item)}
-                            className="text-xs font-semibold text-[#e52020] hover:text-[#e52020] cursor-pointer"
-                          >
-                            Hapus
-                          </button>
-                        </div>
+                        {isGlobalAdmin ? (
+                          <span className="text-xs text-[#757575] italic">
+                            Dikelola Admin
+                          </span>
+                        ) : (
+                          <div className="flex items-center justify-end gap-3">
+                            <button
+                              type="button"
+                              disabled={isPast || isClosed}
+                              onClick={() => handleOpenEditModal(item)}
+                              title={isPast || isClosed ? "Jadwal yang sudah berlalu tidak dapat diedit" : "Edit Jadwal"}
+                              className={`text-xs font-semibold transition-colors ${
+                                isPast || isClosed
+                                  ? "text-[#757575] cursor-not-allowed opacity-50"
+                                  : "text-[#000000] hover:text-[#76b900] cursor-pointer underline"
+                              }`}
+                            >
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setDeleteTarget(item)}
+                              className="text-xs font-semibold text-[#e52020] hover:text-[#e52020] cursor-pointer"
+                            >
+                              Hapus
+                            </button>
+                          </div>
+                        )}
                       </td>
                     </tr>
                   );

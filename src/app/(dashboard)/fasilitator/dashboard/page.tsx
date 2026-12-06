@@ -84,6 +84,8 @@ interface DashboardSummaryResponse {
     kegiatan_terbaru: SesiItem[];
   };
   tanggal_hari_ini: string;
+  is_admin?: boolean;
+  daftar_gedung?: Array<{ id: number; nama_gedung: string; jenis_penghuni?: string | null }>;
 }
 
 export default function FasilitatorDashboardPage() {
@@ -93,12 +95,16 @@ export default function FasilitatorDashboardPage() {
   const [clockStr, setClockStr] = useState<string>("");
   const [selectedFloor, setSelectedFloor] = useState<number | null>(null);
   const [searchKamar, setSearchKamar] = useState<string>("");
+  const [selectedGedungId, setSelectedGedungId] = useState<string>("");
 
   const loadSummary = useCallback(async () => {
     try {
       setLoading(true);
       setErrorMsg(null);
-      const res = await api.get<{ success: boolean; data: DashboardSummaryResponse }>("/api/fasil/dashboard/summary");
+      const qs = selectedGedungId ? `?gedung_id=${selectedGedungId}` : "";
+      const res = await api.get<{ success: boolean; data: DashboardSummaryResponse }>(
+        `/api/fasil/dashboard/summary${qs}`
+      );
       if (res?.data) {
         setData(res.data);
       }
@@ -107,7 +113,7 @@ export default function FasilitatorDashboardPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [selectedGedungId]);
 
   useEffect(() => {
     loadSummary();
@@ -202,15 +208,35 @@ export default function FasilitatorDashboardPage() {
           </div>
           <div>
             <h1 className="text-lg sm:text-xl font-bold text-[#000000] tracking-tight leading-tight">
-              {data?.gedung?.nama_gedung || "Gedung Asrama Putra A"}
+              {data?.gedung?.nama_gedung || "Asrama UNAND"}
             </h1>
             <p className="text-xs text-[#5e5e5e] font-medium">
-              Portal Fasilitator Asrama SIMAS UNAND
+              {data?.is_admin
+                ? "Portal Administrator Asrama SIMAS UNAND"
+                : "Portal Fasilitator Asrama SIMAS UNAND"}
             </p>
           </div>
         </div>
 
         <div className="flex items-center justify-between sm:justify-end gap-3 flex-wrap">
+          {data?.is_admin && data.daftar_gedung && data.daftar_gedung.length > 0 && (
+            <select
+              aria-label="Filter gedung dashboard"
+              value={selectedGedungId}
+              onChange={(e) => {
+                setSelectedGedungId(e.target.value);
+                setSelectedFloor(null);
+              }}
+              className="h-9 px-3 bg-white border border-[#cccccc] focus:border-[#76b900] rounded-lg text-xs font-semibold text-[#000000] outline-none cursor-pointer"
+            >
+              <option value="">Semua Gedung Asrama</option>
+              {data.daftar_gedung.map((g) => (
+                <option key={g.id} value={String(g.id)}>
+                  {g.nama_gedung}
+                </option>
+              ))}
+            </select>
+          )}
           {clockStr && (
             <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[#f7f7f7] border border-[#cccccc] rounded-lg text-xs font-medium text-[#1a1a1a] tabular-nums">
               <svg className="w-3.5 h-3.5 text-[#757575] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -490,7 +516,7 @@ export default function FasilitatorDashboardPage() {
                     badgeText = "Aktif";
                     badgeClass = "bg-[#f4f9eb] text-[#000000] border-[#b8e667]";
                   } else if (startTime && now < startTime) {
-                    badgeText = "On Going";
+                    badgeText = "Akan Datang";
                     badgeClass = "bg-[#f7f7f7] text-[#1a1a1a] border-[#cccccc]";
                   } else if (rawStatus === "aktif") {
                     badgeText = "Aktif";

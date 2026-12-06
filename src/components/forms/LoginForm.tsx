@@ -3,16 +3,12 @@
 import { useState, useEffect } from "react";
 import { api } from "@/lib/apiClient";
 import { useAuth } from "@/hooks/useAuth";
+import type { AuthUser } from "@/store/AuthProvider";
 import ForgotPasswordModal from "@/components/feedback/ForgotPasswordModal";
 
 interface LoginResponseData {
   access_token: string;
-  user: {
-    id: number;
-    nim: string;
-    nama: string;
-    role: string;
-  };
+  user: AuthUser;
 }
 
 interface LoginResponse {
@@ -209,8 +205,7 @@ export default function LoginForm() {
 
         {/* Remember Me */}
         <div
-          className="flex flex-row items-center gap-2.5 cursor-pointer"
-          onClick={() => setRememberMe(!rememberMe)}
+          className="flex flex-row items-center gap-2.5"
           data-ui-style="ui-style-owkp67"
         >
           <input
@@ -218,7 +213,6 @@ export default function LoginForm() {
             type="checkbox"
             checked={rememberMe}
             onChange={(e) => setRememberMe(e.target.checked)}
-            onClick={(e) => e.stopPropagation()}
             className="cursor-pointer accent-[#76b900]"
             data-ui-style="ui-style-1xv5moi"
           />

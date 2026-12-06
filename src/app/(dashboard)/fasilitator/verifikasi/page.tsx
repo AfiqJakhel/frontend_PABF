@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import Image from "next/image";
-import { api, API_BASE_URL } from "@/lib/apiClient";
+import { api } from "@/lib/apiClient";
+import ProtectedPhoto from "@/components/ui/ProtectedPhoto";
 
 interface PresensiVerifikasiItem {
   id: number | null;
@@ -28,8 +28,10 @@ interface PresensiVerifikasiItem {
 }
 
 interface ApiResponseVerifikasi {
-  gedung_id: number;
+  gedung_id: number | null;
   nama_gedung: string;
+  is_admin?: boolean;
+  daftar_gedung?: Array<{ id: number; nama_gedung: string; jenis_penghuni?: string | null }>;
   tanggal: string;
   sesi: string;
   server_time: string;
@@ -124,8 +126,12 @@ export default function FasilitatorVerifikasiPage() {
   const [filterStatus, setFilterStatus] = useState<string>("all");
   const [filterSesi, setFilterSesi] = useState<string>("subuh");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [debouncedSearch, setDebouncedSearch] = useState<string>("");
   const [activeDate, setActiveDate] = useState<string>(getTodayLocal);
   const [namaGedung, setNamaGedung] = useState<string>("");
+  const [isAdmin, setIsAdmin] = useState<boolean>(false);
+  const [daftarGedung, setDaftarGedung] = useState<Array<{ id: number; nama_gedung: string }>>([]);
+  const [selectedGedungId, setSelectedGedungId] = useState<string>("");
 
   const [attendances, setAttendances] = useState<PresensiVerifikasiItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -152,7 +158,13 @@ export default function FasilitatorVerifikasiPage() {
   const [rejectItem, setRejectItem] = useState<PresensiVerifikasiItem | null>(null);
   const [rejectReason, setRejectReason] = useState<string>("");
 
-  // Backend scopes by logged-in facilitator's building and today's date; the client only picks sesi.
+  // Debounce search query (350ms)
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedSearch(searchQuery.trim()), 350);
+    return () => clearTimeout(t);
+  }, [searchQuery]);
+
+  // Backend scopes by logged-in facilitator's building (or all buildings / selected gedung for admin).
   const fetchVerifikasi = useCallback(async () => {
     const seq = ++requestSeq.current;
     try {
@@ -162,8 +174,11 @@ export default function FasilitatorVerifikasiPage() {
         params.append("status", filterStatus);
       }
       params.append("sesi", filterSesi);
-      if (searchQuery.trim()) {
-        params.append("search", searchQuery.trim());
+      if (debouncedSearch) {
+        params.append("search", debouncedSearch);
+      }
+      if (selectedGedungId) {
+        params.append("gedung_id", selectedGedungId);
       }
       params.append("per_page", "50");
 
@@ -175,6 +190,8 @@ export default function FasilitatorVerifikasiPage() {
       if (res.success && res.data) {
         setAttendances(res.data.items || []);
         if (res.data.nama_gedung) setNamaGedung(res.data.nama_gedung);
+        if (typeof res.data.is_admin === "boolean") setIsAdmin(res.data.is_admin);
+        if (res.data.daftar_gedung) setDaftarGedung(res.data.daftar_gedung);
         setSessionMeta({
           waktu_mulai: res.data.waktu_mulai,
           waktu_selesai: res.data.waktu_selesai,
@@ -193,7 +210,7 @@ export default function FasilitatorVerifikasiPage() {
     } finally {
       if (seq === requestSeq.current) setLoading(false);
     }
-  }, [filterStatus, filterSesi, searchQuery]);
+  }, [filterStatus, filterSesi, debouncedSearch, selectedGedungId]);
 
   // Refetch on mount, tab/filter change, and day change (activeDate)
   useEffect(() => {
@@ -274,9 +291,6 @@ export default function FasilitatorVerifikasiPage() {
     setRejectItem(item);
     setRejectReason("");
   };
-
-  const getPhotoUrl = (item: PresensiVerifikasiItem) =>
-    item.foto_wajah ? `${API_BASE_URL}/uploads/${item.foto_wajah}` : null;
 
   const getCleanNote = (item: PresensiVerifikasiItem) =>
     item.keterangan
@@ -387,6 +401,26 @@ export default function FasilitatorVerifikasiPage() {
             )}
           </div>
         </div>
+        {isAdmin && daftarGedung.length > 0 && (
+          <div className="flex items-center gap-2">
+            <label htmlFor="verif-gedung-filter" className="text-xs font-semibold text-[#5e5e5e] whitespace-nowrap">
+              Gedung:
+            </label>
+            <select
+              id="verif-gedung-filter"
+              value={selectedGedungId}
+              onChange={(e) => setSelectedGedungId(e.target.value)}
+              className="h-9 px-3 bg-white border border-[#cccccc] focus:border-[#76b900] rounded-lg text-xs font-semibold text-[#000000] outline-none cursor-pointer"
+            >
+              <option value="">Semua Gedung Asrama</option>
+              {daftarGedung.map((g) => (
+                <option key={g.id} value={String(g.id)}>
+                  {g.nama_gedung}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
       </div>
 
       {/* ── Alert Notification ── */}
@@ -563,7 +597,6 @@ export default function FasilitatorVerifikasiPage() {
           <div className="divide-y divide-[#f7f7f7]">
           {attendances.map((item) => {
             const isOutsideZone = item.has_record && !item.location_valid;
-            const thumbUrl = getPhotoUrl(item);
 
             return (
               <div
@@ -580,20 +613,16 @@ export default function FasilitatorVerifikasiPage() {
                 {/* Thumbnail / Avatar */}
                 <div role="cell" className="self-start lg:self-center">
                   <div className="relative h-12 w-12 overflow-hidden rounded-md bg-[#cccccc] flex items-center justify-center">
-                    {thumbUrl ? (
-                      <Image
-                        src={thumbUrl}
-                        alt={`Foto presensi ${item.nama_mahasiswa}`}
-                        fill
-                        sizes="48px"
-                        className="object-cover"
-                        unoptimized
-                      />
-                    ) : (
-                      <span className="font-bold text-xs text-[#5e5e5e]">
-                        {item.nama_mahasiswa ? item.nama_mahasiswa.charAt(0).toUpperCase() : "-"}
-                      </span>
-                    )}
+                    <ProtectedPhoto
+                      fotoWajah={item.foto_wajah}
+                      alt={`Foto presensi ${item.nama_mahasiswa}`}
+                      className="h-full w-full object-cover"
+                      fallback={
+                        <span className="font-bold text-xs text-[#5e5e5e]">
+                          {item.nama_mahasiswa ? item.nama_mahasiswa.charAt(0).toUpperCase() : "-"}
+                        </span>
+                      }
+                    />
                   </div>
                 </div>
 
@@ -646,7 +675,6 @@ export default function FasilitatorVerifikasiPage() {
 
       {/* ── Detail Modal ── */}
       {detailItem && (() => {
-        const photoUrl = getPhotoUrl(detailItem);
         const cleanNote = getCleanNote(detailItem);
         const isOutsideZone = detailItem.has_record && !detailItem.location_valid;
         const isBusy = actionLoadingId === detailItem.user_id;
@@ -680,27 +708,24 @@ export default function FasilitatorVerifikasiPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-5 sm:p-6">
                 <div className="relative aspect-4/3 w-full overflow-hidden rounded-lg bg-[#000000] flex flex-col items-center justify-center text-center p-4">
-                  {photoUrl ? (
-                    <Image
-                      src={photoUrl}
-                      alt={`Foto presensi ${detailItem.nama_mahasiswa}`}
-                      fill
-                      className="object-contain"
-                      unoptimized
-                    />
-                  ) : (
-                    <>
-                      <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white font-bold text-lg mb-2">
-                        {detailItem.nama_mahasiswa ? detailItem.nama_mahasiswa.charAt(0).toUpperCase() : "?"}
-                      </div>
-                      <span className="text-sm font-medium text-white/80">Belum Ada Foto Presensi</span>
-                      <span className="text-xs text-white/50 mt-1 max-w-[220px]">
-                        {detailItem.status === "alfa"
-                          ? "Mahasiswa tidak melakukan presensi hingga sesi berakhir."
-                          : "Mahasiswa belum melakukan presensi mandiri."}
-                      </span>
-                    </>
-                  )}
+                  <ProtectedPhoto
+                    fotoWajah={detailItem.foto_wajah}
+                    alt={`Foto presensi ${detailItem.nama_mahasiswa}`}
+                    className="h-full w-full object-contain"
+                    fallback={
+                      <>
+                        <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white font-bold text-lg mb-2">
+                          {detailItem.nama_mahasiswa ? detailItem.nama_mahasiswa.charAt(0).toUpperCase() : "?"}
+                        </div>
+                        <span className="text-sm font-medium text-white/80">Belum Ada Foto Presensi</span>
+                        <span className="text-xs text-white/50 mt-1 max-w-[220px]">
+                          {detailItem.status === "alfa"
+                            ? "Mahasiswa tidak melakukan presensi hingga sesi berakhir."
+                            : "Mahasiswa belum melakukan presensi mandiri."}
+                        </span>
+                      </>
+                    }
+                  />
                 </div>
 
                 <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm content-start">

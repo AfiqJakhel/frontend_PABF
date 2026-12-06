@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useState, useRef } from "react";
 import LogoutConfirmModal from "@/components/feedback/LogoutConfirmModal";
+import { useAuth } from "@/hooks/useAuth";
 
 interface MenuItem {
   name: string;
@@ -26,11 +27,15 @@ interface StoredUser {
 
 export default function Sidebar({ onCloseMobile }: SidebarProps) {
   const pathname = usePathname();
-  const router = useRouter();
-  const role = pathname.startsWith("/fasilitator") ? "fasilitator" : "mahasiswa";
+  const { user: authUser, logout } = useAuth();
+  const isAdmin = pathname.startsWith("/admin") || authUser?.role === "admin";
+  const role: "admin" | "fasilitator" | "mahasiswa" = isAdmin
+    ? "admin"
+    : pathname.startsWith("/fasilitator")
+    ? "fasilitator"
+    : "mahasiswa";
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showLogoutDialog, setShowLogoutDialog] = useState(false);
-  const [storedUser, setStoredUser] = useState<StoredUser | null>(null);
   const profileMenuRef = useRef<HTMLDivElement>(null);
 
   // Close profile menu on outside click
@@ -47,18 +52,14 @@ export default function Sidebar({ onCloseMobile }: SidebarProps) {
     };
   }, []);
 
-  useEffect(() => {
-    const rawUser = localStorage.getItem("user");
-    if (!rawUser) return;
-
-    try {
-      const parsedUser = JSON.parse(rawUser) as StoredUser;
-      const timer = window.setTimeout(() => setStoredUser(parsedUser), 0);
-      return () => window.clearTimeout(timer);
-    } catch {
-      localStorage.removeItem("user");
-    }
-  }, []);
+  const storedUser: StoredUser | null = authUser
+    ? {
+        nama: authUser.nama,
+        nim: authUser.nim,
+        email: authUser.email ?? undefined,
+        role: authUser.role,
+      }
+    : null;
 
   // Mahasiswa Menu according to PRD (FR-01, FR-02/03 Absen Foto, FR-07 Riwayat)
   const mahasiswaMenus: MenuItem[] = [
@@ -192,36 +193,50 @@ export default function Sidebar({ onCloseMobile }: SidebarProps) {
         </svg>
       ),
     },
+  ];
+
+  // Administrator Menu — Khusus 2 Modul Inti: Manajemen Fasilitator & Manajemen Kegiatan Global
+  const adminMenus: MenuItem[] = [
     {
-      name: "Manajemen Pengguna",
-      href: "/fasilitator/pengguna",
+      name: "Manajemen Fasilitator",
+      href: "/admin/fasilitator",
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
           <circle cx="9" cy="7" r="4" />
-          <line x1="19" y1="8" x2="19" y2="14" />
-          <line x1="22" y1="11" x2="16" y2="11" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      ),
+    },
+    {
+      name: "Manajemen Kegiatan",
+      href: "/admin/kegiatan",
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
         </svg>
       ),
     },
   ];
 
-  const currentMenus = role === "fasilitator"
-    ? fasilitatorMenus.filter((item) => {
-        if (item.href === "/fasilitator/pengguna") return storedUser?.role === "admin";
-        return true;
-      })
-    : mahasiswaMenus;
+  const currentMenus =
+    role === "admin"
+      ? adminMenus
+      : role === "fasilitator"
+      ? fasilitatorMenus
+      : mahasiswaMenus;
 
   const handleLogout = () => {
-    localStorage.removeItem("access_token");
-    localStorage.removeItem("user");
     onCloseMobile?.();
-    router.push("/login");
+    logout();
   };
 
-  const displayName = storedUser?.nama || (role === "fasilitator" ? "Fasilitator" : "Mahasiswa");
-  const displayIdentifier = storedUser?.nim || storedUser?.email || (role === "fasilitator" ? "Portal Fasilitator" : "Portal Mahasiswa");
+  const displayName = storedUser?.nama || (isAdmin ? "Administrator" : role === "fasilitator" ? "Fasilitator" : "Mahasiswa");
+  const displayIdentifier = storedUser?.nim || storedUser?.email || (isAdmin ? "Portal Administrator" : role === "fasilitator" ? "Portal Fasilitator" : "Portal Mahasiswa");
   const initials = displayName.split(" ").filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
 
   return (
@@ -254,7 +269,7 @@ export default function Sidebar({ onCloseMobile }: SidebarProps) {
             <span
               data-ui-style="ui-style-jekctd"
             >
-              {role === "fasilitator" ? "PORTAL FASILITATOR" : "PORTAL MAHASISWA"}
+              {isAdmin ? "PORTAL ADMINISTRATOR" : role === "fasilitator" ? "PORTAL FASILITATOR" : "PORTAL MAHASISWA"}
             </span>
           </div>
         </div>
@@ -351,16 +366,24 @@ export default function Sidebar({ onCloseMobile }: SidebarProps) {
                 Akun SIMAS
               </span>
               <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold border ${
-                role === "fasilitator"
-                  ? "bg-white/10 text-white border-white/20"
-                  : "bg-[#76b900]/20 text-[#76b900] border-[#76b900]/30"
+                isAdmin
+                  ? "bg-[#76b900]/25 text-[#d9f99d] border-[#76b900]/40"
+                  : role === "fasilitator"
+                    ? "bg-white/10 text-white border-white/20"
+                    : "bg-[#76b900]/20 text-[#76b900] border-[#76b900]/30"
               }`}>
-                {role === "fasilitator" ? "Fasilitator" : "Mahasiswa"}
+                {isAdmin ? "Administrator" : role === "fasilitator" ? "Fasilitator" : "Mahasiswa"}
               </span>
             </div>
 
             <Link
-              href={role === "fasilitator" ? "/fasilitator/dashboard" : "/mahasiswa/dashboard"}
+              href={
+                isAdmin
+                  ? "/admin/fasilitator"
+                  : role === "fasilitator"
+                  ? "/fasilitator/dashboard"
+                  : "/mahasiswa/dashboard"
+              }
               onClick={() => setShowProfileMenu(false)}
               className="group flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-xs font-medium text-white transition-all hover:bg-white/10"
               role="menuitem"
@@ -416,7 +439,7 @@ export default function Sidebar({ onCloseMobile }: SidebarProps) {
         onClose={() => setShowLogoutDialog(false)}
         onConfirm={handleLogout}
         user={storedUser}
-        role={role}
+        role={isAdmin ? "admin" : role}
       />
     </aside>
   );

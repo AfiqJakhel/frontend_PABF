@@ -107,8 +107,8 @@ export function getDaySessionEvaluation(
 ): DaySessionEvaluation {
   const currentTotalMinutes = currentDate.getHours() * 60 + currentDate.getMinutes();
   const isSubuhExpired = currentTotalMinutes > 6 * 60; // Batas Subuh: 06:00 WIB
-  const isMalamExpired = currentTotalMinutes > 22 * 60; // Batas Malam: 22:00 WIB
-  const isMalamActive = currentTotalMinutes >= 19 * 60 && currentTotalMinutes <= 22 * 60; // Sesi Malam: 19:00 - 22:00 WIB
+  const isMalamExpired = currentTotalMinutes > 21 * 60; // Batas Malam: 21:00 WIB (sinkron sesi_manager.py)
+  const isMalamActive = currentTotalMinutes >= 19 * 60 && currentTotalMinutes <= 21 * 60; // Sesi Malam: 19:00 - 21:00 WIB
 
   const dateStr = `${selectedYear}-${String(selectedMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
   const dayDate = new Date(selectedYear, selectedMonth, day);
@@ -404,7 +404,7 @@ export function generateGroupedMonthlyAttendanceList(
 
   const currentTotalMinutes = currentDate.getHours() * 60 + currentDate.getMinutes();
   const isSubuhExpired = currentTotalMinutes > 6 * 60; // Batas Subuh: 06:00 WIB
-  const isMalamExpired = currentTotalMinutes > 22 * 60; // Batas Malam: 22:00 WIB
+  const isMalamExpired = currentTotalMinutes > 21 * 60; // Batas Malam: 21:00 WIB (sinkron sesi_manager.py)
 
   const groups: DayAttendanceGroup[] = [];
 

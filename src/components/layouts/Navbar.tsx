@@ -11,17 +11,20 @@ export default function Navbar({ onToggleMobileMenu }: NavbarProps) {
   const pathname = usePathname();
   const [currentDateTime, setCurrentDateTime] = useState<string>("");
 
+  const isAdminRoute = pathname.startsWith("/admin");
   const isFasilitator = pathname.startsWith("/fasilitator");
 
-  // Determine page title based on pathname
-  let pageTitle = "Dashboard Mahasiswa";
-  if (pathname.includes("/mahasiswa/presensi")) pageTitle = "Ambil Presensi Foto";
-  else if (pathname.includes("/mahasiswa/riwayat")) pageTitle = "Riwayat Presensi";
-  else if (pathname.includes("/fasilitator/verifikasi")) pageTitle = "Verifikasi Presensi";
-  else if (pathname.includes("/fasilitator/jadwal")) pageTitle = "Jadwal Kegiatan Asrama";
-  else if (pathname.includes("/fasilitator/rekap")) pageTitle = "Rekap & Laporan Kehadiran";
-  else if (pathname.includes("/fasilitator/mahasiswa")) pageTitle = "Data Master Mahasiswa";
-  else if (isFasilitator) pageTitle = "Dashboard Fasilitator";
+  // Determine page title based on pathname (role fasilitator tidak menampilkan judul di header agar tidak duplikat dengan judul halaman)
+  let pageTitle = "";
+  if (!isFasilitator) {
+    pageTitle = "Dashboard Mahasiswa";
+    if (pathname.includes("/admin/fasilitator")) pageTitle = "Manajemen Fasilitator";
+    else if (pathname.includes("/admin/kegiatan")) pageTitle = "Manajemen Kegiatan Global";
+    else if (isAdminRoute) pageTitle = "Portal Administrator";
+    else if (pathname.includes("/mahasiswa/presensi")) pageTitle = "Ambil Presensi Foto";
+    else if (pathname.includes("/mahasiswa/izin")) pageTitle = "Perizinan Mahasiswa";
+    else if (pathname.includes("/mahasiswa/riwayat")) pageTitle = "Riwayat Presensi";
+  }
 
   useEffect(() => {
     const updateTime = () => {
@@ -74,11 +77,13 @@ export default function Navbar({ onToggleMobileMenu }: NavbarProps) {
           </svg>
         </button>
 
-        <div className="flex items-center gap-2.5">
-          <span className="text-base sm:text-lg font-bold text-[#000000] tracking-tight">
-            {pageTitle}
-          </span>
-        </div>
+        {!isFasilitator && pageTitle && (
+          <div className="flex items-center gap-2.5">
+            <span className="text-base sm:text-lg font-bold text-[#000000] tracking-tight">
+              {pageTitle}
+            </span>
+          </div>
+        )}
       </div>
 
       {/* Right: Realtime Clock with Functional Icon */}

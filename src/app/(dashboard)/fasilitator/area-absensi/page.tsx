@@ -114,7 +114,7 @@ export default function AreaAbsensiPage() {
         };
         const res = await areaAbsensiService.updatePolygonFasil(editingArea.id, payload);
         if (res.success) {
-          setFeedback({ type: "success", message: `Area "${nama}" berhasil diperbarui untuk ${namaGedung}.` });
+          setFeedback({ type: "success", message: `Area "${nama}" berhasil diperbarui.` });
           handleCancelForm();
           loadAreas();
         }
@@ -127,7 +127,7 @@ export default function AreaAbsensiPage() {
         };
         const res = await areaAbsensiService.buatPolygonFasil(payload);
         if (res.success) {
-          setFeedback({ type: "success", message: `Area baru "${nama}" berhasil disimpan untuk ${namaGedung}.` });
+          setFeedback({ type: "success", message: `Area baru "${nama}" berhasil disimpan.` });
           handleCancelForm();
           loadAreas();
         }

@@ -65,8 +65,16 @@ export default function MahasiswaPresensiPage() {
           setServerTimeOffset(serverMs - Date.now());
         }
 
-        // Jika inisialisasi awal, arahkan default tab ke sesi yang sedang aktif
+        // Jika inisialisasi awal, hormati query ?sesi= jika valid, jika tidak arahkan ke sesi aktif
         if (selectDefaultActive && list.length > 0) {
+          const urlSesi =
+            typeof window !== "undefined"
+              ? new URLSearchParams(window.location.search).get("sesi")?.toLowerCase()
+              : null;
+          if (urlSesi === "subuh" || urlSesi === "malam" || urlSesi === "kegiatan") {
+            setSelectedSesi(urlSesi);
+            return;
+          }
           const activeSesi = list.find((s) => s.is_aktif && !s.sudah_absen);
           if (activeSesi) {
             setSelectedSesi(activeSesi.tipe_sesi);
@@ -437,14 +445,20 @@ export default function MahasiswaPresensiPage() {
           </div>
 
           <h2 className="text-xl sm:text-2xl font-bold text-[#000000] mb-1">
-            {submitResult.location_valid
-              ? "Presensi Langsung Hadir!"
-              : "Presensi Tercatat (Di Luar Zona)"}
+            {submitResult.status === "terlambat"
+              ? submitResult.location_valid
+                ? "Presensi Tercatat (Terlambat)"
+                : "Presensi Terlambat & Di Luar Zona"
+              : submitResult.location_valid
+                ? "Presensi Berhasil Dicatat!"
+                : "Presensi Tercatat (Di Luar Zona)"}
           </h2>
           <p className="text-xs sm:text-sm text-[#5e5e5e] max-w-md mb-6">
-            {submitResult.location_valid
-              ? "Lokasi GPS Anda terverifikasi di dalam area kampus. Kehadiran Anda langsung SAH & HADIR otomatis tanpa perlu verifikasi fasilitator."
-              : "Koordinat GPS dan foto Anda telah tersimpan. Karena berada di luar area kampus, kehadiran Anda akan ditinjau oleh Fasilitator."}
+            {submitResult.status === "terlambat"
+              ? "Foto selfie dan koordinat GPS Anda telah tersimpan dengan status TERLAMBAT karena melewati batas toleransi waktu sesi. Fasilitator dapat meninjau bukti kehadiran Anda."
+              : submitResult.location_valid
+                ? "Lokasi GPS Anda terverifikasi di dalam area poligon gedung asrama. Bukti foto dan kehadiran Anda telah tercatat untuk pemantauan fasilitator."
+                : "Koordinat GPS dan foto Anda telah tersimpan. Karena berada di luar area poligon gedung, kehadiran Anda ditandai untuk verifikasi manual oleh Fasilitator."}
           </p>
 
           {/* Receipt Breakdown Card */}
@@ -453,12 +467,18 @@ export default function MahasiswaPresensiPage() {
               <span className="text-xs text-[#5e5e5e] font-medium">Status Kehadiran</span>
               <span
                 className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
-                  submitResult.location_valid
-                    ? "bg-[#f4f9eb] text-[#000000] border border-[#b8e667]"
-                    : "bg-[#fffbeb] text-[#df6500] border border-[#fde68a]"
+                  submitResult.status === "terlambat"
+                    ? "bg-[#fff1f2] text-[#e52020] border border-[#fecaca]"
+                    : submitResult.location_valid
+                      ? "bg-[#f4f9eb] text-[#000000] border border-[#b8e667]"
+                      : "bg-[#fffbeb] text-[#df6500] border border-[#fde68a]"
                 }`}
               >
-                {submitResult.location_valid ? "✓ Hadir (Langsung Sah)" : "Perlu Verifikasi Fasil"}
+                {submitResult.status === "terlambat"
+                  ? "Terlambat (Perlu Tinjauan)"
+                  : submitResult.location_valid
+                    ? "✓ Hadir (Dalam Zona)"
+                    : "Luar Zona (Verifikasi Fasil)"}
               </span>
             </div>
 

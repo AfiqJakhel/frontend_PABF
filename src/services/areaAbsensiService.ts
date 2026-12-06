@@ -1,43 +1,11 @@
 import { api } from "@/lib/apiClient";
 import type {
   AreaAbsensi,
-  AreaAbsensiListResponse,
   AreaAbsensiResponse,
   BuatAreaPayload,
   UpdateAreaPayload,
 } from "@/types/areaAbsensi";
 import type { ApiResponse } from "@/types/attendance";
-
-export function getSemuaArea(aktifOnly: boolean = false) {
-  const query = aktifOnly ? "?aktif=true" : "";
-  return api.get<AreaAbsensiListResponse>(`/api/admin/area-absensi${query}`);
-}
-
-export function getDetailArea(areaId: number) {
-  return api.get<AreaAbsensiResponse>(`/api/admin/area-absensi/${areaId}`);
-}
-
-export function buatArea(payload: BuatAreaPayload) {
-  return api.post<AreaAbsensiResponse>(
-    "/api/admin/area-absensi",
-    payload as unknown as Record<string, unknown>
-  );
-}
-
-export function updateArea(areaId: number, payload: UpdateAreaPayload) {
-  return api.put<AreaAbsensiResponse>(
-    `/api/admin/area-absensi/${areaId}`,
-    payload as unknown as Record<string, unknown>
-  );
-}
-
-export function hapusArea(areaId: number) {
-  return api.delete<ApiResponse<null>>(`/api/admin/area-absensi/${areaId}`);
-}
-
-export function toggleActiveArea(areaId: number) {
-  return api.patch<AreaAbsensiResponse>(`/api/admin/area-absensi/${areaId}/toggle`);
-}
 
 // ─── Facilitator Building-Scoped Polygon API ─────────────────────────────────
 
@@ -79,13 +47,6 @@ export function toggleActivePolygonFasil(areaId: number) {
 }
 
 export const areaAbsensiService = {
-  getSemuaArea,
-  getDetailArea,
-  buatArea,
-  updateArea,
-  hapusArea,
-  toggleActiveArea,
-  // Facilitator Scoped
   getPolygonFasil,
   buatPolygonFasil,
   updatePolygonFasil,
@@ -94,4 +55,3 @@ export const areaAbsensiService = {
 };
 
 export default areaAbsensiService;
-

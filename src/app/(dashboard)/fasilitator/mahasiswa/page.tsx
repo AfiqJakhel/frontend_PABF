@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
-import { api, API_BASE_URL } from "@/lib/apiClient";
+import { api } from "@/lib/apiClient";
 
 interface KamarItem {
   id: number;
@@ -14,13 +14,15 @@ interface KamarItem {
 }
 
 interface GedungData {
-  id: number;
+  id: number | null;
   nama_gedung: string;
-  jenis_penghuni?: string;
+  jenis_penghuni?: string | null;
   kapasitas_maksimal_gedung?: number;
   total_kamar: number;
   total_penghuni?: number;
   sisa_slot_gedung?: number;
+  is_admin?: boolean;
+  daftar_gedung?: Array<{ id: number; nama_gedung: string; jenis_penghuni?: string | null }>;
   daftar_kamar: KamarItem[];
 }
 
@@ -207,6 +209,7 @@ function RoomPicker({
 
 export default function FasilitatorMahasiswaPage() {
   const [gedung, setGedung] = useState<GedungData | null>(null);
+  const [selectedGedungId, setSelectedGedungId] = useState<string>("");
   const [mahasiswaList, setMahasiswaList] = useState<MahasiswaItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -316,8 +319,11 @@ export default function FasilitatorMahasiswaPage() {
   const fetchGedungDanMahasiswa = useCallback(async () => {
     try {
       setLoading(true);
-      // 1. Ambil info gedung binaan fasilitator
-      const resGedung = await api.get<{ success: boolean; data: GedungData }>("/api/fasil/gedung-saya");
+      const gedungQuery = selectedGedungId ? `?gedung_id=${selectedGedungId}` : "";
+      // 1. Ambil info gedung binaan fasilitator (atau global / filter gedung untuk admin)
+      const resGedung = await api.get<{ success: boolean; data: GedungData }>(
+        `/api/fasil/gedung-saya${gedungQuery}`
+      );
       if (resGedung?.data) {
         setGedung(resGedung.data);
       }
@@ -326,11 +332,12 @@ export default function FasilitatorMahasiswaPage() {
       const params = new URLSearchParams();
       if (debouncedSearch) params.append("search", debouncedSearch);
       if (filterKamar && filterKamar !== "all") params.append("kamar", filterKamar);
+      if (selectedGedungId) params.append("gedung_id", selectedGedungId);
 
       const queryStr = params.toString() ? `?${params.toString()}` : "";
       const resMhs = await api.get<{
         success: boolean;
-        data: { gedung_id: number; nama_gedung: string; total: number; mahasiswa: MahasiswaItem[] };
+        data: { gedung_id: number | null; nama_gedung: string; total: number; mahasiswa: MahasiswaItem[] };
       }>(`/api/fasil/mahasiswa${queryStr}`);
 
       if (resMhs?.data?.mahasiswa) {
@@ -342,7 +349,7 @@ export default function FasilitatorMahasiswaPage() {
     } finally {
       setLoading(false);
     }
-  }, [debouncedSearch, filterKamar]);
+  }, [debouncedSearch, filterKamar, selectedGedungId]);
 
   useEffect(() => {
     fetchGedungDanMahasiswa();
@@ -369,6 +376,9 @@ export default function FasilitatorMahasiswaPage() {
         password: formData.password.trim() || formData.nim.trim(),
       };
 
+      if (gedung?.is_admin && selectedGedungId) {
+        payload.gedung_id = Number(selectedGedungId);
+      }
       if (formData.kamar_id) {
         payload.kamar_id = Number(formData.kamar_id);
       } else if (formData.nomor_kamar) {
@@ -453,6 +463,9 @@ export default function FasilitatorMahasiswaPage() {
       setSubmitting(true);
       const formDataUpload = new FormData();
       formDataUpload.append("file", csvFile);
+      if (gedung?.is_admin && selectedGedungId) {
+        formDataUpload.append("gedung_id", selectedGedungId);
+      }
 
       const res = await api.post<{
         success: boolean;
@@ -478,26 +491,21 @@ export default function FasilitatorMahasiswaPage() {
     }
   };
 
-  const handleDownloadTemplate = () => {
-    const token = typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
-    const url = `${API_BASE_URL}/api/fasil/mahasiswa/template-csv`;
-    
-    fetch(url, {
-      headers: {
-        Authorization: `Bearer ${token || ""}`,
-      },
-    })
-      .then((res) => res.blob())
-      .then((blob) => {
-        const downloadUrl = window.URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = downloadUrl;
-        a.download = `template_import_mahasiswa_${gedung?.nama_gedung ? gedung.nama_gedung.replace(/\s+/g, "_").toLowerCase() : "gedung"}.csv`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-      })
-      .catch(() => showToast("error", "Gagal mengunduh template CSV."));
+  const handleDownloadTemplate = async () => {
+    try {
+      const qs = gedung?.id ? `?gedung_id=${gedung.id}` : "";
+      const blob = await api.getBlob(`/api/fasil/mahasiswa/template-csv${qs}`);
+      const downloadUrl = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = downloadUrl;
+      a.download = `template_import_mahasiswa_${gedung?.nama_gedung ? gedung.nama_gedung.replace(/\s+/g, "_").toLowerCase() : "asrama"}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(downloadUrl);
+    } catch (err: unknown) {
+      showToast("error", err instanceof Error ? err.message : "Gagal mengunduh template CSV.");
+    }
   };
 
   const resetForm = () => {
@@ -572,17 +580,37 @@ export default function FasilitatorMahasiswaPage() {
             </span>
             <span>•</span>
             <span className="text-[#76b900] font-medium">
-              {loading ? "Memuat..." : `${mahasiswaList.length} / 192 Mahasiswa Terdaftar`}
+              {loading
+                ? "Memuat..."
+                : `${mahasiswaList.length} / ${gedung?.kapasitas_maksimal_gedung ?? 192} Mahasiswa Terdaftar`}
             </span>
             <span>•</span>
             <span className="text-[#5e5e5e] text-xs">
-              48 Kamar (3 Lantai 16 Kamar, Maks. 4 Org/Kamar)
+              {gedung?.total_kamar ?? 48} Kamar (Maks. 4 Org/Kamar)
             </span>
           </div>
         </div>
 
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center gap-2.5">
+          {gedung?.is_admin && gedung.daftar_gedung && gedung.daftar_gedung.length > 0 && (
+            <select
+              aria-label="Filter gedung mahasiswa"
+              value={selectedGedungId}
+              onChange={(e) => {
+                setSelectedGedungId(e.target.value);
+                setFilterKamar("all");
+              }}
+              className="h-10 px-3 bg-white border border-[#cccccc] focus:border-[#76b900] rounded-lg text-xs sm:text-sm font-semibold text-[#000000] outline-none cursor-pointer"
+            >
+              <option value="">Semua Gedung Asrama</option>
+              {gedung.daftar_gedung.map((g) => (
+                <option key={g.id} value={String(g.id)}>
+                  {g.nama_gedung}
+                </option>
+              ))}
+            </select>
+          )}
           <button
             type="button"
             onClick={handleDownloadTemplate}
@@ -595,6 +623,10 @@ export default function FasilitatorMahasiswaPage() {
           <button
             type="button"
             onClick={() => {
+              if (gedung?.is_admin && !selectedGedungId) {
+                showToast("error", "Pilih gedung tujuan pada dropdown terlebih dahulu sebelum mengimpor CSV.");
+                return;
+              }
               setImportResult(null);
               setCsvFile(null);
               setShowImportModal(true);
@@ -607,6 +639,10 @@ export default function FasilitatorMahasiswaPage() {
           <button
             type="button"
             onClick={() => {
+              if (gedung?.is_admin && !selectedGedungId) {
+                showToast("error", "Pilih gedung tujuan pada dropdown terlebih dahulu sebelum menambah mahasiswa.");
+                return;
+              }
               resetForm();
               setShowAddModal(true);
             }}

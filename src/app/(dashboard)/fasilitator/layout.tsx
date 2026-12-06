@@ -20,15 +20,19 @@ export default function FasilitatorRoleLayout({
       return;
     }
 
-    if (user && user.role !== "fasil" && user.role !== "admin" && user.role !== "fasilitator") {
-      router.replace("/mahasiswa/dashboard");
+    if (user && user.role !== "fasil") {
+      if (user.role === "admin") {
+        router.replace("/admin/fasilitator");
+      } else {
+        router.replace("/mahasiswa/dashboard");
+      }
     }
   }, [user, token, isLoading, router]);
 
   if (
     isLoading ||
     !token ||
-    (user && user.role !== "fasil" && user.role !== "admin" && user.role !== "fasilitator")
+    (user && user.role !== "fasil")
   ) {
     return (
       <div className="flex items-center justify-center min-h-[50vh]">

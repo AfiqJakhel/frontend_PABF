@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useApi } from "@/hooks/useApi";
+import { useAuth } from "@/hooks/useAuth";
 import type { ApiResponse, AttendanceHistoryData, AttendanceRecord } from "@/types/attendance";
 import {
   MONTH_NAMES,
@@ -14,6 +15,7 @@ import {
 interface KegiatanItem {
   id: number;
   nama_kegiatan: string;
+  cakupan?: "global" | "gedung";
   tanggal: string | null;
   waktu_mulai: string | null;
   waktu_selesai: string | null;
@@ -37,29 +39,46 @@ interface KegiatanResponseData {
 }
 
 export default function MahasiswaDashboardPage() {
-  const [currentDate, setCurrentDate] = useState<Date>(new Date());
-  const [selectedMonth, setSelectedMonth] = useState<number>(new Date().getMonth());
-  const [selectedYear, setSelectedYear] = useState<number>(new Date().getFullYear());
+  const { user } = useAuth();
+  const [currentDate, setCurrentDate] = useState<Date>(() => new Date());
+  const [selectedMonth, setSelectedMonth] = useState<number>(() => new Date().getMonth());
+  const [selectedYear, setSelectedYear] = useState<number>(() => new Date().getFullYear());
 
-  const { data: todayResponse } = useApi<ApiResponse<AttendanceRecord[]>>("/api/mahasiswa/presensi/hari-ini");
-  const { data: historyResponse } = useApi<ApiResponse<AttendanceHistoryData>>("/api/mahasiswa/presensi/riwayat?per_page=100");
-  const { data: kegiatanResponse, loading: isLoadingKegiatan } = useApi<ApiResponse<KegiatanResponseData>>(
+  const monthStart = `${selectedYear}-${String(selectedMonth + 1).padStart(2, "0")}-01`;
+  const lastDayNum = new Date(selectedYear, selectedMonth + 1, 0).getDate();
+  const monthEnd = `${selectedYear}-${String(selectedMonth + 1).padStart(2, "0")}-${String(lastDayNum).padStart(2, "0")}`;
+
+  const { data: todayResponse, error: todayError } = useApi<ApiResponse<AttendanceRecord[]>>("/api/mahasiswa/presensi/hari-ini");
+  const { data: historyResponse, error: historyError } = useApi<ApiResponse<AttendanceHistoryData>>(
+    `/api/mahasiswa/presensi/riwayat?tanggal_mulai=${monthStart}&tanggal_selesai=${monthEnd}&per_page=100`
+  );
+  const { data: kegiatanResponse, loading: isLoadingKegiatan, error: kegiatanError } = useApi<ApiResponse<KegiatanResponseData>>(
     "/api/mahasiswa/presensi/kegiatan"
   );
 
+  const apiError = todayError || historyError || kegiatanError;
   const todayRecords = todayResponse?.data ?? [];
   const historyRecords = historyResponse?.data?.items ?? [];
   const kegiatanList = kegiatanResponse?.data?.items ?? [];
-  const gedungNama = kegiatanResponse?.data?.gedung_nama ?? null;
+  const gedungNama = user?.kamar_detail?.nama_gedung || kegiatanResponse?.data?.gedung_nama || null;
+  const nomorKamar = user?.kamar_detail?.nomor_kamar || null;
+  const displayNama = user?.nama_panggilan || user?.nama || "Mahasiswa";
 
-  const subuhRecord = todayRecords.find((record) => record.sesi === "subuh") || todayRecords[0];
+  const currentHour = currentDate.getHours();
+  const greetingText =
+    currentHour < 11 ? "Selamat Pagi"
+    : currentHour < 15 ? "Selamat Siang"
+    : currentHour < 18 ? "Selamat Sore"
+    : "Selamat Malam";
+
+  const subuhRecord = todayRecords.find((record) => record.sesi === "subuh");
   const nightRecord = todayRecords.find((record) => record.sesi === "malam");
 
-  // Perhitungan jam & batas sesi hari ini
+  // Perhitungan jam & batas sesi hari ini (sinkron dengan backend sesi_manager.py: Subuh 06:00, Malam 21:00 WIB)
   const currentTotalMinutes = currentDate.getHours() * 60 + currentDate.getMinutes();
   const isSubuhExpired = currentTotalMinutes > 6 * 60; // Batas Subuh: 06:00 WIB
-  const isMalamExpired = currentTotalMinutes > 22 * 60; // Batas Malam: 22:00 WIB
-  const isMalamActive = currentTotalMinutes >= 19 * 60 && currentTotalMinutes <= 22 * 60;
+  const isMalamExpired = currentTotalMinutes > 21 * 60; // Batas Malam: 21:00 WIB
+  const isMalamActive = currentTotalMinutes >= 19 * 60 && currentTotalMinutes <= 21 * 60;
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -155,17 +174,25 @@ export default function MahasiswaDashboardPage() {
       <div className="mhs-header">
         <div className="mhs-header__title-col">
           <h1 className="mhs-header__title">
-            Selamat Pagi, Muhammad Afiq!
+            {greetingText}, {displayNama}!
           </h1>
           <div className="mhs-header__location">
             <span className="mhs-header__location-text">
-              {gedungNama ? `Gedung Asrama ${gedungNama}` : "Gedung Asrama A"}
+              {gedungNama || "Asrama UNAND"}
             </span>
             <span className="mhs-header__dot" />
-            <span className="mhs-header__location-text">Kamar 204</span>
+            <span className="mhs-header__location-text">
+              {nomorKamar ? `Kamar ${nomorKamar}` : user?.kamar || "Belum ada kamar"}
+            </span>
           </div>
         </div>
       </div>
+
+      {apiError && (
+        <div className="p-3.5 rounded-lg bg-[#fff1f2] border border-[#fecaca] text-xs font-medium text-[#b91c1c]">
+          Gagal memuat sebagian data dashboard: {apiError}
+        </div>
+      )}
 
       {/* ── Section 2: Presensi Hari Ini Section ── */}
       <div className="mhs-section">
@@ -221,7 +248,12 @@ export default function MahasiswaDashboardPage() {
                   {isSubuhExpired ? "Absen Terlambat" : "Absen Sekarang"}
                 </Link>
               )}
-              {subuhRecord && <span className="text-[#000000] font-medium">Pintu Masuk Gedung A • Tervalidasi</span>}
+              {subuhRecord && (
+                <span className="text-[#000000] font-medium">
+                  {(subuhRecord as AttendanceRecord & { area_nama?: string; location_valid?: boolean }).area_nama || gedungNama || "Asrama"} •{" "}
+                  {(subuhRecord as AttendanceRecord & { location_valid?: boolean }).location_valid === false ? "Luar Zona (Menunggu Verifikasi)" : "Tercatat"}
+                </span>
+              )}
             </div>
           </div>
 
@@ -265,7 +297,7 @@ export default function MahasiswaDashboardPage() {
             </div>
 
             <div className="pt-3 border-t border-[#cccccc] flex items-center justify-between gap-2">
-              <span className="text-xs text-[#5e5e5e]">Batas: 22:00 WIB</span>
+              <span className="text-xs text-[#5e5e5e]">Batas: 21:00 WIB</span>
               {!nightRecord && (
                 <Link
                   href="/mahasiswa/presensi"
@@ -276,7 +308,11 @@ export default function MahasiswaDashboardPage() {
                   {isMalamExpired ? "Absen Terlambat" : "Absen Sekarang"}
                 </Link>
               )}
-              {nightRecord && <span className="text-xs text-[#000000] font-medium">Tervalidasi</span>}
+              {nightRecord && (
+                <span className="text-xs text-[#000000] font-medium">
+                  {(nightRecord as AttendanceRecord & { location_valid?: boolean }).location_valid === false ? "Luar Zona" : "Tercatat"}
+                </span>
+              )}
             </div>
           </div>
         </div>
@@ -507,6 +543,11 @@ export default function MahasiswaDashboardPage() {
                       <h3 className="text-base font-semibold text-[#000000]">
                         {item.nama_kegiatan}
                       </h3>
+                      {item.cakupan === "global" && (
+                        <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-[#000000] text-[#76b900]">
+                          Seluruh Asrama
+                        </span>
+                      )}
                       {item.is_aktif && !item.sudah_absen && (
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#f4f9eb] text-[#000000] border border-[#b8e667]">
                           AKTIF SEKARANG

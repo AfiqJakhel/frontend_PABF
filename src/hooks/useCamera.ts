@@ -11,6 +11,7 @@ export interface CapturedPhoto {
 export function useCamera() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const isMountedRef = useRef(true);
 
   const [isStreaming, setIsStreaming] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -64,7 +65,17 @@ export function useCamera() {
       };
 
       const stream = await navigator.mediaDevices.getUserMedia(constraints);
+      if (!isMountedRef.current) {
+        stream.getTracks().forEach((track) => track.stop());
+        return false;
+      }
       streamRef.current = stream;
+
+      // Refresh jumlah kamera setelah izin diberikan (penting di Safari/Chrome mobile)
+      navigator.mediaDevices.enumerateDevices?.().then((devices) => {
+        if (!isMountedRef.current) return;
+        setHasMultipleCameras(devices.filter((d) => d.kind === "videoinput").length > 1);
+      }).catch(() => {});
 
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
@@ -151,7 +162,9 @@ export function useCamera() {
 
   // Clean up on component unmount
   useEffect(() => {
+    isMountedRef.current = true;
     return () => {
+      isMountedRef.current = false;
       stopCamera();
     };
   }, [stopCamera]);

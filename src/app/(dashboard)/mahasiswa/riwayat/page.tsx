@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import Link from "next/link";
 import { useApi } from "@/hooks/useApi";
 import type { ApiResponse, AttendanceHistoryData, AttendanceRecord } from "@/types/attendance";
@@ -11,30 +11,29 @@ import {
 } from "@/utils/attendanceCalendarHelper";
 
 export default function MahasiswaRiwayatPage() {
-  const [currentDate, setCurrentDate] = useState<Date>(new Date());
-  const [selectedMonth, setSelectedMonth] = useState<number>(new Date().getMonth());
-  const [selectedYear, setSelectedYear] = useState<number>(new Date().getFullYear());
+  const [currentDate] = useState<Date>(() => new Date());
+  const [selectedMonth, setSelectedMonth] = useState<number>(() => new Date().getMonth());
+  const [selectedYear, setSelectedYear] = useState<number>(() => new Date().getFullYear());
+  const [selectedDate, setSelectedDate] = useState<string>("");
   const [filterType, setFilterType] = useState<string>("all");
   const [filterStatus, setFilterStatus] = useState<string>("all");
   const [sortOrder, setSortOrder] = useState<"desc" | "asc">("desc");
+
+  const monthRangeQuery = useMemo(() => {
+    const startStr = `${selectedYear}-${String(selectedMonth + 1).padStart(2, "0")}-01`;
+    const lastDay = new Date(selectedYear, selectedMonth + 1, 0).getDate();
+    const endStr = `${selectedYear}-${String(selectedMonth + 1).padStart(2, "0")}-${String(lastDay).padStart(2, "0")}`;
+    return `/api/mahasiswa/presensi/riwayat?tanggal_mulai=${startStr}&tanggal_selesai=${endStr}&per_page=100`;
+  }, [selectedMonth, selectedYear]);
 
   const {
     data: historyResponse,
     loading: historyLoading,
     error: historyError,
-  } = useApi<ApiResponse<AttendanceHistoryData>>(
-    "/api/mahasiswa/presensi/riwayat?per_page=100"
-  );
+  } = useApi<ApiResponse<AttendanceHistoryData>>(monthRangeQuery);
   const { data: todayResponse } = useApi<ApiResponse<AttendanceRecord[]>>(
     "/api/mahasiswa/presensi/hari-ini"
   );
-
-  useEffect(() => {
-    const now = new Date();
-    setCurrentDate(now);
-    setSelectedMonth(now.getMonth());
-    setSelectedYear(now.getFullYear());
-  }, []);
 
   const historyRecords = useMemo(
     () => historyResponse?.data?.items ?? [],
@@ -46,6 +45,13 @@ export default function MahasiswaRiwayatPage() {
   );
 
   const daysInMonth = new Date(selectedYear, selectedMonth + 1, 0).getDate();
+  const isCurrentMonthActive =
+    selectedMonth === currentDate.getMonth() &&
+    selectedYear === currentDate.getFullYear();
+
+  const monthMinDate = `${selectedYear}-${String(selectedMonth + 1).padStart(2, "0")}-01`;
+  const maxSelectableDay = isCurrentMonthActive ? currentDate.getDate() : daysInMonth;
+  const monthMaxDate = `${selectedYear}-${String(selectedMonth + 1).padStart(2, "0")}-${String(maxSelectableDay).padStart(2, "0")}`;
 
   // Hitung ringkasan statistik kehadiran bulanan sesuai status di kalender
   const monthStats = useMemo(() => {
@@ -71,10 +77,14 @@ export default function MahasiswaRiwayatPage() {
     );
   }, [selectedMonth, selectedYear, currentDate, historyRecords, todayRecords, sortOrder]);
 
-  // Filter daftar riwayat berdasarkan tipe sesi dan status (bentuk tabel tetap konsisten 2 baris per hari)
+  // Filter daftar riwayat berdasarkan tanggal (dalam bulan), tipe sesi, dan status
   const filteredGroupedDays = useMemo(() => {
     return groupedDays
       .map((group) => {
+        if (selectedDate && group.dateStr !== selectedDate) {
+          return null;
+        }
+
         // Cek apakah hari ini memiliki sesi dengan status yang dicari
         const matchesStatus =
           filterStatus === "all" ||
@@ -109,13 +119,14 @@ export default function MahasiswaRiwayatPage() {
         return group;
       })
       .filter((group): group is typeof groupedDays[number] => group !== null);
-  }, [groupedDays, filterType, filterStatus]);
+  }, [groupedDays, selectedDate, filterType, filterStatus]);
 
   const totalSessionCount = useMemo(() => {
     return filteredGroupedDays.reduce((acc, g) => acc + g.sessions.length, 0);
   }, [filteredGroupedDays]);
 
   const handlePrevMonth = () => {
+    setSelectedDate("");
     if (selectedMonth === 0) {
       setSelectedMonth(11);
       setSelectedYear((y) => y - 1);
@@ -125,6 +136,7 @@ export default function MahasiswaRiwayatPage() {
   };
 
   const handleNextMonth = () => {
+    setSelectedDate("");
     if (selectedMonth === 11) {
       setSelectedMonth(0);
       setSelectedYear((y) => y + 1);
@@ -135,13 +147,10 @@ export default function MahasiswaRiwayatPage() {
 
   const handleResetToCurrentMonth = () => {
     const now = new Date();
+    setSelectedDate("");
     setSelectedMonth(now.getMonth());
     setSelectedYear(now.getFullYear());
   };
-
-  const isCurrentMonthActive =
-    selectedMonth === currentDate.getMonth() &&
-    selectedYear === currentDate.getFullYear();
 
   return (
     <div className="flex flex-col gap-6 pb-12 w-full">
@@ -185,7 +194,10 @@ export default function MahasiswaRiwayatPage() {
             </button>
             <select
               value={selectedMonth}
-              onChange={(e) => setSelectedMonth(Number(e.target.value))}
+              onChange={(e) => {
+                setSelectedDate("");
+                setSelectedMonth(Number(e.target.value));
+              }}
               className="h-8 px-2.5 bg-[#f7f7f7] border border-[#cccccc] rounded-lg text-xs sm:text-sm font-bold text-[#000000] outline-none cursor-pointer focus:border-[#76b900]"
             >
               {MONTH_NAMES.map((name, idx) => (
@@ -233,6 +245,34 @@ export default function MahasiswaRiwayatPage() {
       {/* ── Filter & Urutan Data Bar ── */}
       <div className="bg-white p-5 rounded-xl border border-[#cccccc] shadow-xs flex flex-wrap gap-4 items-center justify-between">
         <div className="flex flex-wrap gap-3 items-center">
+          <div className="flex items-center gap-2">
+            <label htmlFor="riwayat-filter-tanggal" className="text-xs font-semibold text-[#5e5e5e]">
+              Tanggal:
+            </label>
+            <div className="flex items-center gap-1.5">
+              <input
+                id="riwayat-filter-tanggal"
+                type="date"
+                value={selectedDate}
+                min={monthMinDate}
+                max={monthMaxDate}
+                onChange={(e) => setSelectedDate(e.target.value)}
+                className="text-xs py-1.5 px-2.5 bg-[#f7f7f7] border border-[#cccccc] rounded-lg font-medium text-[#000000] focus:outline-none focus:border-[#76b900]"
+                aria-label="Cari berdasarkan tanggal pada bulan terpilih"
+              />
+              {selectedDate && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedDate("")}
+                  title="Tampilkan semua tanggal pada bulan ini"
+                  className="text-xs py-1.5 px-2.5 bg-[#f4f9eb] hover:bg-[#eaf4dc] border border-[#b8e667] rounded-lg font-semibold text-[#000000] transition-colors cursor-pointer"
+                >
+                  Reset
+                </button>
+              )}
+            </div>
+          </div>
+
           <div className="flex items-center gap-2">
             <span className="text-xs font-semibold text-[#5e5e5e]">Sesi:</span>
             <select
@@ -317,7 +357,9 @@ export default function MahasiswaRiwayatPage() {
               {filteredGroupedDays.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="px-6 py-8 text-center text-[#757575] text-sm">
-                    Belum ada riwayat presensi yang sesuai pada bulan ini.
+                    {selectedDate
+                      ? "Tidak ada riwayat presensi yang sesuai pada tanggal tersebut."
+                      : "Belum ada riwayat presensi yang sesuai pada bulan ini."}
                   </td>
                 </tr>
               ) : (

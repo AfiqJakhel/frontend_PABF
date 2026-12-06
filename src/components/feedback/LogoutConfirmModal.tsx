@@ -14,7 +14,7 @@ interface LogoutConfirmModalProps {
   onClose: () => void;
   onConfirm: () => void;
   user?: StoredUser | null;
-  role?: "fasilitator" | "mahasiswa";
+  role?: "admin" | "fasilitator" | "mahasiswa";
   isLoading?: boolean;
 }
 
@@ -52,8 +52,23 @@ export default function LogoutConfirmModal({
 
   if (!isOpen) return null;
 
-  const displayName = user?.nama || (role === "fasilitator" ? "Fasilitator Asrama" : "Mahasiswa Asrama");
-  const displayIdentifier = user?.nim || user?.email || (role === "fasilitator" ? "Portal Fasilitator" : "Portal Mahasiswa");
+  const isAdmin = role === "admin" || user?.role === "admin";
+  const isFasil = role === "fasilitator" && !isAdmin;
+  const displayName =
+    user?.nama ||
+    (isAdmin
+      ? "Administrator Asrama"
+      : isFasil
+      ? "Fasilitator Asrama"
+      : "Mahasiswa Asrama");
+  const displayIdentifier =
+    user?.nim ||
+    user?.email ||
+    (isAdmin
+      ? "Portal Administrator"
+      : isFasil
+      ? "Portal Fasilitator"
+      : "Portal Mahasiswa");
   const initials = displayName
     .split(" ")
     .filter(Boolean)
@@ -61,8 +76,6 @@ export default function LogoutConfirmModal({
     .map((part) => part[0])
     .join("")
     .toUpperCase();
-
-  const isFasil = role === "fasilitator";
 
   return (
     <div
@@ -100,7 +113,7 @@ export default function LogoutConfirmModal({
           <div className="mb-4">
             <div className="flex items-center gap-2 mb-1.5">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#76b900] font-mono">
-                {isFasil ? "FASILITATOR" : "MAHASISWA"}
+                {isAdmin ? "ADMINISTRATOR" : isFasil ? "FASILITATOR" : "MAHASISWA"}
               </span>
               <span className="text-[11px] text-[#cccccc]">•</span>
               <span className="text-[11px] font-semibold text-[#757575] uppercase tracking-wider">
@@ -116,7 +129,7 @@ export default function LogoutConfirmModal({
           <div className="mt-4 p-3.5 bg-[#f7f7f7] border border-[#cccccc] rounded-lg flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 shrink-0 bg-[#000000] text-[#76b900] font-bold text-xs flex items-center justify-center rounded-lg border border-[#1a1a1a]">
-                {initials || (isFasil ? "FS" : "MHS")}
+                {initials || (isAdmin ? "AD" : isFasil ? "FS" : "MHS")}
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
@@ -131,7 +144,7 @@ export default function LogoutConfirmModal({
             </div>
 
             <span className="shrink-0 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-white text-[#1a1a1a] border border-[#cccccc] rounded-full">
-              {isFasil ? "Fasilitator" : "Mahasiswa"}
+              {isAdmin ? "Administrator" : isFasil ? "Fasilitator" : "Mahasiswa"}
             </span>
           </div>
 
@@ -147,7 +160,7 @@ export default function LogoutConfirmModal({
               <rect x="3" y="11" width="18" height="11" rx="1" />
               <path d="M7 11V7a5 5 0 0 1 10 0v4" />
             </svg>
-            <span>
+            <span id="logout-dialog-desc">
               Anda perlu memasukkan kembali NIM dan kata sandi untuk masuk kembali ke sistem.
             </span>
           </div>

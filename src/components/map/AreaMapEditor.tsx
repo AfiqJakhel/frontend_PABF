@@ -35,6 +35,7 @@ export default function AreaMapEditor({
   const polylineLayerRef = useRef<L.Polyline | null>(null);
   const markersGroupRef = useRef<L.LayerGroup | null>(null);
   const existingAreasGroupRef = useRef<L.LayerGroup | null>(null);
+  const locateMarkerRef = useRef<L.CircleMarker | null>(null);
 
   const [points, setPoints] = useState<LatLngPoint[]>([]);
 
@@ -63,14 +64,6 @@ export default function AreaMapEditor({
   useEffect(() => {
     if (!mapContainerRef.current || mapInstanceRef.current) return;
 
-    // Fix marker icons
-    delete (L.Icon.Default.prototype as unknown as { _getIconUrl?: unknown })._getIconUrl;
-    L.Icon.Default.mergeOptions({
-      iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
-      iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
-      shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
-    });
-
     const map = L.map(mapContainerRef.current, {
       center: DEFAULT_CENTER,
       zoom: DEFAULT_ZOOM,
@@ -79,7 +72,7 @@ export default function AreaMapEditor({
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>',
+        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
       maxZoom: 19,
     }).addTo(map);
 
@@ -119,14 +112,22 @@ export default function AreaMapEditor({
         dashArray: area.is_active ? undefined : "4, 4",
       });
 
-      poly.bindTooltip(
-        `<strong>${area.nama}</strong><br/>Status: ${area.is_active ? "Aktif" : "Nonaktif"}`,
-        { permanent: false, direction: "center" }
+      // Bangun tooltip memakai DOM node + textContent untuk mencegah Stored XSS
+      const tooltipEl = document.createElement("div");
+      const titleEl = document.createElement("strong");
+      titleEl.textContent = area.nama;
+      tooltipEl.appendChild(titleEl);
+      tooltipEl.appendChild(document.createElement("br"));
+      const statusText = document.createTextNode(
+        `Status: ${area.is_active ? "Aktif" : "Nonaktif"}`
       );
+      tooltipEl.appendChild(statusText);
+
+      poly.bindTooltip(tooltipEl, { permanent: false, direction: "center" });
 
       existingGroup.addLayer(poly);
     });
-  }, [existingAreas]);
+  }, [existingAreas, readOnly]);
 
   // Update Polygon & Markers whenever points change
   useEffect(() => {
@@ -258,8 +259,11 @@ export default function AreaMapEditor({
       (pos) => {
         const { latitude, longitude } = pos.coords;
         if (mapInstanceRef.current) {
+          if (locateMarkerRef.current) {
+            mapInstanceRef.current.removeLayer(locateMarkerRef.current);
+          }
           mapInstanceRef.current.setView([latitude, longitude], 17);
-          L.circleMarker([latitude, longitude], {
+          locateMarkerRef.current = L.circleMarker([latitude, longitude], {
             radius: 8,
             color: "#2563eb",
             fillColor: "#60a5fa",
