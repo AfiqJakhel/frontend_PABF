@@ -38,7 +38,7 @@ export default function FasilitatorRekapPage() {
   const [selectedGedungId, setSelectedGedungId] = useState<string>("");
   const [summaryList, setSummaryList] = useState<SummaryItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
-  const [exporting, setExporting] = useState<boolean>(false);
+  const [exportingMode, setExportingMode] = useState<"summary" | "detail" | null>(null);
   const [notification, setNotification] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
   const [tahun, bulan] = filterBulan.split("-").map(Number);
@@ -99,12 +99,13 @@ export default function FasilitatorRekapPage() {
     fetchRekap();
   }, [fetchRekap]);
 
-  const handleExportCSV = async () => {
+  const handleExportCSV = async (mode: "summary" | "detail" = "summary") => {
     try {
-      setExporting(true);
+      setExportingMode(mode);
       const params = new URLSearchParams({
         tanggal_mulai: tanggalMulai,
         tanggal_selesai: tanggalSelesai,
+        mode,
       });
       if (filterSesi && filterSesi !== "all") {
         params.append("sesi", filterSesi);
@@ -120,16 +121,22 @@ export default function FasilitatorRekapPage() {
       const a = document.createElement("a");
       a.href = downloadUrl;
       const safeGedung = gedung?.nama_gedung ? gedung.nama_gedung.replace(/\s+/g, "_").toLowerCase() : "asrama";
-      a.download = `rekap_presensi_${safeGedung}_${tanggalMulai}_${tanggalSelesai}.csv`;
+      const filePrefix = mode === "detail" ? "log_presensi" : "rekap_presensi";
+      a.download = `${filePrefix}_${safeGedung}_${tanggalMulai}_${tanggalSelesai}.csv`;
       document.body.appendChild(a);
       a.click();
       a.remove();
       window.URL.revokeObjectURL(downloadUrl);
-      showToast("success", "File rekapitulasi berhasil diunduh.");
+      showToast(
+        "success",
+        mode === "detail"
+          ? "File log detail presensi berhasil diunduh."
+          : "File rekapitulasi berhasil diunduh."
+      );
     } catch (err: unknown) {
       showToast("error", err instanceof Error ? err.message : "Gagal mengekspor data.");
     } finally {
-      setExporting(false);
+      setExportingMode(null);
     }
   };
 
@@ -288,11 +295,26 @@ export default function FasilitatorRekapPage() {
             Refresh
           </button>
 
+          <button
+            type="button"
+            disabled={exportingMode !== null || summaryList.length === 0}
+            onClick={() => handleExportCSV("detail")}
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-white hover:bg-[#f7f7f7] text-[#000000] border border-[#cccccc] font-semibold text-xs sm:text-sm rounded-lg shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+            title="Unduh log transaksi presensi per kejadian (waktu, GPS, area)"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            {exportingMode === "detail" ? "Mengunduh..." : "Unduh Log Detail"}
+          </button>
+
           {/* Primary Action Button (DESIGN.md: exactly 1 solid green button per screen) */}
           <button
             type="button"
-            disabled={exporting || summaryList.length === 0}
-            onClick={handleExportCSV}
+            disabled={exportingMode !== null || summaryList.length === 0}
+            onClick={() => handleExportCSV("summary")}
             className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#76b900] hover:bg-[#5a8d00] text-black font-bold text-xs sm:text-sm rounded-lg shadow-xs transition-all disabled:opacity-50 cursor-pointer"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -300,7 +322,7 @@ export default function FasilitatorRekapPage() {
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
-            {exporting ? "Mengunduh..." : "Unduh Rekap CSV"}
+            {exportingMode === "summary" ? "Mengunduh..." : "Unduh Rekap CSV"}
           </button>
         </div>
       </div>
